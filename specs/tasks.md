@@ -44,3 +44,6 @@ Ordered by dependency. Tasks 1–19 complete. See the README for live URL, verif
     Done when existing examples pass unchanged and tests verify boundary handling, zero use, defaults, extra mileage and signed changes.
 19. **Server and results** · [R43–R45](requirements.md#sell-now-or-wait)
     Done when the API validates annualKm, the results disclose assumptions, edits refresh the projection only and unsupported projections show no future offer.
+
+20. **Submission review** · [R46–R48](requirements.md#submission-refinements)
+    Done when the cap and factor properties pass, warnings and calculations precede scenarios, both entry modes preserve answers, and the README example matches the tested release.

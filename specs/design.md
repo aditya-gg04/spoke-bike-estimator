@@ -6,11 +6,13 @@
 
 Next.js App Router with strict TypeScript on Vercel. The protected server page reads local JSON and passes selectable catalogue entries and validation bounds to a client form. The server resolves the selection again on submission. Only the server supplies money, factors and UTC year. No database, external requests, saved estimates or client-side pricing.
 
-| Planned path | Responsibility |
+| Path | Responsibility |
 |---|---|
 | app/login/page.tsx | Shared sign-in |
 | app/page.tsx | Check session, redirect anonymous visitors, load catalogue |
-| app/Estimator.tsx and app/Result.tsx | Form state and ordered breakdown |
+| app/Estimator.tsx | Shared state, submission and navigation |
+| app/GuidedChat.tsx, app/QuickForm.tsx, app/QuestionInput.tsx | Guided history and shared controls |
+| app/Result.tsx, app/Projection.tsx, app/Comparison.tsx | Prices, inputs, source, warnings, calculation, then optional scenarios |
 | app/api/session/route.ts | Sign in and sign out |
 | app/api/estimate/route.ts | Authenticate, parse, validate, invoke engine, serialize |
 | data/catalogue.json | Flat array, one entry per selectable variant |
@@ -45,7 +47,7 @@ Same-origin JSON requests and responses. No caching of private pages or response
 | condition | good, average or worn. Reject the explicit value excluded (major damage or non-running) with an inspection message |
 | serviceHistory | documented, partial or unknown |
 
-Return valuationYear and age (integers), currency (INR), reference (complete catalogue entry), expectedKm (integer), steps (ordered array), sellingInr, dealerAdjustmentInr (signed), buyingInr, range (lowInr, highInr), and warnings (array of strings, empty when none). All money is integer INR. Each step has factor (age, distance, owners, condition, serviceHistory in order), signed ratePercent (number), signed impactInr, subtotalInr and reason (plain string explaining the applied rule). Start the display with reference.priceInr. End with the dealer deduction on its own line. Include historical, assumed, proxy and odometer warnings when applicable.
+Return valuationYear and age (integers), currency (INR), reference (complete catalogue entry), expectedKm (integer), steps (ordered array), sellingInr, dealerAdjustmentInr (signed), dealerDiscountPercent, buyingInr, range (lowInr, highInr capped at the reference), rangeCapped (boolean), and warnings (array of strings, empty when none). All money is integer INR. Each step has factor (age, distance, owners, condition, serviceHistory in order), signed ratePercent (number), signed impactInr, subtotalInr and reason (plain string explaining the applied rule). Start the display with reference.priceInr. End with the dealer deduction on its own line. Include historical, assumed, proxy and odometer warnings when applicable.
 
 ### Failures
 

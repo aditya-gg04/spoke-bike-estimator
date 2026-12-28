@@ -2,7 +2,7 @@
 
 ## Assignment traceability
 
-[Source PDF](file:///home/aditya/Downloads/Software%20Engineering%20Internship%20Assessment.pdf). Each numbered item follows the source in order. Wrapped lines are joined and headings group the clauses they introduce. IDs are references, not quantities.
+Source: Software Engineering Internship Assessment, “Used Bike Price Estimator”. Each numbered item follows the source in order. Wrapped lines are joined and headings group the clauses they introduce. IDs are references, not quantities.
 
 ### Assignment and goal
 
@@ -49,7 +49,7 @@
 
 ## Decisions and validation
 
-29. **R29** Per user decision, support about 8–10 commuter bikes and scooters with 1–3 variants each. Use Delhi manufacturer ex-showroom snapshots. Store amount, URL, check date and provenance per variant. Explicitly flag assumptions and discontinued-model proxies. No runtime price fetching.
+29. **R29** R42 expands the original sample to seven makes. The current catalogue contains 29 models with 1–3 variants each. Use Delhi manufacturer ex-showroom snapshots. Store amount, URL, check date and provenance per variant. Explicitly flag assumptions and discontinued-model proxies. No runtime price fetching.
 30. **R30** Use dealer buy and resale perspectives, condition and service history. Require shared demo login for the estimator and estimate API.
 31. **R31** Per user decision accept ages 0–15 inclusive. The server supplies the UTC calendar year. Explain that older bikes need individual inspection because the depreciation schedule ends there. This is a modelling limit, not a legal rule.
 32. **R32** Assumed demo limits are 0–300,000 whole km and 1–10 owners including the present owner. These broad limits catch likely entry errors. Never silently clamp. Accept zero km, even for an old bike, with a reminder to confirm the odometer. Confirm unusually high use via a nonblocking warning when the mileage penalty reaches its cap.
@@ -68,10 +68,16 @@
 
 41. **R41** Present entry and results in a single centered column. Group both dealer prices above the calculation, keep edits and comparison available, and avoid uneven side-by-side panels.
 
-42. **R42** Expand R29 beyond the initial sample with Hero, TVS, Yamaha, Suzuki and Royal Enfield. Require manufacturer Delhi ex-showroom sources, label launch prices and test automatic search at both make and model level.
+42. **R42** Extend the original sample with Hero, TVS, Yamaha, Suzuki and Royal Enfield. Require manufacturer Delhi ex-showroom sources, label launch prices and test automatic search at both make and model level.
 
 ## Sell now or wait
 
 43. **R43** Compare today's dealer buying offer with a one-year projection. Use the same engine and the configured annual kilometres as an editable default. Show both offers, the signed change and why it changed.
 44. **R44** Label the projection as assuming unchanged condition, owners, service history and new-bike prices. Do not project beyond age 15 or the existing odometer limit. Keep today's estimate available.
 45. **R45** Preserve all existing estimate amounts, steps, warnings and pinned comparisons. Test unchanged quotes, projected limits, editable distance and exact reconciliation.
+
+## Submission refinements
+
+46. **R46** Limit the upper negotiation endpoint to the reference price. Preserve the central estimates, lower bound and projection. Test factor ordering, age and mileage interactions, extreme usage and configuration errors.
+47. **R47** Put the source, limitations and calculation ahead of optional tools. Summarize the submitted inputs and explain the projection in everyday language.
+48. **R48** Separate guided and quick entry from state management. Align the documentation, show a reproducible example and verify the final package.

@@ -7,9 +7,9 @@ Sourced Delhi ex-showroom INR amounts, checked 2026-12-28 (session date). Each l
 | Make and model | Variant | INR | Manufacturer |
 |---|---|---:|---|
 | Honda Activa | Base | 80,950 | [2025 launch](https://www.honda2wheelersindia.com/news/honda-motorcycle-and-scooter-india-launches-new-2025-activa-scooter-bole-toh-activa) |
-| Honda Activa 125 | Base | 94,422 | [2025 launch](https://www.honda2wheelersindia.com/news/honda-motorcycle-and-scooter-india-launches-new-2025-activa-125-scooter-bole-toh-activa) |
+| Honda Activa 125 | DLX | 94,422 | [2025 launch](https://www.honda2wheelersindia.com/news/honda-motorcycle-and-scooter-india-launches-new-2025-activa-125-scooter-bole-toh-activa) |
 | Honda SP125 | Drum | 91,771 | [2025 launch](https://www.honda2wheelersindia.com/news/honda-motorcycle-and-scooter-india-launches-new-2025-sp125-be-bold-be-advanced) |
-| Honda Shine 125 | Base | 84,493 | [2025 launch](https://www.honda2wheelersindia.com/news/honda-motorcycle-scooter-india-launches-new-2025-shine-125-naye-india-ki-amazing-shine) |
+| Honda Shine 125 | Drum | 84,493 | [2025 launch](https://www.honda2wheelersindia.com/news/honda-motorcycle-scooter-india-launches-new-2025-shine-125-naye-india-ki-amazing-shine) |
 | Honda Unicorn | Disc | 1,19,481 | [2025 launch](https://www.honda2wheelersindia.com/news/honda-motorcycle-and-scooter-india-launches-new-2025-unicorn-be-a-wing-rider) |
 | Bajaj CT 110X | Base | 74,930 | [Product page](https://www.bajajauto.com/bikes/ct/ct-110x) |
 | Bajaj Platina 110 | Drum | 72,428 | [Product page](https://legacy.bajajauto.com/bikes/platina/platina-110) |
@@ -32,7 +32,19 @@ Age A = valuation year − registration year. Start at B. Apply each row to the 
 | Condition | good → +5%, average → 0%, worn → −10% | Visible wear changes preparation costs. Good means minor marks only, average means ordinary scuffs, worn means visible cosmetic or consumable wear on a running bike. Major damage is outside scope. |
 | Service history | documented → +2%, partial → 0%, unknown → −3% | Consistent records reduce uncertainty. Partial means some gaps. Unknown includes no records. Keep this smaller than wear to limit overlap. |
 
-The last subtotal S is the **dealer selling price**. Dealer buying price = S − round(10% × S). Show this deduction separately as an allowance for overhead, holding risk and margin. It is not guaranteed profit. Resale range = S ± round(5% × S), a negotiation illustration without statistical confidence. Buying price branches from S, never from the range. The largest positive multipliers still leave a same-year bike below B. No floor is needed within the supported ages.
+The last subtotal S is the **dealer selling price**. Dealer buying price = S − round(10% × S). Show this deduction separately as an allowance for overhead, holding risk and margin. It is not guaranteed profit. Let W = round(5% × S). The resale range runs from S − W to min(B, S + W). Only the upper endpoint is capped. Buying price branches from S, never from the range. The largest positive multipliers still leave a same-year bike below B. No floor is needed within the supported ages.
+
+## Why these assumptions?
+
+These are design targets for the demo. They describe how the calculator behaves. The reference prices come from manufacturers, but no completed used-bike sales were supplied to estimate depreciation or uncertainty.
+
+- **Age.** Start at 90% for a newly registered vehicle and retain 30% after the chosen 15-year window. The 60-point difference over 15 years gives 4 percentage points per year. Retention at ages 1, 3, 5 and 10 is therefore 86%, 78%, 70% and 50%. A declining-balance curve would front-load depreciation. Without transaction evidence for a curve or brand-specific rates, the linear schedule is easier to audit. Annual changes happen at the calendar boundary, even for December registrations.
+- **Use.** The assumed 8,000 km allowance represents about 667 km per month. At 1 point per 2,000 km, another full allowance of excess riding costs 4% of the age-adjusted value. This keeps ordinary use inside age depreciation. Allowing a full first year means ages zero and one have the same allowance. Thereafter, the growing allowance can offset much of the annual loss. For a one-year-old Activa Base with 38,000 km, one owner, average condition and partial records, another year without riding changes the offer from ₹53,257 to ₹53,169. The ₹88 drop includes a smaller excess-distance penalty.
+- **Extreme use.** Cap the odometer deduction at 15% so a self-reported reading alone cannot dominate the quote. At age five, 70,000 and 300,000 km both reach the cap. The engine cannot distinguish further wear. Flag this for inspection instead of implying extra precision.
+- **Transfers, wear and records.** Each of the first two transfers carries the same 4-point weight as one annual age step, then the effect stops because transfers are a weak proxy for care. Worn condition costs twice the good-condition bonus because repairs can cost money while a clean appearance does not prove mechanical health. Records move the price by less than a transfer to limit overlap. Unknown records add uncertainty, not proof of neglect.
+- **Dealer spread.** Assume the dealer keeps one tenth of resale for general selling costs, time in inventory and margin. Specific preparation costs belong to condition only. The fixed rate is transparent but ignores fixed costs on cheaper bikes.
+- **Negotiation.** The 5% half-width is half the assumed dealer spread. It illustrates bargaining room, not a measured probability. The upper endpoint stops at the showroom reference because accessories, scarce inventory and other premiums are outside this model. On an ₹80,950 Activa at age zero, 8,000 km, one owner, good condition and documented service, the ₹78,028 resale estimate would otherwise yield ₹81,929 at the high end. The ceiling changes only that endpoint. Historical references may make the ceiling stale.
+- **Calibration.** With dated Delhi transactions, separate dealer purchases from retail sales. Compare linear and declining-balance schedules on later held-out sales using median absolute rupee error by model and age. Check interval coverage before attaching any confidence interpretation.
 
 ## Five worked examples
 
