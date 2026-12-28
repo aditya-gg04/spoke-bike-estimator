@@ -1,53 +1,83 @@
 # Spoke · Used bike price estimator
 
-Estimate a dealer's purchase and resale prices in Delhi. The breakdown shows every rupee adjustment, including the dealer allowance. Designed for a shared internship demo.
+Find out what a dealer in Delhi might **pay you** for a used motorcycle or scooter, and what the dealer might **sell it for**. See how each detail changes the estimate in rupees.
 
-**Live URL** — [spoke-bike-estimator.vercel.app](https://spoke-bike-estimator.vercel.app)  
-**Demo login** — `reviewer` / `ride-delhi`  
-**Local demo** — [Open the estimator](http://localhost:3000) after starting the server.
+**[Try the live demo](https://spoke-bike-estimator.vercel.app)** — no installation needed.
 
-## Run locally
+| Username | Password |
+|---|---|
+| `reviewer` | `ride-delhi` |
 
-Use Node 24 (tested runtime, see [Node releases](https://nodejs.org/en/about/previous-releases)) and npm. From the directory containing package.json, on a fresh checkout with a POSIX shell and OpenSSL, run
+## Try your first estimate
 
-```sh
-npm ci
-sed "s/^SESSION_SECRET=.*/SESSION_SECRET=$(openssl rand -hex 32)/" .env.example > .env.local
-npm run dev
-```
+1. Sign in and choose **Guided chat**. Tap an option or type a number and press **Continue**. Prefer to see everything at once? Switch to **Quick form**. Your answers stay with you.
+2. Try **Honda → Activa → Base**. Enter the current registration year, **8000** km and **1** owner.
+3. Choose **Average** condition and **Partial** service records. Select **Get estimate**.
+4. Look for **Dealer buys**. This is the estimated offer to the owner. **Dealer sells** is the estimated resale price.
 
-The generated secret length is an implementation choice. Keep the secret private. Reuse an existing .env.local instead of overwriting it. For another shell copy .env.example and set SESSION_SECRET to a fresh random value. DEMO_USERNAME and DEMO_PASSWORD must match the credentials above for the review demo.
+### What would better condition change?
 
-## Verify
+Select **Pin & compare another estimate**. Click **Edit** beside Condition, choose **Good**, then **Compare estimates**. Keep everything else the same.
 
-Run `npm test` for fixed examples, model boundaries, validation, config and session checks. Run `npm run test:http` in another terminal while the server is running. This suite sends the demo credentials to localhost by default. Use TEST_URL only for a trusted test instance. Run `npm run lint` and `npm run typecheck`. Stop the development server before running `npm run build` and `npm start` for production.
+| Estimate | Average | Good | Difference |
+|---|---:|---:|---:|
+| Dealer buys | ₹65,569 | ₹68,848 | +₹3,279 |
+| Dealer sells | ₹72,855 | ₹76,498 | +₹3,643 |
 
-Manual check — sign in, choose Honda Activa Base, the current year, zero km, one owner, average condition and partial records. Compare to [fixture A](specs/pricing.md#five-worked-examples). Choose major damage to see the inspection message. Change make to clear the model, variant and estimate. Sign out and revisit the home page.
+These example results use the [Honda Activa launch price](https://www.honda2wheelersindia.com/news/honda-motorcycle-and-scooter-india-launches-new-2025-activa-scooter-bole-toh-activa) of ₹80,950 and the assumptions below. **Start over** clears the answers and comparison. Reloading also clears them.
 
-## Why this price?
+## How the estimate works
 
-[Catalogue](data/catalogue.json) records Delhi ex-showroom manufacturer snapshots, checked 2026-12-28. The ten entries across eight models are a curated sample. The five Honda models and Pulsar 150 use historical launch prices. The [Platina 110 legacy page](https://legacy.bajajauto.com/bikes/platina/platina-110) shows both ₹72,428 and ₹69,714. We use the headline ₹72,428 and display a warning. Activa 125 DLX and Shine 125 Drum refine the original Base labels using the manufacturer tables. No assumed reference prices. No live fetching.
+Each step uses the previous subtotal. Spoke rounds each change to whole rupees so you can add up the displayed amounts. All percentages and distance thresholds below are **demo assumptions**, not measured market averages.
 
-All percentages and usage thresholds are assumptions from [the approved rule table](specs/pricing.md#rules), stored in [one config](data/pricing.json). The pure [engine](lib/pricing.ts) receives the year, validated inputs, reference price and config. It never reads a file or clock. Age captures initial depreciation and subsequent years. Only excess distance is penalized to avoid charging twice for normal use. Transfers, visible wear and gaps in service records add separate, bounded adjustments. Each adjustment uses the previous subtotal and rounds the magnitude half up to whole rupees.
+| Factor | Rule and reason |
+|---|---|
+| Make, model and variant | Start with the manufacturer’s Delhi showroom price before registration and insurance. |
+| Age | Deduct 10% for being used, plus 4 percentage points per year since registration. |
+| Distance | Allow 8,000 km per year, including a full allowance in the registration year. Deduct 1% per extra 2,000 km, capped at 15%, to account for extra wear. |
+| Owners | Deduct 4% for two owners or 8% for three or more because the bike’s history may be harder to verify. |
+| Condition | Minor marks earn 5% above average. Visible wear costs 10% because the dealer may need to prepare the bike for sale. |
+| Service records | Add 2% for consistent records or deduct 3% for unknown history. Partial records leave the price unchanged. |
 
-Example A uses the [Activa launch price](https://www.honda2wheelersindia.com/news/honda-motorcycle-and-scooter-india-launches-new-2025-activa-scooter-bole-toh-activa). ₹80,950 less the assumed initial 10% (₹8,095) gives ₹72,855. All other adjustments are zero. The dealer deducts an assumed 10% (₹7,286 rounded) to offer ₹65,569. The assumed ±5% resale band is ₹69,212–₹76,498. This is a negotiation aid, not a confidence interval.
+The final subtotal is the **resale estimate**. The dealer offer is lower by an assumed 10% for selling costs, holding risk and margin. The ±5% range illustrates negotiation room. It is not a guaranteed offer.
 
-## Design and limitations
+For the average-condition example, ₹80,950 − ₹8,095 = ₹72,855. The other factors have zero impact. Subtract the rounded dealer allowance of ₹7,286 to get ₹65,569.
 
-Next.js App Router and React handle pages and HTTP routes. Strict TypeScript and ESLint check the code. Node supplies tests and crypto. No database or persisted estimates. [API contract](specs/design.md) · [requirements](specs/requirements.md) · [task plan](specs/tasks.md).
+## What to keep in mind
 
-The server checks every field, resolves prices from JSON and derives the UTC year. The approved age window is 0–15 years. Older bikes and serious damage need inspection. Age ignores registration month. Trim availability by year, actual repairs, regional demand and odometer accuracy are unverified. The catalogue has no verified discontinued mappings. Decline unsupported trims until a current equivalent and rationale are recorded. Recheck sources manually when refreshing data. The schedule has not been fitted against completed sales.
+- The [catalogue](data/catalogue.json) covers eight models and ten variants. Choose only a listed match. Registration year determines age, but the app cannot verify which variants were available that year.
+- Sources were checked on 2026-12-28. The Honda entries and Pulsar 150 use historical launch prices. The [Platina 110 page](https://legacy.bajajauto.com/bikes/platina/platina-110) lists both ₹72,428 and ₹69,714. Spoke uses the headline ₹72,428 and displays a warning.
+- The model covers ages 0–15 under the project brief. Older, seriously damaged or non-running bikes need individual inspection.
+- The rules use self-reported details and have not been fitted to completed sales. A new or nearly new bike’s upper negotiation range can exceed the reference price.
 
-The one-hour signed session is a demo assumption. Public credentials grant shared access. Logout expires the browser cookie but cannot revoke a copied token. Do not use this login for private information.
+## Run on your computer
 
-## Deployment
+Install [Node.js 24 with npm](https://nodejs.org/en/download) (the tested version). Download and unzip the source or clone the repository. Open a terminal in the folder containing package.json.
 
-Use this directory as the Vercel project root. Set the three variables in .env.example in the project environment with a new production secret. Keep .env.local out of source control. After deployment verify anonymous rejection, login, the example above, invalid input and logout on the live URL before publishing it here.
+1. Install dependencies with `npm ci`.
+2. Copy `.env.example` to `.env.local`. Keep the demo username and password. If you already have a configured file, keep it.
+3. Generate a private signing key with the command below. Paste its output after `SESSION_SECRET=` in `.env.local` and save. The key signs the login cookie. Keep it out of Git.
 
-## Local verification record
+   ```sh
+   node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+   ```
 
-On 2026-12-28 a clean copy installed with npm ci using the local npm cache. All ten Node tests, lint, strict type checking, production build and the HTTP suite passed. A separate missing-secret run returned a sanitized HTTP 500. Headless Chromium exercised login, inspection rejection, failed request and retry, all five worked buying prices, dependent resets and logout at 375 and 1280 CSS pixels. Viewport sizes are chosen test cases. HTTP status definitions follow [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html#section-15). Browser checks were run separately from the project dependencies. No physical handset test was performed.
+4. Run `npm run dev` and open [localhost:3000](http://localhost:3000). Sign in with the demo credentials above.
 
-## Live verification
+## Check the project
 
-The production Vercel deployment passed the HTTP contract suite and both Chromium viewport runs on 2026-12-28. The final run started interacting immediately, after an earlier check revealed a selection could be lost during hydration. Both forms now disable input until React is ready. Production was deployed from local source files, without a Git repository link. Changes require redeployment.
+| Command | What it checks |
+|---|---|
+| `npm test` | Worked prices, guided answers, input limits, data and login sessions |
+| `npm run test:http` | API responses and sign-in. Run in a second terminal with the local server running. |
+| `npm run lint` | Code quality |
+| `npm run typecheck` | Strict TypeScript checks |
+| `npm run build` then `npm start` | Production build and local preview. Stop the development server first. |
+
+## Design notes
+
+Next.js serves the UI and API together. The chat uses predefined questions and the same validation rules as the form. No AI service or database is needed. The server validates each submission and looks up its price from local JSON. The [pricing function](lib/pricing.ts) receives the year and [settings](data/pricing.json) explicitly so tests can reproduce results.
+
+The shared demo uses a signed cookie with an assumed one-hour lifetime. Logout clears the browser cookie but cannot revoke a copied token. Use only demo data. For Vercel, configure the variables from .env.example with a fresh production signing key. The current deployment uses direct uploads, so pushing to GitHub alone does not publish changes.
+
+[Requirements](specs/requirements.md) · [Five worked examples](specs/pricing.md) · [API and design](specs/design.md) · [Tasks](specs/tasks.md)

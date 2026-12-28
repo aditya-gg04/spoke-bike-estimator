@@ -56,3 +56,9 @@
 33. **R33** Require exactly the fields in [design](design.md). Reject nulls, missing keys, extra keys, non-integers, numeric strings, unknown categories and mismatched MMV. Reject future years. Clear dependent selections when a parent changes. Never substitute an unknown variant.
 34. **R34** Distinguish missing service input from an explicit unknown history. Exclude non-running or major-damage bikes with an inspection message. Keep field values on recoverable failures and clear stale results on edit.
 35. **R35** Treat MMV as a replacement equivalent. Clearly disclose that year determines age only and historical trim availability is not validated. For a known discontinued trim require a reviewed current equivalent with an explanation or decline the estimate.
+
+## Guided estimator extension
+
+36. **R36** Offer a guided conversation and a quick form sharing the same answers. Ask one question at a time, allow corrections, preserve zero km and clear invalid dependent answers.
+37. **R37** Let a reviewer pin a quote and compare both dealer prices and changed inputs with another server estimate. Keep the pin in page memory only.
+38. **R38** Preserve the pricing formula, sign-in, validation and recovery behaviour. Explain how to try the comparison in the README.

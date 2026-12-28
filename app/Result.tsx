@@ -4,13 +4,13 @@ export type Quote = ReturnType<typeof estimate> & {
   reference: Reference;
   warnings: string[];
 };
-const money = (value: number) =>
+export const money = (value: number) =>
   new Intl.NumberFormat("en-IN", {
     style: "currency",
     currency: "INR",
     maximumFractionDigits: 0,
   }).format(value);
-const signed = (value: number) => (value > 0 ? "+" : "") + money(value);
+export const signed = (value: number) => (value > 0 ? "+" : "") + money(value);
 const labels = {
   age: "Age",
   distance: "Distance",

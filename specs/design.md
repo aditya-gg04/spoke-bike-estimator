@@ -70,3 +70,7 @@ Configure DEMO_USERNAME, DEMO_PASSWORD and SESSION_SECRET server-side locally an
 Use a labelled single-column mobile form, dependent MMV selectors, numeric keyboards, visible units and short condition descriptions. Offer an excluded condition option with an inspection explanation. Preserve blank numeric fields as missing. Disable duplicate submits, announce progress and freeze inputs while pending. Focus the first invalid field, preserve edits on retry, and prompt login on expiry. Show dealer perspectives, range and source date above a stacked breakdown. Keep warnings visible without relying on colour.
 
 Local snapshots are reproducible but can age. Recheck manually on updates. Calendar age loses month precision. Self-reports, varying local demand, repair costs and model-specific resale patterns limit accuracy. A shared schedule keeps comparisons auditable. No market accuracy claim.
+
+## Guided estimator
+
+Use a deterministic question list derived from catalogue options and bounds. Each choice advances to the next missing answer. Numeric replies require confirmation. Allow editing from the transcript, switching to a full form and starting over. Never submit an incomplete draft. Major damage stops the guided flow for inspection. Submit the same JSON in both modes. A comparison holds one prior response and its answers in component state. Show the signed difference between the two server totals and identify changed answers. No AI service, transcript storage or new endpoints.

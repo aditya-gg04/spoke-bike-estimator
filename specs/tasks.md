@@ -1,6 +1,6 @@
 # Implementation checklist
 
-Ordered by dependency. Tasks 1–13 complete. See the README for live URL, verification scope and catalogue caveats. Requirement links point to the relevant section of the [numbered brief](requirements.md). Acceptance checks describe future evidence.
+Ordered by dependency. Tasks 1–15 complete. See the README for live URL, verification scope and catalogue caveats. Requirement links point to the relevant section of the [numbered brief](requirements.md). Acceptance checks describe future evidence.
 
 1. **Obtain approval** · [R28](requirements.md#additional-acceptance-criteria-from-the-requester)  
    Done when the user approves the specs. Do not begin implementation before then.
@@ -28,3 +28,8 @@ Ordered by dependency. Tasks 1–13 complete. See the README for live URL, verif
     Done when a clean checkout follows the README through setup, environment configuration, run, tests, lint, type check and production build. Record actual outcomes. Include pricing rationale, a worked calculation, sources, assumptions, trade-offs and limitations.
 13. **Deploy and verify the submission** · [R15–R19](requirements.md#deliverables-for-the-eventual-submission), [R20, R26–R27](requirements.md#additional-acceptance-criteria-from-the-requester)  
     Done when Vercel has the server settings, the README contains the real URL and demo credentials, and a fresh browser session verifies login, estimate, invalid input, logout and protected API denial on the live deployment. Ensure the submitted source contains no signing secret.
+
+14. **Guided entry** · [R36, R38](requirements.md#guided-estimator-extension)
+    Done when edits, zero km, excluded condition, switching modes and dependent selection resets pass checks.
+15. **Compare estimates** · [R37–R38](requirements.md#guided-estimator-extension)
+    Done when changing an answer shows both price differences, reset clears the comparison and the README walkthrough reproduces it.
