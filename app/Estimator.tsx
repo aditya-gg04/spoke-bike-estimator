@@ -56,7 +56,8 @@ export default function Estimator(settings: Settings) {
   function focusQuestion() {
     requestAnimationFrame(() => {
       const next = document.getElementById("question");
-      next?.focus({ preventScroll: true });
+      if (!next?.contains(document.activeElement))
+        next?.focus({ preventScroll: true });
       next?.scrollIntoView({ block: "nearest" });
     });
   }
