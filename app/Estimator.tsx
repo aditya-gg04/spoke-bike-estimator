@@ -224,7 +224,9 @@ export default function Estimator(settings: Settings) {
                     </button>
                   ))}
                 </div>
-                {guided ? (
+                {!ready ? (
+                  <p role="status">Loading bike details…</p>
+                ) : guided ? (
                   <GuidedChat
                     list={list}
                     draft={draft}
