@@ -109,3 +109,11 @@ These manufacturer links and Delhi ex-showroom INR amounts were checked on 2026-
 The requested horizon is one year. Default added distance comes from kmPerYear (assumed 8,000 km). It is independent of the model's standard wear allowance. Zero additional use is valid. Keep registration year, owners, condition, service history and new-bike reference price fixed.
 
 Use today's existing quote. Call the same engine for next year first with the current odometer, then with the added kilometres. Attribute the change from today to the first future buying offer to age, including the updated mileage allowance. Attribute the remaining change to extra riding. The two signed differences add exactly to future offer minus today after engine rounding. Never reimplement depreciation or dealer margins. Skip both future evaluations outside the supported age or distance bounds.
+
+## Pricing parity during migration
+
+Freeze the JSON and expected results from Git revision `f39c3df` before replacing the data loader. Keep the existing source dates, proxy labels, bounds, default annual distance and rounding. Treat catalogue refreshes and rule changes as separate releases. None of the coefficients change in this migration.
+
+For each new calculation the server captures the UTC year once and resolves the selected reference and active rule document together. Pass these values explicitly to the engine for today and every projection scenario. The version identifies the whole rule document, including validation bounds. Reject incompatible documents before activation. A change to calculation code requires a new rules version and regression review even when coefficients stay fixed.
+
+Compare the entire legacy result against fixed expectations, excluding only new persistence metadata. Cover all seeded variants, the five examples above, age and odometer limits, distance penalty transitions, owner bands, condition and service choices, rounding ties, capped ranges and unavailable projections. Never generate expected values using the migrated implementation. Historical results come from saved snapshots and never get repriced on read.

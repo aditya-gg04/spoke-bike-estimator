@@ -37,8 +37,8 @@ Source: Software Engineering Internship Assessment, “Used Bike Price Estimator
 
 ## Additional acceptance criteria from the requester
 
-20. **R20** Use Next.js, strict TypeScript, JSON files, no database and Vercel.
-21. **R21** Keep pricing pure and independent of the UI and API. Put all factor settings in one config file.
+20. **R20** Use Next.js, strict TypeScript, Neon PostgreSQL and Vercel. Retain JSON as seed data. R49 supersedes the original JSON-only storage constraint.
+21. **R21** Keep pricing pure and independent of the UI and API. Put all factor settings in a single configuration document per version.
 22. **R22** Validate on the server. Use consistent errors and appropriate HTTP statuses.
 23. **R23** Show signed INR effects and reconciling totals for each price, plus a range.
 24. **R24** Test the five worked examples, boundaries and invalid inputs.
@@ -49,7 +49,7 @@ Source: Software Engineering Internship Assessment, “Used Bike Price Estimator
 
 ## Decisions and validation
 
-29. **R29** R42 expands the original sample to seven makes. The current catalogue contains 29 models with 1–3 variants each. Use Delhi manufacturer ex-showroom snapshots. Store amount, URL, check date and provenance per variant. Explicitly flag assumptions and discontinued-model proxies. No runtime price fetching.
+29. **R29** R42 expands the original sample to seven makes. The current catalogue contains 29 models with 1–3 variants each. Use Delhi manufacturer ex-showroom snapshots. Store amount, URL, check date and provenance per variant. Explicitly flag assumptions and discontinued-model proxies. No runtime manufacturer requests.
 30. **R30** Use dealer buy and resale perspectives, condition and service history. Require shared demo login for the estimator and estimate API.
 31. **R31** Per user decision accept ages 0–15 inclusive. The server supplies the UTC calendar year. Explain that older bikes need individual inspection because the depreciation schedule ends there. This is a modelling limit, not a legal rule.
 32. **R32** Assumed demo limits are 0–300,000 whole km and 1–10 owners including the present owner. These broad limits catch likely entry errors. Never silently clamp. Accept zero km, even for an old bike, with a reminder to confirm the odometer. Confirm unusually high use via a nonblocking warning when the mileage penalty reaches its cap.
@@ -81,3 +81,15 @@ Source: Software Engineering Internship Assessment, “Used Bike Price Estimator
 46. **R46** Limit the upper negotiation endpoint to the reference price. Preserve the central estimates, lower bound and projection. Test factor ordering, age and mileage interactions, extreme usage and configuration errors.
 47. **R47** Put the source, limitations and calculation ahead of optional tools. Summarize the submitted inputs and explain the projection in everyday language.
 48. **R48** Separate guided and quick entry from state management. Align the documentation, show a reproducible example and verify the final package.
+
+## Neon persistence
+
+Proposed scope, pending approval. Existing requirements continue except for the storage changes to R20 and R21.
+
+49. **R49** Migrate an empty PostgreSQL database and seed the complete catalogue and initial pricing rules from the existing JSON. Repeat runs must preserve existing data and active settings.
+50. **R50** Use pooled Neon connections for runtime reads and writes. Validate catalogue and config before use. Make rule versions immutable and allow atomic activation and rollback.
+51. **R51** Inject rules into validation, pricing and projection. Preserve baseline results exactly for identical inputs, reference, rules and UTC year. No database, clock or file access inside the engine.
+52. **R52** Save each explicit estimate or comparison once per submission, including its inputs, source, pricing version and full result. Retried and concurrent requests must be safe. Projection edits and pins do not save.
+53. **R53** Provide authenticated, indexed, newest-first paginated history and read-only details. Isolate demo sessions. Retain the original calculation across catalogue and rule changes.
+54. **R54** Handle database failures without fabricated results, leaked internals or lost drafts. Make retries safe even if the write outcome is unknown.
+55. **R55** Test migrations, parity, concurrency, history isolation, pagination, failures and recovery against disposable PostgreSQL. Document deployment and operational limits. Exclude Redis, queues and microservices.

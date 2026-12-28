@@ -47,3 +47,34 @@ Ordered by dependency. Tasks 1–20 complete. See the README for the demo and ca
 
 20. **Submission review** · [R46–R48](requirements.md#submission-refinements)
     Done when the cap and factor properties pass, warnings and calculations precede scenarios, both entry modes preserve answers, and the README example matches the tested release.
+
+## Neon persistence
+
+Tasks 1–20 describe the pre-migration release. Tasks below are pending approval. Use the [storage and API design](design.md#neon-persistence-proposal) and [parity plan](pricing.md#pricing-parity-during-migration).
+
+21. **Approve scope** · [R49–R55](requirements.md#neon-persistence)
+    Done when the user approves session visibility, cleanup, save triggers and migration design.
+
+22. **Freeze baseline** · [R51](requirements.md#neon-persistence)
+    Done when deterministic fixtures from f39c3df cover the parity matrix and pass against that release before any loader changes.
+
+23. **Migrate disposable PostgreSQL** · [R49–R50](requirements.md#neon-persistence)
+    Done when fresh and repeat migrations pass, checksum drift fails and an injected failure rolls back both schema and ledger entry.
+
+24. **Seed and publish** · [R49–R51](requirements.md#neon-persistence)
+    Done when every source field and rule matches JSON, bad seeds leave no partial data, activation and rollback are atomic and rerunning seed preserves newer settings.
+
+25. **Connect and inject rules** · [R50–R51, R54](requirements.md#neon-persistence)
+    Done when pooled reads supply catalogue and bounds, the pure engine passes all frozen cases, alternate rules affect both scenarios and timeouts release clients. Run parity tests before changing submission flows.
+
+26. **Save safely** · [R52–R54](requirements.md#neon-persistence)
+    Done when parallel identical submissions produce a single row, changed payloads conflict, invalid input writes nothing and a lost response can be replayed after a rule change or variant retirement.
+
+27. **Protect and page history** · [R53–R55](requirements.md#neon-persistence)
+    Done when tests cover tied timestamps, concurrent inserts, empty and final pages, bad cursors, cross-session IDs, expiry, cleanup and unchanged snapshots after price edits. Inspect query plans with representative data.
+
+28. **Integrate both entry modes** · [R52–R54](requirements.md#neon-persistence)
+    Done when mobile checks show explicit saves, unsaved projection edits, private history after refresh and safe retries during simulated outages without lost answers or duplicates.
+
+29. **Verify rollout** · [R49–R55](requirements.md#neon-persistence)
+    Done when the README covers local setup, pooled and direct secrets, migration, seed, retention, rollback and infrastructure trade-offs. Record test, type, lint, build and isolated Neon smoke results, including recovery after disconnection. Flag any unrun checks.
