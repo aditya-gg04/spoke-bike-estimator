@@ -48,3 +48,19 @@ test("guided answers distinguish zero from blank and reject unsupported values",
     } else assert.ok(!answered(q, "excluded"));
   }
 });
+
+test("switching makes invalidates both the old model and variant", () => {
+  for (const row of catalogue) {
+    const d = {
+      ...draft,
+      make: row.make,
+      model: row.model,
+      variantId: row.variantId,
+    };
+    const next = update(d, "make", row.make === "Hero" ? "TVS" : "Hero");
+    assert.equal(next.model, "");
+    assert.equal(next.variantId, "");
+    assert.ok(!validate(payload(next), 2026).ok);
+    assert.ok(!validate({ ...payload(d), make: next.make }, 2026).ok);
+  }
+});

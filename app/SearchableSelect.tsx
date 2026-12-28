@@ -170,9 +170,13 @@ function SearchBox({
       {open && (
         <>
           <p role="status">
-            {found.length
-              ? `Showing ${visible.length} of ${found.length} matches`
-              : "No match. Check the spelling or clear your search. Only listed options can be priced."}
+            {!found.length
+              ? "No match. Check the spelling or clear your search. Only listed options can be priced."
+              : visible.length < found.length
+                ? `Showing ${visible.length} of ${found.length} matches`
+                : found.length === 1
+                  ? "1 match"
+                  : `${found.length} matches · Scroll or type to filter`}
           </p>
           {visible.length < found.length && (
             <button

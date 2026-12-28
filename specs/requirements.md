@@ -67,3 +67,5 @@
 40. **R40** Collapse earlier answers during entry, keep edits accessible and show the complete review before submission.
 
 41. **R41** Present entry and results in a single centered column. Group both dealer prices above the calculation, keep edits and comparison available, and avoid uneven side-by-side panels.
+
+42. **R42** Expand R29 beyond the initial sample with Hero, TVS, Yamaha, Suzuki and Royal Enfield. Require manufacturer Delhi ex-showroom sources, label launch prices and test automatic search at both make and model level.

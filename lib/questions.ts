@@ -31,7 +31,9 @@ export type Question = {
   hint?: string;
 } & ({ choices: Choice[] } | { min: number; max: number });
 function choices(values: string[]) {
-  return [...new Set(values)].map((value) => ({ value, label: value }));
+  return [...new Set(values)]
+    .sort((a, b) => a.localeCompare(b, "en", { numeric: true }))
+    .map((value) => ({ value, label: value }));
 }
 export function questions(
   { options, year, maxAge, maxKm, maxOwners }: Settings,

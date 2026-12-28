@@ -1,3 +1,4 @@
+import { catalogue } from "../lib/data.ts";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 const base = process.env.TEST_URL ?? "http://localhost:3000";
@@ -75,6 +76,19 @@ test("HTTP contract", async () => {
   assert.equal(quote.sellingInr, 72855);
   assert.equal(quote.buyingInr, 65569);
   assert.equal(quote.warnings.length, 2);
+  for (const { make, model, variantId, priceInr, sourceUrl } of catalogue) {
+    const response = await send("estimate", 200, {
+      ...bike,
+      make,
+      model,
+      variantId,
+    });
+    const result = await response.json();
+    assert.equal(result.reference.variantId, variantId);
+    assert.equal(result.reference.sourceUrl, sourceUrl);
+    assert.equal(result.reference.priceInr, priceInr);
+    assert.ok(result.buyingInr > 0 && result.buyingInr < result.sellingInr);
+  }
   const logout = await send("session", 204, null, "", {}, "DELETE");
   assert.match(logout.headers.get("set-cookie")!, /Max-Age=0/i);
   cookie += "x";

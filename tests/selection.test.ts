@@ -34,3 +34,34 @@ test("a late match stays discoverable in a large catalogue", () => {
   }));
   assert.deepEqual(matches(rows, "model-99"), [rows[99]]);
 });
+
+test("expanded catalogue supports make and model search and rejects mismatched sources", async () => {
+  const { catalogue, checkData, rules } = await import("../lib/data.ts");
+  const { empty, questions } = await import("../lib/questions.ts");
+  const settings = { options: catalogue, year: 2026, ...rules };
+  const makes = questions(settings, empty)[0];
+  const models = questions(settings, { ...empty, make: "Hero" })[1];
+  assert.ok("choices" in makes && "choices" in models);
+  assert.equal(layout(makes.choices.length), "search");
+  assert.equal(layout(models.choices.length), "search");
+  assert.equal(
+    matches(makes.choices, "royal-enfield")[0].value,
+    "Royal Enfield",
+  );
+  assert.equal(matches(models.choices, "splendor+")[0].value, "Splendor Plus");
+  for (const make of ["Hero", "TVS", "Yamaha", "Suzuki", "Royal Enfield"]) {
+    const rows = catalogue.filter((r) => r.make === make);
+    assert.ok(
+      rows.length > 0 &&
+        rows.every(
+          (r) => r.basis !== "assumed" && r.sourceUrl.startsWith("https://"),
+        ),
+    );
+    assert.throws(() =>
+      checkData(
+        [{ ...rows[0], sourceUrl: "https://www.bajajauto.com/" }],
+        rules,
+      ),
+    );
+  }
+});

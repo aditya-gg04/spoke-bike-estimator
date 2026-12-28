@@ -17,7 +17,7 @@ Find out what a dealer in Delhi might **pay you** for a used motorcycle or scoot
 
 ### Finding a model
 
-Choose **Honda → Search models** and type `sp-125` to find **SP125**. You can also use the arrow keys and Enter. Escape closes the list. If you can’t find your model, check the make under **Review or edit answers**. Don’t substitute another model.
+Search for **Honda**, select it, then choose **Search models** and type `sp-125` to find **SP125**. You can also use the arrow keys and Enter. Escape closes the list. If you can’t find your model, check the make under **Review or edit answers**. Don’t substitute another model.
 
 The guide asks you to confirm a single match. Short lists use buttons. Search appears automatically from six choices. For more than fifteen choices, the first six matches appear with an option to browse all. These are display choices, not popularity rankings.
 
@@ -51,8 +51,8 @@ For the average-condition example, ₹80,950 − ₹8,095 = ₹72,855. The other
 
 ## What to keep in mind
 
-- The [catalogue](data/catalogue.json) covers eight models and ten variants. Choose only a listed match. Registration year determines age, but the app cannot verify which variants were available that year.
-- Sources were checked on 2026-12-28. The Honda entries and Pulsar 150 use historical launch prices. The [Platina 110 page](https://legacy.bajajauto.com/bikes/platina/platina-110) lists both ₹72,428 and ₹69,714. Spoke uses the headline ₹72,428 and displays a warning.
+- The [catalogue](data/catalogue.json) covers 29 models and 46 variants across seven makes. Choose only a listed match. Registration year determines age, but the app cannot verify which variants were available that year.
+- Sources were checked on 2026-12-28. Honda, Yamaha, the Pulsar 150 and Bullet 350 use historical launch prices. See the [expanded price list](specs/pricing.md#expanded-catalogue) for manufacturer links. The [Platina 110 page](https://legacy.bajajauto.com/bikes/platina/platina-110) lists both ₹72,428 and ₹69,714. Spoke uses the headline ₹72,428 and displays a warning.
 - The model covers ages 0–15 under the project brief. Older, seriously damaged or non-running bikes need individual inspection.
 - The rules use self-reported details and have not been fitted to completed sales. A new or nearly new bike’s upper negotiation range can exceed the reference price.
 

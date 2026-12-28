@@ -11,6 +11,16 @@ export type Reference = Omit<
   proxyReason: string | null;
 };
 
+const domains: Record<string, string> = {
+  Honda: "honda2wheelersindia.com",
+  Bajaj: "bajajauto.com",
+  Hero: "heromotocorp.com",
+  TVS: "tvsmotor.com",
+  Suzuki: "suzukimotorcycle.co.in",
+  Yamaha: "yamaha-motor-india.com",
+  "Royal Enfield": "royalenfield.com",
+};
+
 export function checkData(rows: Reference[], config: Rules) {
   const ids = new Set<string>(),
     selections = new Set<string>();
@@ -34,10 +44,6 @@ export function checkData(rows: Reference[], config: Rules) {
     ids.add(variantId);
     selections.add(selection);
     const source = sourceUrl ? new URL(sourceUrl) : null;
-    const domains: Record<string, string> = {
-      Honda: "honda2wheelersindia.com",
-      Bajaj: "bajajauto.com",
-    };
     if (
       ![make, model, variant, variantId].every(
         (v) => typeof v === "string" && v.trim(),
@@ -47,6 +53,7 @@ export function checkData(rows: Reference[], config: Rules) {
       !["product", "launch", "assumed"].includes(basis) ||
       (!(basis === "assumed" && sourceUrl === null) &&
         (!source ||
+          !Object.hasOwn(domains, make) ||
           source.protocol !== "https:" ||
           !("." + source.hostname).endsWith("." + domains[make]))) ||
       new Date(checkedOn).toISOString().slice(0, 10) !== checkedOn ||

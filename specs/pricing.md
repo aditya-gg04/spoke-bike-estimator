@@ -63,3 +63,31 @@ Inputs and valuation year 2026 are assumed fixtures. All arithmetic outputs deri
 | E | 88,747 | −8,875 → 79,872 | 4,437 | 84,310–93,184 |
 
 A exercises half-up rounding. B's excess 10,000 km costs 5% of the age-adjusted amount. C shows both positive adjustments at exactly expected use. D hits both caps. E demonstrates a fractional 0.5% mileage deduction. Cases are synthetic and make no claim about historical trim availability.
+
+## Expanded catalogue
+
+These manufacturer links and Delhi ex-showroom INR amounts were checked on 2026-12-28. Product pages are snapshots. Launch announcements are historical. The original eight-model sample remains unchanged. Hero Plus names correspond to the manufacturer’s + symbol. TVS prices use the variant table. The Hunter and Classic rows use the Delhi starting figure in the page text, excluding the colour table labelled Chennai. The same illustrative depreciation rules apply across all makes, including premium motorcycles. This is not a sales ranking or a model-specific market calibration.
+
+| Manufacturer source | Variants and reference prices | Basis |
+|---|---|---|
+| [Hero Splendor Plus](https://www.heromotocorp.com/en-in/motorcycles/splendor-plus-price-in-delhi-in-del.html) | Drum Brake OBD2B ₹78912 · i3S OBD2B ₹80045 | product |
+| [Hero HF Deluxe](https://heromotocorp.com/en-in/motorcycles/hf-deluxe-price-in-delhi-in-del.html) | All Black OBD2B ₹59477 · Self Cast OBD2B ₹68792 | product |
+| [Hero Glamour](https://heromotocorp.com/en-in/motorcycles/glamour-price-in-delhi-in-del.html) | Drum Brake OBD2B ₹85463 · Disc Brake OBD2B ₹89151 | product |
+| [Hero Xtreme 125R](https://heromotocorp.com/en-in/motorcycles/xtreme-125r-price-in-delhi-in-del.html) | IBS OBD2B ₹91500 · ABS OBD2B ₹96700 | product |
+| [Hero Destini 125](https://www.heromotocorp.com/en-in/scooters/new-destini-125-price-in-delhi-in-del.html) | VX ₹80138 · ZX ₹89497 · ZX+ ₹90019 | product |
+| [Hero Passion Plus](https://heromotocorp.com/en-in/motorcycles/passion-plus-price-in-delhi-in-del.html) | Drum Brake OBD2B ₹81413 · Disc ₹85213 | product |
+| [Hero Super Splendor XTEC 2.0](https://www.heromotocorp.com/en-in/motorcycles/super-splendor-xtec-2-0-price-in-delhi-in-del.html) | Drum ₹87500 · Disc ₹91000 | product |
+| [TVS Jupiter 110](https://www.tvsmotor.com/tvs-jupiter/price-in-new-delhi) | Drum SXC ₹84925 · Disc SXC ₹87525 | product |
+| [TVS Raider 125](https://www.tvsmotor.com/tvs-raider/price-in-new-delhi) | iGO ₹95350 · Split Seat ₹95350 | product |
+| [TVS NTORQ 125](https://www.tvsmotor.com/tvs-ntorq/price-in-new-delhi) | Disc ₹84850 · Race Edition ₹90300 | product |
+| [Suzuki Access 125](https://www.suzukimotorcycle.co.in/product-details/all-new-access-125-bluetooth-enabled/price-in-delhi) | Standard Drum ₹83086 · Special Edition Disc ₹89929 | product |
+| [Suzuki Burgman Street](https://www.suzukimotorcycle.co.in/product-details/burgman-street-ex/price-in-delhi) | EX ₹114703 | product |
+| [Suzuki Gixxer](https://www.suzukimotorcycle.co.in/product-details/gixxer-sf/price-in-delhi) | OBD-2B ₹137221 | product |
+| [Suzuki Gixxer SF](https://www.suzukimotorcycle.co.in/product-details/gixxer-sf/price-in-delhi) | Special Edition OBD-2B ₹141190 | product |
+| [Yamaha Fascino 125](https://www.yamaha-motor-india.com/news-yamaha_hybrid_scooter_range_launched_with_smarter_tech_and_striking_new_colours.html) | Fi Hybrid ₹80750 · S Fi Hybrid ₹95850 | launch |
+| [Yamaha RayZR 125](https://www.yamaha-motor-india.com/news-yamaha_hybrid_scooter_range_launched_with_smarter_tech_and_striking_new_colours.html) | Fi Hybrid ₹79340 · Street Rally Fi Hybrid ₹92970 | launch |
+| [Yamaha FZ-X](https://www.yamaha-motor-india.com/news-yamaha_launches_fz-x_hybrid_motorcycle_with_color_tft_meter_and_turn_by_turn_navigation.html) | Standard ₹129990 · Hybrid ₹149990 | launch |
+| [Yamaha FZ-S](https://www.yamaha-motor-india.com/news-yamaha_launches_Indias_first_hybrid_motorcycle_in_the_150cc_category_2025_fz-s_fi_hybrid.html) | Fi Hybrid ₹144800 | launch |
+| [Royal Enfield Hunter 350](https://www.royalenfield.com/in/en/motorcycles/hunter-350/prices-in-delhi/) | Base ₹137640 | product |
+| [Royal Enfield Classic 350](https://www.royalenfield.com/in/en/motorcycles/classic-350/prices-in-delhi/) | Base ₹188934 | product |
+| [Royal Enfield Bullet 350](https://www.royalenfield.com/content/dam/royal-enfield/india/our-world/news-and-media/news/product-launches/bullet-350-battalion-black-edition/press-release-battlion-black.pdf#page=1) | Battalion Black ₹174730 | launch |
