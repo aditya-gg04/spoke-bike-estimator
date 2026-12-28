@@ -1,6 +1,7 @@
 {
   "dependencies": {
     "next": "^16.5.3",
+    "pg": "^8.23.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
@@ -11,14 +12,17 @@
     "build": "next build",
     "start": "next start",
     "test": "node --test --test-isolation=none tests/*.test.ts",
-    "lint": "eslint app lib tests",
+    "lint": "eslint app lib tests scripts",
     "typecheck": "tsc --noEmit",
     "test:http": "node --env-file=.env.local tests/http.ts",
-    "prebuild": "node lib/data.ts"
+    "prebuild": "node lib/data.ts",
+    "db": "node --env-file-if-exists=.env.local scripts/admin.ts",
+    "test:db": "node --env-file-if-exists=.env.local --test tests/database.ts"
   },
   "private": true,
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",

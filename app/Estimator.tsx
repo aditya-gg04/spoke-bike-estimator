@@ -15,10 +15,12 @@ import Result, { type Quote } from "./Result";
 import GuidedChat from "./GuidedChat";
 import QuickForm from "./QuickForm";
 import Projection from "./Projection";
+import History from "./History";
 import Bike from "./Bike";
 
 import Comparison, { type Snapshot } from "./Comparison";
 export default function Estimator(settings: Settings) {
+  const retryKey = useRef<string | null>(null);
   const ready = useReady();
   const [guided, setGuided] = useState(true);
   const [draft, setDraft] = useState(empty);
@@ -49,6 +51,7 @@ export default function Estimator(settings: Settings) {
   function change(key: Field, value: string) {
     clear();
     if (guided) setEditing(key);
+    retryKey.current = null;
     setDraft(update(draft, key, value));
   }
   function focusQuestion() {
@@ -73,6 +76,7 @@ export default function Estimator(settings: Settings) {
   }
   function reset() {
     clear();
+    retryKey.current = null;
     setDraft(empty);
     setEditing(undefined);
     setPin(undefined);
@@ -99,16 +103,24 @@ export default function Estimator(settings: Settings) {
     clear();
     setPending(true);
     try {
-      const response = await fetch("/api/estimate", {
+      retryKey.current ??= crypto.randomUUID();
+      const response = await fetch("/api/estimates", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "Idempotency-Key": retryKey.current,
+        },
         body: JSON.stringify(payload(draft)),
       });
       const value = await response.json();
       if (!response.ok) {
         setExpired(response.status === 401);
         setErrors(value.error.fields);
-        setMessage(value.error.message);
+        setMessage(
+          response.status >= 500
+            ? "We couldn’t confirm your saved estimate. Retry with the same details."
+            : value.error.message,
+        );
         const invalid = list.find((q) => value.error.fields[q.key]);
         if (invalid) {
           if (guided) {
@@ -122,14 +134,17 @@ export default function Estimator(settings: Settings) {
             );
         }
       } else {
-        setQuote(value);
+        retryKey.current = null;
+        setQuote({ ...value.result, pricingVersion: value.pricingVersion });
         requestAnimationFrame(() => {
           result.current?.focus({ preventScroll: true });
           window.scrollTo(0, 0);
         });
       }
     } catch {
-      setMessage("Could not get a price. Check your connection and retry.");
+      setMessage(
+        "We couldn’t confirm your saved estimate. Retry with the same details.",
+      );
     } finally {
       setPending(false);
     }
@@ -138,6 +153,7 @@ export default function Estimator(settings: Settings) {
     <>
       <header>
         <strong className="brand">◈ spoke</strong>
+        <History disabled={!ready || pending} />
         <button disabled={!ready || pending} className="link" onClick={logout}>
           Sign out ↗
         </button>
@@ -242,6 +258,11 @@ export default function Estimator(settings: Settings) {
                     change={change}
                     errors={errors}
                   />
+                )}
+                {(!guided || !active) && (
+                  <p className="saveNote">
+                    Estimates are saved for this login only.
+                  </p>
                 )}
                 <div role="alert">
                   {message}{" "}

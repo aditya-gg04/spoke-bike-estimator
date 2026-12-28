@@ -50,7 +50,7 @@ Ordered by dependency. Tasks 1–20 complete. See the README for the demo and ca
 
 ## Neon persistence
 
-Tasks 1–20 describe the pre-migration release. Tasks below are pending approval. Use the [storage and API design](design.md#neon-persistence-proposal) and [parity plan](pricing.md#pricing-parity-during-migration).
+Tasks 1–20 describe the pre-migration release. Tasks 21–28 were implemented and checked locally. Task 29 still requires isolated Neon verification. Use the [storage and API design](design.md#neon-persistence) and [parity plan](pricing.md#pricing-parity-during-migration).
 
 21. **Approve scope** · [R49–R55](requirements.md#neon-persistence)
     Done when the user approves session visibility, cleanup, save triggers and migration design.
@@ -78,3 +78,10 @@ Tasks 1–20 describe the pre-migration release. Tasks below are pending approva
 
 29. **Verify rollout** · [R49–R55](requirements.md#neon-persistence)
     Done when the README covers local setup, pooled and direct secrets, migration, seed, retention, rollback and infrastructure trade-offs. Record test, type, lint, build and isolated Neon smoke results, including recovery after disconnection. Flag any unrun checks.
+
+### Local verification record
+
+- Before API and UI changes, 57 saved baseline cases spanning all 46 variants matched against seeded PostgreSQL, including complete reference data, warnings and projections.
+- Final runs passed 28 unit tests, 5 PostgreSQL integration tests, 2 HTTP suites, lint, strict TypeScript and the production build. PostgreSQL 19 ran locally. The HTTP and browser checks used the restricted role documented in [database setup](../docs/postgres.md).
+- Browser checks at 375 and 1098 CSS pixels covered guided and quick entry, comparisons, opening and closing history, and a dropped response after commit followed by retry. Stopping PostgreSQL produced 503 responses on save and history plus a catalogue reload prompt. Restarting allowed creation and replay.
+- Still pending for task 29: isolated Neon connection, pooled runtime and recovery checks. No hosted environment was migrated or deployed.

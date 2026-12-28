@@ -31,7 +31,22 @@ export async function handle(
     )
       return failure(403, "ORIGIN_REJECTED", "Use the estimator on this site.");
     return await action();
-  } catch {
+  } catch (error) {
+    if (
+      error instanceof Error &&
+      (("code" in error &&
+        /^(08|57P0|53300|57014|E(CONN|TIMEDOUT|AI_AGAIN|NOTFOUND|PIPE))/.test(
+          String(error.code),
+        )) ||
+        /connection terminated|timeout exceeded|connection timeout/i.test(
+          error.message,
+        ))
+    )
+      return failure(
+        503,
+        "DATABASE_UNAVAILABLE",
+        "Database temporarily unavailable. Retry with the same details.",
+      );
     return failure(
       500,
       "INTERNAL_ERROR",

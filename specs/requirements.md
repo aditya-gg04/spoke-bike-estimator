@@ -84,7 +84,7 @@ Source: Software Engineering Internship Assessment, “Used Bike Price Estimator
 
 ## Neon persistence
 
-Proposed scope, pending approval. Existing requirements continue except for the storage changes to R20 and R21.
+Approved scope. Existing requirements continue except for the storage changes to R20 and R21.
 
 49. **R49** Migrate an empty PostgreSQL database and seed the complete catalogue and initial pricing rules from the existing JSON. Repeat runs must preserve existing data and active settings.
 50. **R50** Use pooled Neon connections for runtime reads and writes. Validate catalogue and config before use. Make rule versions immutable and allow atomic activation and rollback.

@@ -1,4 +1,4 @@
-import { catalogue, rules } from "./data.ts";
+import type { Reference, Rules } from "./contracts.ts";
 import type { Details } from "./pricing.ts";
 
 export type Submission = Details & {
@@ -20,7 +20,9 @@ const keys = [
   "serviceHistory",
   "annualKm",
 ];
-export function validate(body: unknown, year: number) {
+// Check structure without relying on the current year's bounds or active rules.
+// Replays must still work after a pricing version or catalogue change.
+export function structure(body: unknown) {
   const fields: Record<string, string> = {};
   if (!objectBody(body) || Object.keys(body).some((k) => !keys.includes(k)))
     return {
@@ -28,6 +30,37 @@ export function validate(body: unknown, year: number) {
       message: "Send only the requested bike fields.",
       fields,
     } as const;
+  for (const key of keys) {
+    if (key === "annualKm" && !Object.hasOwn(body, key)) continue;
+    const value = body[key];
+    if (["registrationYear", "owners", "kmDriven", "annualKm"].includes(key)) {
+      if (!Number.isSafeInteger(value)) fields[key] = "Enter a whole number.";
+    } else if (
+      typeof value !== "string" ||
+      !value.trim() ||
+      value.includes("\0")
+    ) {
+      fields[key] = "Choose an available option.";
+    }
+  }
+  if (Object.keys(fields).length)
+    return {
+      ok: false,
+      message: "Check the highlighted fields.",
+      fields,
+    } as const;
+  return { ok: true, body } as const;
+}
+export function validate(
+  value: unknown,
+  year: number,
+  catalogue: Reference[],
+  rules: Rules,
+) {
+  const shape = structure(value);
+  if (!shape.ok) return shape;
+  const { body } = shape;
+  const fields: Record<string, string> = {};
   const reference = catalogue.find(
     (r) =>
       r.make === body.make &&

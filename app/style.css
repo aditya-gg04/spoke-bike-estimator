@@ -670,3 +670,53 @@ aside h3 {
 .report .comparison {
   margin-bottom: 16px;
 }
+.savedLink {
+  margin-left: auto;
+}
+.saved {
+  width: min(760px, 96%);
+  max-height: 90dvh;
+  border: 0;
+  border-radius: 18px;
+  padding: clamp(10px, 3vw, 26px);
+  color: inherit;
+  background: #f4f5ee;
+}
+.saved::backdrop {
+  background: #102e27a8;
+}
+.saved h2 {
+  margin: 0;
+}
+.savedRow {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  background: white;
+  color: inherit;
+  width: 100%;
+  margin: 0 0 10px;
+  border: 1px solid #ccd5c9;
+}
+.savedRow span,
+.saveNote {
+  font-weight: 400;
+  font-size: 14px;
+}
+.savedRow:hover {
+  background: #e6efdf;
+}
+.saved .report {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 480px) {
+  .saved .paper {
+    padding: 12px;
+  }
+  .saved table {
+    font-size: 12px;
+  }
+  header .link {
+    padding-inline: 4px;
+  }
+}

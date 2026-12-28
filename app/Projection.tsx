@@ -34,6 +34,7 @@ export default function Projection({ quote, draft, maxKm, maxAge }: Props) {
         return;
       }
       if (
+        data.pricingVersion !== quote.pricingVersion ||
         data.valuationYear !== quote.valuationYear ||
         data.reference.priceInr !== quote.reference.priceInr ||
         data.buyingInr !== quote.buyingInr

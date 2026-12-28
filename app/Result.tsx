@@ -2,6 +2,7 @@ import type { Draft } from "../lib/questions";
 import type { estimateWithProjection } from "../lib/projection";
 import type { Reference } from "../lib/data";
 export type Quote = ReturnType<typeof estimateWithProjection> & {
+  pricingVersion: string;
   reference: Reference;
   warnings: string[];
 };
@@ -131,7 +132,8 @@ export default function Result({
           </tbody>
         </table>
         <p>
-          The range is a negotiation guide. Actual dealer offers may differ.
+          Pricing version {q.pricingVersion} · {q.valuationYear}. The range is a
+          negotiation guide. Actual dealer offers may differ.
         </p>
       </section>
       {children}

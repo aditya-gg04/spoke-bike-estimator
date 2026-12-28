@@ -1,6 +1,9 @@
+import { validate as validateInput } from "../lib/validation.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { validate } from "../lib/validation.ts";
+import { catalogue, rules } from "../lib/data.ts";
+const validate = (body: unknown, year: number) =>
+  validateInput(body, year, catalogue, rules);
 const valid = {
   make: "Honda",
   model: "Activa",

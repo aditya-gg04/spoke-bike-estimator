@@ -4,7 +4,7 @@
 
 ## Boundaries
 
-Next.js App Router with strict TypeScript on Vercel. The protected server page reads active Neon catalogue rows and settings and passes selectable catalogue entries and validation bounds to a client form. The server resolves the selection again on submission. Only the server supplies money, factors and UTC year. No manufacturer requests or client-side pricing. The persistence section below defines the proposed runtime.
+Next.js App Router with strict TypeScript on Vercel. The protected server page reads active Neon catalogue rows and settings and passes selectable catalogue entries and validation bounds to a client form. The server resolves the selection again on submission. Only the server supplies money, factors and UTC year. No manufacturer requests or client-side pricing. The persistence section below defines the runtime.
 
 | Path | Responsibility |
 |---|---|
@@ -14,7 +14,8 @@ Next.js App Router with strict TypeScript on Vercel. The protected server page r
 | app/GuidedChat.tsx, app/QuickForm.tsx, app/QuestionInput.tsx | Guided history and shared controls |
 | app/Result.tsx, app/Projection.tsx, app/Comparison.tsx | Prices, inputs, source, warnings, calculation, then optional scenarios |
 | app/api/session/route.ts | Sign in and sign out |
-| app/api/estimate/route.ts | Authenticate, parse, validate, invoke engine, serialize |
+| app/api/estimate/route.ts | Preview without saving |
+| app/api/estimates/ and app/History.tsx | Save, list and reopen estimates within a login session |
 | data/catalogue.json | Seed array, one entry per selectable variant |
 | data/pricing.json | Initial seed document for all [pricing](pricing.md) coefficients, thresholds, caps, category maps, rounding convention and validation bounds |
 | lib/pricing.ts | Pure estimate and rounding functions using explicit arguments |
@@ -91,9 +92,9 @@ Show the comparison on the results screen. Hide stale projections on edits and s
 
 For a manual browser regression, follow the README example in both modes. Check the reference and breakdown precede the projection. Edit annual distance to zero and confirm the current offer stays fixed. Compare a condition change, reset, then try a bike aged 15 and check that no future offer appears. Test a failed request and retry with the same details. Sign out and check that the estimator requires login again.
 
-The Vercel project uses direct source uploads. Set DEMO_USERNAME, DEMO_PASSWORD and a fresh SESSION_SECRET on the server. Do not upload .env.local or reuse its signing key. A GitHub push alone does not update this deployment.
+The Vercel project uses direct source uploads. Set DATABASE_URL, DEMO_USERNAME, DEMO_PASSWORD and a fresh SESSION_SECRET on the server. Do not upload .env.local or reuse its signing key. A GitHub push alone does not update this deployment.
 
-## Neon persistence proposal
+## Neon persistence
 
 ### Storage and rollout
 
@@ -123,7 +124,7 @@ Both entry modes call POST /api/estimates on explicit submission. Use the existi
 
 ### History and failures
 
-Shared credentials cannot identify a person. Sign a fresh random history scope into each login cookie and derive ownership exclusively from that cookie. Reject legacy cookies without scope. Explain that history survives refresh but a new login starts empty. As a proposed retention assumption, purge expired-session rows via an administrative cleanup command before each demo cycle, using the existing session lifetime from creation as a minimum retention period. Logout and expiry remove UI access immediately under the existing cookie limitations.
+Shared credentials cannot identify a person. Sign a fresh random history scope into each login cookie and derive ownership exclusively from that cookie. Reject legacy cookies without scope. Explain that history survives refresh but a new login starts empty. As a retention assumption, purge expired-session rows via an administrative cleanup command before each demo cycle, using the existing session lifetime from creation as a minimum retention period. Logout and expiry remove UI access immediately under the existing cookie limitations.
 
 - GET /api/estimates accepts optional limit (assumed default 10, allowed 1–50) and opaque cursor. Return 200 with items containing id, createdAt, make, model, variant, buyingInr and sellingInr, plus nextCursor or null. Encode the last returned timestamp at full database precision and UUID. Filter by session and strictly older (created_at, id) tuples, order both descending and fetch one extra row. Always apply scope independently of cursor data.
 - GET /api/estimates/{id} returns the saved creation object with 200. Show a mobile history list with loading, empty, retry and Load more states. Open read-only details with the original source and version. Keep the active draft and comparison separate.

@@ -11,18 +11,30 @@ export function settings() {
   if (!username || !password || !secret) throw Error("Missing demo settings");
   return { username, password, secret };
 }
+function sign(secret: string, body: string) {
+  return createHmac("sha256", secret).update(body).digest("hex");
+}
 export function issue(secret: string, expires = Date.now() + lifetime * 1000) {
-  const signature = createHmac("sha256", secret)
-    .update(String(expires))
-    .digest("hex");
-  return expires + "." + signature;
+  const body = expires + "." + crypto.randomUUID();
+  return body + "." + sign(secret, body);
+}
+export function sessionScope(token?: string) {
+  const { secret } = settings();
+  if (!token) return;
+  const [expires, scope, signature, ...extra] = token.split(".");
+  if (
+    extra.length ||
+    !scope ||
+    !signature ||
+    !Number.isSafeInteger(Number(expires)) ||
+    Number(expires) <= Date.now()
+  )
+    return;
+  const expected = Buffer.from(sign(secret, expires + "." + scope));
+  const actual = Buffer.from(signature);
+  if (actual.length === expected.length && timingSafeEqual(actual, expected))
+    return scope;
 }
 export function valid(token?: string) {
-  const { secret } = settings();
-  if (!token) return false;
-  const expires = Number(token.split(".")[0]);
-  if (!Number.isSafeInteger(expires) || expires <= Date.now()) return false;
-  const expected = Buffer.from(issue(secret, expires));
-  const actual = Buffer.from(token);
-  return actual.length === expected.length && timingSafeEqual(actual, expected);
+  return Boolean(sessionScope(token));
 }

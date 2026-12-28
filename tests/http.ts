@@ -113,3 +113,57 @@ test("HTTP contract", async () => {
   cookie += "x";
   await send("estimate", 401, bike, "UNAUTHENTICATED");
 });
+
+test("authenticated history and idempotent writes", async () => {
+  cookie = "";
+  const get = (path: string, status = 200, code = "") =>
+    send(path, status, null, code, {}, "GET");
+  await get("estimates", 401, "UNAUTHENTICATED");
+  async function signIn() {
+    cookie = (await send("session", 200, login)).headers
+      .get("set-cookie")!
+      .split(";")[0];
+  }
+  await signIn();
+  await send("estimates", 422, bike, "INVALID_INPUT");
+  await send("estimate", 200, bike);
+  assert.deepEqual(await (await get("estimates")).json(), {
+    items: [],
+    nextCursor: null,
+  });
+  const key = { "Idempotency-Key": crypto.randomUUID() };
+  const created = await (await send("estimates", 201, bike, "", key)).json();
+  const replay = await (
+    await send(
+      "estimates",
+      200,
+      Object.fromEntries(Object.entries(bike).reverse()),
+      "",
+      key,
+    )
+  ).json();
+  assert.deepEqual(replay, created);
+  await send(
+    "estimates",
+    409,
+    { ...bike, annualKm: 8000 },
+    "IDEMPOTENCY_CONFLICT",
+    key,
+  );
+  await send("estimates", 201, bike, "", {
+    "Idempotency-Key": crypto.randomUUID(),
+  });
+  const first = await (await get("estimates?limit=1")).json();
+  assert.equal(first.items.length, 1);
+  const last = await (await get("estimates?cursor=" + first.nextCursor)).json();
+  assert.equal(last.items.length, 1);
+  assert.notEqual(last.items[0].id, first.items[0].id);
+  assert.equal(last.nextCursor, null);
+  for (const query of ["limit=51", "limit=0", "cursor=bad", "limit=2&limit=1"])
+    await get("estimates?" + query, 422, "INVALID_INPUT");
+  const path = "estimates/" + created.id;
+  assert.deepEqual(await (await get(path)).json(), created);
+  await signIn();
+  await get(path, 404, "ESTIMATE_NOT_FOUND");
+  await send("estimates", 201, bike, "", key);
+});

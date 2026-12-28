@@ -1,0 +1,4943 @@
+[
+  {
+    "input": {
+      "make": "Honda",
+      "model": "Activa",
+      "variantId": "activa-base",
+      "registrationYear": 2026,
+      "kmDriven": 0,
+      "owners": 1,
+      "condition": "good",
+      "serviceHistory": "documented"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 0,
+      "expectedKm": 8000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -10,
+          "impactInr": -8095,
+          "subtotalInr": 72855,
+          "reason": "Registered this year. The initial used-bike deduction applies."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 72855,
+          "reason": "Within the 8,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 72855,
+          "reason": "First owner. No transfer deduction."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 5,
+          "impactInr": 3643,
+          "subtotalInr": 76498,
+          "reason": "Only minor marks. Less preparation is expected."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 2,
+          "impactInr": 1530,
+          "subtotalInr": 78028,
+          "reason": "Consistent records help verify maintenance."
+        }
+      ],
+      "sellingInr": 78028,
+      "dealerAdjustmentInr": -7803,
+      "buyingInr": 70225,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": true,
+      "range": {
+        "lowInr": 74127,
+        "highInr": 80950
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 8000,
+        "buyingInr": 67104,
+        "differenceInr": -3121,
+        "ageImpactInr": -3121,
+        "ridingImpactInr": 0
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "activa-base",
+        "make": "Honda",
+        "model": "Activa",
+        "variant": "Base",
+        "priceInr": 80950,
+        "basis": "launch",
+        "sourceUrl": "https://www.honda2wheelersindia.com/news/honda-motorcycle-and-scooter-india-launches-new-2025-activa-scooter-bole-toh-activa",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": [
+        "Historical launch price. Current showroom prices may differ.",
+        "Please confirm the odometer reading."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Honda",
+      "model": "Activa 125",
+      "variantId": "activa-125-dlx",
+      "registrationYear": 2025,
+      "kmDriven": 8000,
+      "owners": 2,
+      "condition": "average",
+      "serviceHistory": "partial"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 1,
+      "expectedKm": 8000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -14,
+          "impactInr": -13219,
+          "subtotalInr": 81203,
+          "reason": "Initial 10% plus 4 percentage points per year for 1 year."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 81203,
+          "reason": "Within the 8,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -4,
+          "impactInr": -3248,
+          "subtotalInr": 77955,
+          "reason": "2 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 77955,
+          "reason": "Ordinary wear. No adjustment."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 77955,
+          "reason": "Some records are available. No adjustment."
+        }
+      ],
+      "sellingInr": 77955,
+      "dealerAdjustmentInr": -7796,
+      "buyingInr": 70159,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 74057,
+        "highInr": 81853
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 16000,
+        "buyingInr": 66896,
+        "differenceInr": -3263,
+        "ageImpactInr": -3263,
+        "ridingImpactInr": 0
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "activa-125-dlx",
+        "make": "Honda",
+        "model": "Activa 125",
+        "variant": "DLX",
+        "priceInr": 94422,
+        "basis": "launch",
+        "sourceUrl": "https://www.honda2wheelersindia.com/news/honda-motorcycle-and-scooter-india-launches-new-2025-activa-125-scooter-bole-toh-activa",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": [
+        "Historical launch price. Current showroom prices may differ."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Honda",
+      "model": "SP125",
+      "variantId": "sp125-drum",
+      "registrationYear": 2024,
+      "kmDriven": 9999,
+      "owners": 3,
+      "condition": "worn",
+      "serviceHistory": "unknown"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 2,
+      "expectedKm": 16000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -18,
+          "impactInr": -16519,
+          "subtotalInr": 75252,
+          "reason": "Initial 10% plus 4 percentage points per year for 2 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 75252,
+          "reason": "Within the 16,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -6020,
+          "subtotalInr": 69232,
+          "reason": "3 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": -10,
+          "impactInr": -6923,
+          "subtotalInr": 62309,
+          "reason": "Visible wear may require repairs before resale."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": -3,
+          "impactInr": -1869,
+          "subtotalInr": 60440,
+          "reason": "Maintenance history cannot be verified."
+        }
+      ],
+      "sellingInr": 60440,
+      "dealerAdjustmentInr": -6044,
+      "buyingInr": 54396,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 57418,
+        "highInr": 63462
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 17999,
+        "buyingInr": 51742,
+        "differenceInr": -2654,
+        "ageImpactInr": -2654,
+        "ridingImpactInr": 0
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "sp125-drum",
+        "make": "Honda",
+        "model": "SP125",
+        "variant": "Drum",
+        "priceInr": 91771,
+        "basis": "launch",
+        "sourceUrl": "https://www.honda2wheelersindia.com/news/honda-motorcycle-and-scooter-india-launches-new-2025-sp125-be-bold-be-advanced",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": [
+        "Historical launch price. Current showroom prices may differ."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Honda",
+      "model": "Shine 125",
+      "variantId": "shine-125-drum",
+      "registrationYear": 2023,
+      "kmDriven": 10000,
+      "owners": 4,
+      "condition": "good",
+      "serviceHistory": "documented"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 3,
+      "expectedKm": 24000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -22,
+          "impactInr": -18588,
+          "subtotalInr": 65905,
+          "reason": "Initial 10% plus 4 percentage points per year for 3 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 65905,
+          "reason": "Within the 24,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -5272,
+          "subtotalInr": 60633,
+          "reason": "4 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 5,
+          "impactInr": 3032,
+          "subtotalInr": 63665,
+          "reason": "Only minor marks. Less preparation is expected."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 2,
+          "impactInr": 1273,
+          "subtotalInr": 64938,
+          "reason": "Consistent records help verify maintenance."
+        }
+      ],
+      "sellingInr": 64938,
+      "dealerAdjustmentInr": -6494,
+      "buyingInr": 58444,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 61691,
+        "highInr": 68185
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 18000,
+        "buyingInr": 55446,
+        "differenceInr": -2998,
+        "ageImpactInr": -2998,
+        "ridingImpactInr": 0
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "shine-125-drum",
+        "make": "Honda",
+        "model": "Shine 125",
+        "variant": "Drum",
+        "priceInr": 84493,
+        "basis": "launch",
+        "sourceUrl": "https://www.honda2wheelersindia.com/news/honda-motorcycle-scooter-india-launches-new-2025-shine-125-naye-india-ki-amazing-shine",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": [
+        "Historical launch price. Current showroom prices may differ."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Honda",
+      "model": "Unicorn",
+      "variantId": "unicorn-disc",
+      "registrationYear": 2022,
+      "kmDriven": 37999,
+      "owners": 5,
+      "condition": "average",
+      "serviceHistory": "partial"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 4,
+      "expectedKm": 32000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -26,
+          "impactInr": -31065,
+          "subtotalInr": 88416,
+          "reason": "Initial 10% plus 4 percentage points per year for 4 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": -2.9995,
+          "impactInr": -2652,
+          "subtotalInr": 85764,
+          "reason": "5,999 km above the 32,000 km allowance. Deduct 1% per 2,000 km of excess use."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -6861,
+          "subtotalInr": 78903,
+          "reason": "5 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 78903,
+          "reason": "Ordinary wear. No adjustment."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 78903,
+          "reason": "Some records are available. No adjustment."
+        }
+      ],
+      "sellingInr": 78903,
+      "dealerAdjustmentInr": -7890,
+      "buyingInr": 71013,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 74958,
+        "highInr": 82848
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 45999,
+        "buyingInr": 67174,
+        "differenceInr": -3839,
+        "ageImpactInr": -1762,
+        "ridingImpactInr": -2077
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "unicorn-disc",
+        "make": "Honda",
+        "model": "Unicorn",
+        "variant": "Disc",
+        "priceInr": 119481,
+        "basis": "launch",
+        "sourceUrl": "https://www.honda2wheelersindia.com/news/honda-motorcycle-and-scooter-india-launches-new-2025-unicorn-be-a-wing-rider",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": [
+        "Historical launch price. Current showroom prices may differ."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Bajaj",
+      "model": "CT 110X",
+      "variantId": "ct-110x-base",
+      "registrationYear": 2021,
+      "kmDriven": 38000,
+      "owners": 6,
+      "condition": "worn",
+      "serviceHistory": "unknown"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 5,
+      "expectedKm": 40000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -30,
+          "impactInr": -22479,
+          "subtotalInr": 52451,
+          "reason": "Initial 10% plus 4 percentage points per year for 5 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 52451,
+          "reason": "Within the 40,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -4196,
+          "subtotalInr": 48255,
+          "reason": "6 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": -10,
+          "impactInr": -4826,
+          "subtotalInr": 43429,
+          "reason": "Visible wear may require repairs before resale."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": -3,
+          "impactInr": -1303,
+          "subtotalInr": 42126,
+          "reason": "Maintenance history cannot be verified."
+        }
+      ],
+      "sellingInr": 42126,
+      "dealerAdjustmentInr": -4213,
+      "buyingInr": 37913,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 40020,
+        "highInr": 44232
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 46000,
+        "buyingInr": 35748,
+        "differenceInr": -2165,
+        "ageImpactInr": -2165,
+        "ridingImpactInr": 0
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "ct-110x-base",
+        "make": "Bajaj",
+        "model": "CT 110X",
+        "variant": "Base",
+        "priceInr": 74930,
+        "basis": "product",
+        "sourceUrl": "https://www.bajajauto.com/bikes/ct/ct-110x",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": []
+    }
+  },
+  {
+    "input": {
+      "make": "Bajaj",
+      "model": "Platina 110",
+      "variantId": "platina-110-drum",
+      "registrationYear": 2020,
+      "kmDriven": 300000,
+      "owners": 7,
+      "condition": "good",
+      "serviceHistory": "documented"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 6,
+      "expectedKm": 48000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -34,
+          "impactInr": -24626,
+          "subtotalInr": 47802,
+          "reason": "Initial 10% plus 4 percentage points per year for 6 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": -15,
+          "impactInr": -7170,
+          "subtotalInr": 40632,
+          "reason": "Maximum wear deduction reached at 78,000 km. Higher readings receive the same deduction."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -3251,
+          "subtotalInr": 37381,
+          "reason": "7 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 5,
+          "impactInr": 1869,
+          "subtotalInr": 39250,
+          "reason": "Only minor marks. Less preparation is expected."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 2,
+          "impactInr": 785,
+          "subtotalInr": 40035,
+          "reason": "Consistent records help verify maintenance."
+        }
+      ],
+      "sellingInr": 40035,
+      "dealerAdjustmentInr": -4004,
+      "buyingInr": 36031,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 38033,
+        "highInr": 42037
+      },
+      "projection": {
+        "status": "distance",
+        "annualKm": 8000
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "platina-110-drum",
+        "make": "Bajaj",
+        "model": "Platina 110",
+        "variant": "Drum",
+        "priceInr": 72428,
+        "basis": "product",
+        "sourceUrl": "https://legacy.bajajauto.com/bikes/platina/platina-110",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null,
+        "note": "Legacy page headline used. The same page also lists ₹69,714. Confirm with a Delhi dealer."
+      },
+      "warnings": [
+        "Legacy page headline used. The same page also lists ₹69,714. Confirm with a Delhi dealer.",
+        "The mileage deduction has reached its limit. Confirm the odometer reading and have the bike inspected."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Bajaj",
+      "model": "Pulsar 150",
+      "variantId": "pulsar-150-sd",
+      "registrationYear": 2019,
+      "kmDriven": 0,
+      "owners": 8,
+      "condition": "average",
+      "serviceHistory": "partial"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 7,
+      "expectedKm": 56000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -38,
+          "impactInr": -41333,
+          "subtotalInr": 67439,
+          "reason": "Initial 10% plus 4 percentage points per year for 7 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 67439,
+          "reason": "Within the 56,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -5395,
+          "subtotalInr": 62044,
+          "reason": "8 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 62044,
+          "reason": "Ordinary wear. No adjustment."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 62044,
+          "reason": "Some records are available. No adjustment."
+        }
+      ],
+      "sellingInr": 62044,
+      "dealerAdjustmentInr": -6204,
+      "buyingInr": 55840,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 58942,
+        "highInr": 65146
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 8000,
+        "buyingInr": 52237,
+        "differenceInr": -3603,
+        "ageImpactInr": -3603,
+        "ridingImpactInr": 0
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "pulsar-150-sd",
+        "make": "Bajaj",
+        "model": "Pulsar 150",
+        "variant": "SD",
+        "priceInr": 108772,
+        "basis": "launch",
+        "sourceUrl": "https://www.bajajauto.com/news-media/press-releases/bajaj-pulsar-150-updated-with-led-lights-new-colors-and-graphics",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": [
+        "Historical launch price. Current showroom prices may differ.",
+        "Please confirm the odometer reading."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Bajaj",
+      "model": "Pulsar 150",
+      "variantId": "pulsar-150-sd-ug",
+      "registrationYear": 2018,
+      "kmDriven": 8000,
+      "owners": 9,
+      "condition": "worn",
+      "serviceHistory": "unknown"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 8,
+      "expectedKm": 64000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -42,
+          "impactInr": -46901,
+          "subtotalInr": 64768,
+          "reason": "Initial 10% plus 4 percentage points per year for 8 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 64768,
+          "reason": "Within the 64,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -5181,
+          "subtotalInr": 59587,
+          "reason": "9 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": -10,
+          "impactInr": -5959,
+          "subtotalInr": 53628,
+          "reason": "Visible wear may require repairs before resale."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": -3,
+          "impactInr": -1609,
+          "subtotalInr": 52019,
+          "reason": "Maintenance history cannot be verified."
+        }
+      ],
+      "sellingInr": 52019,
+      "dealerAdjustmentInr": -5202,
+      "buyingInr": 46817,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 49418,
+        "highInr": 54620
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 16000,
+        "buyingInr": 43588,
+        "differenceInr": -3229,
+        "ageImpactInr": -3229,
+        "ridingImpactInr": 0
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "pulsar-150-sd-ug",
+        "make": "Bajaj",
+        "model": "Pulsar 150",
+        "variant": "SD UG",
+        "priceInr": 111669,
+        "basis": "launch",
+        "sourceUrl": "https://www.bajajauto.com/news-media/press-releases/bajaj-pulsar-150-updated-with-led-lights-new-colors-and-graphics",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": [
+        "Historical launch price. Current showroom prices may differ."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Bajaj",
+      "model": "Pulsar 150",
+      "variantId": "pulsar-150-td-ug",
+      "registrationYear": 2017,
+      "kmDriven": 9999,
+      "owners": 10,
+      "condition": "good",
+      "serviceHistory": "documented"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 9,
+      "expectedKm": 72000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -46,
+          "impactInr": -53121,
+          "subtotalInr": 62360,
+          "reason": "Initial 10% plus 4 percentage points per year for 9 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 62360,
+          "reason": "Within the 72,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -4989,
+          "subtotalInr": 57371,
+          "reason": "10 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 5,
+          "impactInr": 2869,
+          "subtotalInr": 60240,
+          "reason": "Only minor marks. Less preparation is expected."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 2,
+          "impactInr": 1205,
+          "subtotalInr": 61445,
+          "reason": "Consistent records help verify maintenance."
+        }
+      ],
+      "sellingInr": 61445,
+      "dealerAdjustmentInr": -6145,
+      "buyingInr": 55300,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 58373,
+        "highInr": 64517
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 17999,
+        "buyingInr": 51204,
+        "differenceInr": -4096,
+        "ageImpactInr": -4096,
+        "ridingImpactInr": 0
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "pulsar-150-td-ug",
+        "make": "Bajaj",
+        "model": "Pulsar 150",
+        "variant": "TD UG",
+        "priceInr": 115481,
+        "basis": "launch",
+        "sourceUrl": "https://www.bajajauto.com/news-media/press-releases/bajaj-pulsar-150-updated-with-led-lights-new-colors-and-graphics",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": [
+        "Historical launch price. Current showroom prices may differ."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Hero",
+      "model": "Splendor Plus",
+      "variantId": "hero-splendor-plus-drum-brake-obd2b",
+      "registrationYear": 2016,
+      "kmDriven": 10000,
+      "owners": 1,
+      "condition": "average",
+      "serviceHistory": "partial"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 10,
+      "expectedKm": 80000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -50,
+          "impactInr": -39456,
+          "subtotalInr": 39456,
+          "reason": "Initial 10% plus 4 percentage points per year for 10 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 39456,
+          "reason": "Within the 80,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 39456,
+          "reason": "First owner. No transfer deduction."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 39456,
+          "reason": "Ordinary wear. No adjustment."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 39456,
+          "reason": "Some records are available. No adjustment."
+        }
+      ],
+      "sellingInr": 39456,
+      "dealerAdjustmentInr": -3946,
+      "buyingInr": 35510,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 37483,
+        "highInr": 41429
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 18000,
+        "buyingInr": 32670,
+        "differenceInr": -2840,
+        "ageImpactInr": -2840,
+        "ridingImpactInr": 0
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "hero-splendor-plus-drum-brake-obd2b",
+        "make": "Hero",
+        "model": "Splendor Plus",
+        "variant": "Drum Brake OBD2B",
+        "priceInr": 78912,
+        "basis": "product",
+        "sourceUrl": "https://www.heromotocorp.com/en-in/motorcycles/splendor-plus-price-in-delhi-in-del.html",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": []
+    }
+  },
+  {
+    "input": {
+      "make": "Hero",
+      "model": "Splendor Plus",
+      "variantId": "hero-splendor-plus-i3s-obd2b",
+      "registrationYear": 2015,
+      "kmDriven": 37999,
+      "owners": 2,
+      "condition": "worn",
+      "serviceHistory": "unknown"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 11,
+      "expectedKm": 88000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -54,
+          "impactInr": -43224,
+          "subtotalInr": 36821,
+          "reason": "Initial 10% plus 4 percentage points per year for 11 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 36821,
+          "reason": "Within the 88,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -4,
+          "impactInr": -1473,
+          "subtotalInr": 35348,
+          "reason": "2 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": -10,
+          "impactInr": -3535,
+          "subtotalInr": 31813,
+          "reason": "Visible wear may require repairs before resale."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": -3,
+          "impactInr": -954,
+          "subtotalInr": 30859,
+          "reason": "Maintenance history cannot be verified."
+        }
+      ],
+      "sellingInr": 30859,
+      "dealerAdjustmentInr": -3086,
+      "buyingInr": 27773,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 29316,
+        "highInr": 32402
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 45999,
+        "buyingInr": 25358,
+        "differenceInr": -2415,
+        "ageImpactInr": -2415,
+        "ridingImpactInr": 0
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "hero-splendor-plus-i3s-obd2b",
+        "make": "Hero",
+        "model": "Splendor Plus",
+        "variant": "i3S OBD2B",
+        "priceInr": 80045,
+        "basis": "product",
+        "sourceUrl": "https://www.heromotocorp.com/en-in/motorcycles/splendor-plus-price-in-delhi-in-del.html",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": []
+    }
+  },
+  {
+    "input": {
+      "make": "Hero",
+      "model": "HF Deluxe",
+      "variantId": "hero-hf-deluxe-all-black-obd2b",
+      "registrationYear": 2014,
+      "kmDriven": 38000,
+      "owners": 3,
+      "condition": "good",
+      "serviceHistory": "documented"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 12,
+      "expectedKm": 96000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -58,
+          "impactInr": -34497,
+          "subtotalInr": 24980,
+          "reason": "Initial 10% plus 4 percentage points per year for 12 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 24980,
+          "reason": "Within the 96,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -1998,
+          "subtotalInr": 22982,
+          "reason": "3 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 5,
+          "impactInr": 1149,
+          "subtotalInr": 24131,
+          "reason": "Only minor marks. Less preparation is expected."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 2,
+          "impactInr": 483,
+          "subtotalInr": 24614,
+          "reason": "Consistent records help verify maintenance."
+        }
+      ],
+      "sellingInr": 24614,
+      "dealerAdjustmentInr": -2461,
+      "buyingInr": 22153,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 23383,
+        "highInr": 25845
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 46000,
+        "buyingInr": 20043,
+        "differenceInr": -2110,
+        "ageImpactInr": -2110,
+        "ridingImpactInr": 0
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "hero-hf-deluxe-all-black-obd2b",
+        "make": "Hero",
+        "model": "HF Deluxe",
+        "variant": "All Black OBD2B",
+        "priceInr": 59477,
+        "basis": "product",
+        "sourceUrl": "https://heromotocorp.com/en-in/motorcycles/hf-deluxe-price-in-delhi-in-del.html",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": []
+    }
+  },
+  {
+    "input": {
+      "make": "Hero",
+      "model": "HF Deluxe",
+      "variantId": "hero-hf-deluxe-self-cast-obd2b",
+      "registrationYear": 2013,
+      "kmDriven": 300000,
+      "owners": 4,
+      "condition": "average",
+      "serviceHistory": "partial"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 13,
+      "expectedKm": 104000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -62,
+          "impactInr": -42651,
+          "subtotalInr": 26141,
+          "reason": "Initial 10% plus 4 percentage points per year for 13 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": -15,
+          "impactInr": -3921,
+          "subtotalInr": 22220,
+          "reason": "Maximum wear deduction reached at 1,34,000 km. Higher readings receive the same deduction."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -1778,
+          "subtotalInr": 20442,
+          "reason": "4 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 20442,
+          "reason": "Ordinary wear. No adjustment."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 20442,
+          "reason": "Some records are available. No adjustment."
+        }
+      ],
+      "sellingInr": 20442,
+      "dealerAdjustmentInr": -2044,
+      "buyingInr": 18398,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 19420,
+        "highInr": 21464
+      },
+      "projection": {
+        "status": "distance",
+        "annualKm": 8000
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "hero-hf-deluxe-self-cast-obd2b",
+        "make": "Hero",
+        "model": "HF Deluxe",
+        "variant": "Self Cast OBD2B",
+        "priceInr": 68792,
+        "basis": "product",
+        "sourceUrl": "https://heromotocorp.com/en-in/motorcycles/hf-deluxe-price-in-delhi-in-del.html",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": [
+        "The mileage deduction has reached its limit. Confirm the odometer reading and have the bike inspected."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Hero",
+      "model": "Glamour",
+      "variantId": "hero-glamour-drum-brake-obd2b",
+      "registrationYear": 2012,
+      "kmDriven": 0,
+      "owners": 5,
+      "condition": "worn",
+      "serviceHistory": "unknown"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 14,
+      "expectedKm": 112000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -66,
+          "impactInr": -56406,
+          "subtotalInr": 29057,
+          "reason": "Initial 10% plus 4 percentage points per year for 14 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 29057,
+          "reason": "Within the 1,12,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -2325,
+          "subtotalInr": 26732,
+          "reason": "5 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": -10,
+          "impactInr": -2673,
+          "subtotalInr": 24059,
+          "reason": "Visible wear may require repairs before resale."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": -3,
+          "impactInr": -722,
+          "subtotalInr": 23337,
+          "reason": "Maintenance history cannot be verified."
+        }
+      ],
+      "sellingInr": 23337,
+      "dealerAdjustmentInr": -2334,
+      "buyingInr": 21003,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 22170,
+        "highInr": 24504
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 8000,
+        "buyingInr": 18533,
+        "differenceInr": -2470,
+        "ageImpactInr": -2470,
+        "ridingImpactInr": 0
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "hero-glamour-drum-brake-obd2b",
+        "make": "Hero",
+        "model": "Glamour",
+        "variant": "Drum Brake OBD2B",
+        "priceInr": 85463,
+        "basis": "product",
+        "sourceUrl": "https://heromotocorp.com/en-in/motorcycles/glamour-price-in-delhi-in-del.html",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": [
+        "Please confirm the odometer reading."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Hero",
+      "model": "Glamour",
+      "variantId": "hero-glamour-disc-brake-obd2b",
+      "registrationYear": 2011,
+      "kmDriven": 8000,
+      "owners": 6,
+      "condition": "good",
+      "serviceHistory": "documented"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 15,
+      "expectedKm": 120000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -70,
+          "impactInr": -62406,
+          "subtotalInr": 26745,
+          "reason": "Initial 10% plus 4 percentage points per year for 15 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 26745,
+          "reason": "Within the 1,20,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -2140,
+          "subtotalInr": 24605,
+          "reason": "6 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 5,
+          "impactInr": 1230,
+          "subtotalInr": 25835,
+          "reason": "Only minor marks. Less preparation is expected."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 2,
+          "impactInr": 517,
+          "subtotalInr": 26352,
+          "reason": "Consistent records help verify maintenance."
+        }
+      ],
+      "sellingInr": 26352,
+      "dealerAdjustmentInr": -2635,
+      "buyingInr": 23717,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 25034,
+        "highInr": 27670
+      },
+      "projection": {
+        "status": "age",
+        "annualKm": 8000
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "hero-glamour-disc-brake-obd2b",
+        "make": "Hero",
+        "model": "Glamour",
+        "variant": "Disc Brake OBD2B",
+        "priceInr": 89151,
+        "basis": "product",
+        "sourceUrl": "https://heromotocorp.com/en-in/motorcycles/glamour-price-in-delhi-in-del.html",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": []
+    }
+  },
+  {
+    "input": {
+      "make": "Hero",
+      "model": "Xtreme 125R",
+      "variantId": "hero-xtreme-125r-ibs-obd2b",
+      "registrationYear": 2026,
+      "kmDriven": 9999,
+      "owners": 7,
+      "condition": "average",
+      "serviceHistory": "partial"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 0,
+      "expectedKm": 8000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -10,
+          "impactInr": -9150,
+          "subtotalInr": 82350,
+          "reason": "Registered this year. The initial used-bike deduction applies."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": -0.9995,
+          "impactInr": -823,
+          "subtotalInr": 81527,
+          "reason": "1,999 km above the 8,000 km allowance. Deduct 1% per 2,000 km of excess use."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -6522,
+          "subtotalInr": 75005,
+          "reason": "7 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 75005,
+          "reason": "Ordinary wear. No adjustment."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 75005,
+          "reason": "Some records are available. No adjustment."
+        }
+      ],
+      "sellingInr": 75005,
+      "dealerAdjustmentInr": -7501,
+      "buyingInr": 67504,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 71255,
+        "highInr": 78755
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 17999,
+        "buyingInr": 61898,
+        "differenceInr": -5606,
+        "ageImpactInr": -3000,
+        "ridingImpactInr": -2606
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "hero-xtreme-125r-ibs-obd2b",
+        "make": "Hero",
+        "model": "Xtreme 125R",
+        "variant": "IBS OBD2B",
+        "priceInr": 91500,
+        "basis": "product",
+        "sourceUrl": "https://heromotocorp.com/en-in/motorcycles/xtreme-125r-price-in-delhi-in-del.html",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": []
+    }
+  },
+  {
+    "input": {
+      "make": "Hero",
+      "model": "Xtreme 125R",
+      "variantId": "hero-xtreme-125r-abs-obd2b",
+      "registrationYear": 2025,
+      "kmDriven": 10000,
+      "owners": 8,
+      "condition": "worn",
+      "serviceHistory": "unknown"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 1,
+      "expectedKm": 8000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -14,
+          "impactInr": -13538,
+          "subtotalInr": 83162,
+          "reason": "Initial 10% plus 4 percentage points per year for 1 year."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": -1,
+          "impactInr": -832,
+          "subtotalInr": 82330,
+          "reason": "2,000 km above the 8,000 km allowance. Deduct 1% per 2,000 km of excess use."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -6586,
+          "subtotalInr": 75744,
+          "reason": "8 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": -10,
+          "impactInr": -7574,
+          "subtotalInr": 68170,
+          "reason": "Visible wear may require repairs before resale."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": -3,
+          "impactInr": -2045,
+          "subtotalInr": 66125,
+          "reason": "Maintenance history cannot be verified."
+        }
+      ],
+      "sellingInr": 66125,
+      "dealerAdjustmentInr": -6613,
+      "buyingInr": 59512,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 62819,
+        "highInr": 69431
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 18000,
+        "buyingInr": 56744,
+        "differenceInr": -2768,
+        "ageImpactInr": -2196,
+        "ridingImpactInr": -572
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "hero-xtreme-125r-abs-obd2b",
+        "make": "Hero",
+        "model": "Xtreme 125R",
+        "variant": "ABS OBD2B",
+        "priceInr": 96700,
+        "basis": "product",
+        "sourceUrl": "https://heromotocorp.com/en-in/motorcycles/xtreme-125r-price-in-delhi-in-del.html",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": []
+    }
+  },
+  {
+    "input": {
+      "make": "Hero",
+      "model": "Destini 125",
+      "variantId": "hero-destini-125-vx",
+      "registrationYear": 2024,
+      "kmDriven": 37999,
+      "owners": 9,
+      "condition": "good",
+      "serviceHistory": "documented"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 2,
+      "expectedKm": 16000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -18,
+          "impactInr": -14425,
+          "subtotalInr": 65713,
+          "reason": "Initial 10% plus 4 percentage points per year for 2 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": -10.9995,
+          "impactInr": -7228,
+          "subtotalInr": 58485,
+          "reason": "21,999 km above the 16,000 km allowance. Deduct 1% per 2,000 km of excess use."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -4679,
+          "subtotalInr": 53806,
+          "reason": "9 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 5,
+          "impactInr": 2690,
+          "subtotalInr": 56496,
+          "reason": "Only minor marks. Less preparation is expected."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 2,
+          "impactInr": 1130,
+          "subtotalInr": 57626,
+          "reason": "Consistent records help verify maintenance."
+        }
+      ],
+      "sellingInr": 57626,
+      "dealerAdjustmentInr": -5763,
+      "buyingInr": 51863,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 54745,
+        "highInr": 60507
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 45999,
+        "buyingInr": 49333,
+        "differenceInr": -2530,
+        "ageImpactInr": -312,
+        "ridingImpactInr": -2218
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "hero-destini-125-vx",
+        "make": "Hero",
+        "model": "Destini 125",
+        "variant": "VX",
+        "priceInr": 80138,
+        "basis": "product",
+        "sourceUrl": "https://www.heromotocorp.com/en-in/scooters/new-destini-125-price-in-delhi-in-del.html",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": []
+    }
+  },
+  {
+    "input": {
+      "make": "Hero",
+      "model": "Destini 125",
+      "variantId": "hero-destini-125-zx",
+      "registrationYear": 2023,
+      "kmDriven": 38000,
+      "owners": 10,
+      "condition": "average",
+      "serviceHistory": "partial"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 3,
+      "expectedKm": 24000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -22,
+          "impactInr": -19689,
+          "subtotalInr": 69808,
+          "reason": "Initial 10% plus 4 percentage points per year for 3 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": -7,
+          "impactInr": -4887,
+          "subtotalInr": 64921,
+          "reason": "14,000 km above the 24,000 km allowance. Deduct 1% per 2,000 km of excess use."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -5194,
+          "subtotalInr": 59727,
+          "reason": "10 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 59727,
+          "reason": "Ordinary wear. No adjustment."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 59727,
+          "reason": "Some records are available. No adjustment."
+        }
+      ],
+      "sellingInr": 59727,
+      "dealerAdjustmentInr": -5973,
+      "buyingInr": 53754,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 56741,
+        "highInr": 62713
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 46000,
+        "buyingInr": 50998,
+        "differenceInr": -2756,
+        "ageImpactInr": -562,
+        "ridingImpactInr": -2194
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "hero-destini-125-zx",
+        "make": "Hero",
+        "model": "Destini 125",
+        "variant": "ZX",
+        "priceInr": 89497,
+        "basis": "product",
+        "sourceUrl": "https://www.heromotocorp.com/en-in/scooters/new-destini-125-price-in-delhi-in-del.html",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": []
+    }
+  },
+  {
+    "input": {
+      "make": "Hero",
+      "model": "Destini 125",
+      "variantId": "hero-destini-125-zxplus",
+      "registrationYear": 2022,
+      "kmDriven": 300000,
+      "owners": 1,
+      "condition": "worn",
+      "serviceHistory": "unknown"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 4,
+      "expectedKm": 32000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -26,
+          "impactInr": -23405,
+          "subtotalInr": 66614,
+          "reason": "Initial 10% plus 4 percentage points per year for 4 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": -15,
+          "impactInr": -9992,
+          "subtotalInr": 56622,
+          "reason": "Maximum wear deduction reached at 62,000 km. Higher readings receive the same deduction."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 56622,
+          "reason": "First owner. No transfer deduction."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": -10,
+          "impactInr": -5662,
+          "subtotalInr": 50960,
+          "reason": "Visible wear may require repairs before resale."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": -3,
+          "impactInr": -1529,
+          "subtotalInr": 49431,
+          "reason": "Maintenance history cannot be verified."
+        }
+      ],
+      "sellingInr": 49431,
+      "dealerAdjustmentInr": -4943,
+      "buyingInr": 44488,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 46959,
+        "highInr": 51903
+      },
+      "projection": {
+        "status": "distance",
+        "annualKm": 8000
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "hero-destini-125-zxplus",
+        "make": "Hero",
+        "model": "Destini 125",
+        "variant": "ZX+",
+        "priceInr": 90019,
+        "basis": "product",
+        "sourceUrl": "https://www.heromotocorp.com/en-in/scooters/new-destini-125-price-in-delhi-in-del.html",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": [
+        "The mileage deduction has reached its limit. Confirm the odometer reading and have the bike inspected."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Hero",
+      "model": "Passion Plus",
+      "variantId": "hero-passion-plus-drum-brake-obd2b",
+      "registrationYear": 2021,
+      "kmDriven": 0,
+      "owners": 2,
+      "condition": "good",
+      "serviceHistory": "documented"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 5,
+      "expectedKm": 40000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -30,
+          "impactInr": -24424,
+          "subtotalInr": 56989,
+          "reason": "Initial 10% plus 4 percentage points per year for 5 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 56989,
+          "reason": "Within the 40,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -4,
+          "impactInr": -2280,
+          "subtotalInr": 54709,
+          "reason": "2 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 5,
+          "impactInr": 2735,
+          "subtotalInr": 57444,
+          "reason": "Only minor marks. Less preparation is expected."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 2,
+          "impactInr": 1149,
+          "subtotalInr": 58593,
+          "reason": "Consistent records help verify maintenance."
+        }
+      ],
+      "sellingInr": 58593,
+      "dealerAdjustmentInr": -5859,
+      "buyingInr": 52734,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 55663,
+        "highInr": 61523
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 8000,
+        "buyingInr": 49721,
+        "differenceInr": -3013,
+        "ageImpactInr": -3013,
+        "ridingImpactInr": 0
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "hero-passion-plus-drum-brake-obd2b",
+        "make": "Hero",
+        "model": "Passion Plus",
+        "variant": "Drum Brake OBD2B",
+        "priceInr": 81413,
+        "basis": "product",
+        "sourceUrl": "https://heromotocorp.com/en-in/motorcycles/passion-plus-price-in-delhi-in-del.html",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": [
+        "Please confirm the odometer reading."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Hero",
+      "model": "Passion Plus",
+      "variantId": "hero-passion-plus-disc",
+      "registrationYear": 2020,
+      "kmDriven": 8000,
+      "owners": 3,
+      "condition": "average",
+      "serviceHistory": "partial"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 6,
+      "expectedKm": 48000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -34,
+          "impactInr": -28972,
+          "subtotalInr": 56241,
+          "reason": "Initial 10% plus 4 percentage points per year for 6 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 56241,
+          "reason": "Within the 48,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -4499,
+          "subtotalInr": 51742,
+          "reason": "3 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 51742,
+          "reason": "Ordinary wear. No adjustment."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 51742,
+          "reason": "Some records are available. No adjustment."
+        }
+      ],
+      "sellingInr": 51742,
+      "dealerAdjustmentInr": -5174,
+      "buyingInr": 46568,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 49155,
+        "highInr": 54329
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 16000,
+        "buyingInr": 43744,
+        "differenceInr": -2824,
+        "ageImpactInr": -2824,
+        "ridingImpactInr": 0
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "hero-passion-plus-disc",
+        "make": "Hero",
+        "model": "Passion Plus",
+        "variant": "Disc",
+        "priceInr": 85213,
+        "basis": "product",
+        "sourceUrl": "https://heromotocorp.com/en-in/motorcycles/passion-plus-price-in-delhi-in-del.html",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": []
+    }
+  },
+  {
+    "input": {
+      "make": "Hero",
+      "model": "Super Splendor XTEC 2.0",
+      "variantId": "hero-super-splendor-xtec-2-0-drum",
+      "registrationYear": 2019,
+      "kmDriven": 9999,
+      "owners": 4,
+      "condition": "worn",
+      "serviceHistory": "unknown"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 7,
+      "expectedKm": 56000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -38,
+          "impactInr": -33250,
+          "subtotalInr": 54250,
+          "reason": "Initial 10% plus 4 percentage points per year for 7 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 54250,
+          "reason": "Within the 56,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -4340,
+          "subtotalInr": 49910,
+          "reason": "4 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": -10,
+          "impactInr": -4991,
+          "subtotalInr": 44919,
+          "reason": "Visible wear may require repairs before resale."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": -3,
+          "impactInr": -1348,
+          "subtotalInr": 43571,
+          "reason": "Maintenance history cannot be verified."
+        }
+      ],
+      "sellingInr": 43571,
+      "dealerAdjustmentInr": -4357,
+      "buyingInr": 39214,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 41392,
+        "highInr": 45750
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 17999,
+        "buyingInr": 36684,
+        "differenceInr": -2530,
+        "ageImpactInr": -2530,
+        "ridingImpactInr": 0
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "hero-super-splendor-xtec-2-0-drum",
+        "make": "Hero",
+        "model": "Super Splendor XTEC 2.0",
+        "variant": "Drum",
+        "priceInr": 87500,
+        "basis": "product",
+        "sourceUrl": "https://www.heromotocorp.com/en-in/motorcycles/super-splendor-xtec-2-0-price-in-delhi-in-del.html",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": []
+    }
+  },
+  {
+    "input": {
+      "make": "Hero",
+      "model": "Super Splendor XTEC 2.0",
+      "variantId": "hero-super-splendor-xtec-2-0-disc",
+      "registrationYear": 2018,
+      "kmDriven": 10000,
+      "owners": 5,
+      "condition": "good",
+      "serviceHistory": "documented"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 8,
+      "expectedKm": 64000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -42,
+          "impactInr": -38220,
+          "subtotalInr": 52780,
+          "reason": "Initial 10% plus 4 percentage points per year for 8 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 52780,
+          "reason": "Within the 64,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -4222,
+          "subtotalInr": 48558,
+          "reason": "5 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 5,
+          "impactInr": 2428,
+          "subtotalInr": 50986,
+          "reason": "Only minor marks. Less preparation is expected."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 2,
+          "impactInr": 1020,
+          "subtotalInr": 52006,
+          "reason": "Consistent records help verify maintenance."
+        }
+      ],
+      "sellingInr": 52006,
+      "dealerAdjustmentInr": -5201,
+      "buyingInr": 46805,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 49406,
+        "highInr": 54606
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 18000,
+        "buyingInr": 43576,
+        "differenceInr": -3229,
+        "ageImpactInr": -3229,
+        "ridingImpactInr": 0
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "hero-super-splendor-xtec-2-0-disc",
+        "make": "Hero",
+        "model": "Super Splendor XTEC 2.0",
+        "variant": "Disc",
+        "priceInr": 91000,
+        "basis": "product",
+        "sourceUrl": "https://www.heromotocorp.com/en-in/motorcycles/super-splendor-xtec-2-0-price-in-delhi-in-del.html",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": []
+    }
+  },
+  {
+    "input": {
+      "make": "TVS",
+      "model": "Jupiter 110",
+      "variantId": "tvs-jupiter-110-drum-sxc",
+      "registrationYear": 2017,
+      "kmDriven": 37999,
+      "owners": 6,
+      "condition": "average",
+      "serviceHistory": "partial"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 9,
+      "expectedKm": 72000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -46,
+          "impactInr": -39066,
+          "subtotalInr": 45859,
+          "reason": "Initial 10% plus 4 percentage points per year for 9 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 45859,
+          "reason": "Within the 72,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -3669,
+          "subtotalInr": 42190,
+          "reason": "6 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 42190,
+          "reason": "Ordinary wear. No adjustment."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 42190,
+          "reason": "Some records are available. No adjustment."
+        }
+      ],
+      "sellingInr": 42190,
+      "dealerAdjustmentInr": -4219,
+      "buyingInr": 37971,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 40080,
+        "highInr": 44300
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 45999,
+        "buyingInr": 35158,
+        "differenceInr": -2813,
+        "ageImpactInr": -2813,
+        "ridingImpactInr": 0
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "tvs-jupiter-110-drum-sxc",
+        "make": "TVS",
+        "model": "Jupiter 110",
+        "variant": "Drum SXC",
+        "priceInr": 84925,
+        "basis": "product",
+        "sourceUrl": "https://www.tvsmotor.com/tvs-jupiter/price-in-new-delhi",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": []
+    }
+  },
+  {
+    "input": {
+      "make": "TVS",
+      "model": "Jupiter 110",
+      "variantId": "tvs-jupiter-110-disc-sxc",
+      "registrationYear": 2016,
+      "kmDriven": 38000,
+      "owners": 7,
+      "condition": "worn",
+      "serviceHistory": "unknown"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 10,
+      "expectedKm": 80000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -50,
+          "impactInr": -43763,
+          "subtotalInr": 43762,
+          "reason": "Initial 10% plus 4 percentage points per year for 10 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 43762,
+          "reason": "Within the 80,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -3501,
+          "subtotalInr": 40261,
+          "reason": "7 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": -10,
+          "impactInr": -4026,
+          "subtotalInr": 36235,
+          "reason": "Visible wear may require repairs before resale."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": -3,
+          "impactInr": -1087,
+          "subtotalInr": 35148,
+          "reason": "Maintenance history cannot be verified."
+        }
+      ],
+      "sellingInr": 35148,
+      "dealerAdjustmentInr": -3515,
+      "buyingInr": 31633,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 33391,
+        "highInr": 36905
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 46000,
+        "buyingInr": 29102,
+        "differenceInr": -2531,
+        "ageImpactInr": -2531,
+        "ridingImpactInr": 0
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "tvs-jupiter-110-disc-sxc",
+        "make": "TVS",
+        "model": "Jupiter 110",
+        "variant": "Disc SXC",
+        "priceInr": 87525,
+        "basis": "product",
+        "sourceUrl": "https://www.tvsmotor.com/tvs-jupiter/price-in-new-delhi",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": []
+    }
+  },
+  {
+    "input": {
+      "make": "TVS",
+      "model": "Raider 125",
+      "variantId": "tvs-raider-125-igo",
+      "registrationYear": 2015,
+      "kmDriven": 300000,
+      "owners": 8,
+      "condition": "good",
+      "serviceHistory": "documented"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 11,
+      "expectedKm": 88000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -54,
+          "impactInr": -51489,
+          "subtotalInr": 43861,
+          "reason": "Initial 10% plus 4 percentage points per year for 11 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": -15,
+          "impactInr": -6579,
+          "subtotalInr": 37282,
+          "reason": "Maximum wear deduction reached at 1,18,000 km. Higher readings receive the same deduction."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -2983,
+          "subtotalInr": 34299,
+          "reason": "8 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 5,
+          "impactInr": 1715,
+          "subtotalInr": 36014,
+          "reason": "Only minor marks. Less preparation is expected."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 2,
+          "impactInr": 720,
+          "subtotalInr": 36734,
+          "reason": "Consistent records help verify maintenance."
+        }
+      ],
+      "sellingInr": 36734,
+      "dealerAdjustmentInr": -3673,
+      "buyingInr": 33061,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 34897,
+        "highInr": 38571
+      },
+      "projection": {
+        "status": "distance",
+        "annualKm": 8000
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "tvs-raider-125-igo",
+        "make": "TVS",
+        "model": "Raider 125",
+        "variant": "iGO",
+        "priceInr": 95350,
+        "basis": "product",
+        "sourceUrl": "https://www.tvsmotor.com/tvs-raider/price-in-new-delhi",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": [
+        "The mileage deduction has reached its limit. Confirm the odometer reading and have the bike inspected."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "TVS",
+      "model": "Raider 125",
+      "variantId": "tvs-raider-125-split-seat",
+      "registrationYear": 2014,
+      "kmDriven": 0,
+      "owners": 9,
+      "condition": "average",
+      "serviceHistory": "partial"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 12,
+      "expectedKm": 96000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -58,
+          "impactInr": -55303,
+          "subtotalInr": 40047,
+          "reason": "Initial 10% plus 4 percentage points per year for 12 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 40047,
+          "reason": "Within the 96,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -3204,
+          "subtotalInr": 36843,
+          "reason": "9 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 36843,
+          "reason": "Ordinary wear. No adjustment."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 36843,
+          "reason": "Some records are available. No adjustment."
+        }
+      ],
+      "sellingInr": 36843,
+      "dealerAdjustmentInr": -3684,
+      "buyingInr": 33159,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 35001,
+        "highInr": 38685
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 8000,
+        "buyingInr": 30001,
+        "differenceInr": -3158,
+        "ageImpactInr": -3158,
+        "ridingImpactInr": 0
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "tvs-raider-125-split-seat",
+        "make": "TVS",
+        "model": "Raider 125",
+        "variant": "Split Seat",
+        "priceInr": 95350,
+        "basis": "product",
+        "sourceUrl": "https://www.tvsmotor.com/tvs-raider/price-in-new-delhi",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": [
+        "Please confirm the odometer reading."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "TVS",
+      "model": "NTORQ 125",
+      "variantId": "tvs-ntorq-125-disc",
+      "registrationYear": 2013,
+      "kmDriven": 8000,
+      "owners": 10,
+      "condition": "worn",
+      "serviceHistory": "unknown"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 13,
+      "expectedKm": 104000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -62,
+          "impactInr": -52607,
+          "subtotalInr": 32243,
+          "reason": "Initial 10% plus 4 percentage points per year for 13 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 32243,
+          "reason": "Within the 1,04,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -2579,
+          "subtotalInr": 29664,
+          "reason": "10 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": -10,
+          "impactInr": -2966,
+          "subtotalInr": 26698,
+          "reason": "Visible wear may require repairs before resale."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": -3,
+          "impactInr": -801,
+          "subtotalInr": 25897,
+          "reason": "Maintenance history cannot be verified."
+        }
+      ],
+      "sellingInr": 25897,
+      "dealerAdjustmentInr": -2590,
+      "buyingInr": 23307,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 24602,
+        "highInr": 27192
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 16000,
+        "buyingInr": 20853,
+        "differenceInr": -2454,
+        "ageImpactInr": -2454,
+        "ridingImpactInr": 0
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "tvs-ntorq-125-disc",
+        "make": "TVS",
+        "model": "NTORQ 125",
+        "variant": "Disc",
+        "priceInr": 84850,
+        "basis": "product",
+        "sourceUrl": "https://www.tvsmotor.com/tvs-ntorq/price-in-new-delhi",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": []
+    }
+  },
+  {
+    "input": {
+      "make": "TVS",
+      "model": "NTORQ 125",
+      "variantId": "tvs-ntorq-125-race-edition",
+      "registrationYear": 2012,
+      "kmDriven": 9999,
+      "owners": 1,
+      "condition": "good",
+      "serviceHistory": "documented"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 14,
+      "expectedKm": 112000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -66,
+          "impactInr": -59598,
+          "subtotalInr": 30702,
+          "reason": "Initial 10% plus 4 percentage points per year for 14 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 30702,
+          "reason": "Within the 1,12,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 30702,
+          "reason": "First owner. No transfer deduction."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 5,
+          "impactInr": 1535,
+          "subtotalInr": 32237,
+          "reason": "Only minor marks. Less preparation is expected."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 2,
+          "impactInr": 645,
+          "subtotalInr": 32882,
+          "reason": "Consistent records help verify maintenance."
+        }
+      ],
+      "sellingInr": 32882,
+      "dealerAdjustmentInr": -3288,
+      "buyingInr": 29594,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 31238,
+        "highInr": 34526
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 17999,
+        "buyingInr": 26113,
+        "differenceInr": -3481,
+        "ageImpactInr": -3481,
+        "ridingImpactInr": 0
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "tvs-ntorq-125-race-edition",
+        "make": "TVS",
+        "model": "NTORQ 125",
+        "variant": "Race Edition",
+        "priceInr": 90300,
+        "basis": "product",
+        "sourceUrl": "https://www.tvsmotor.com/tvs-ntorq/price-in-new-delhi",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": []
+    }
+  },
+  {
+    "input": {
+      "make": "Suzuki",
+      "model": "Access 125",
+      "variantId": "suzuki-access-125-standard-drum",
+      "registrationYear": 2011,
+      "kmDriven": 10000,
+      "owners": 2,
+      "condition": "average",
+      "serviceHistory": "partial"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 15,
+      "expectedKm": 120000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -70,
+          "impactInr": -58160,
+          "subtotalInr": 24926,
+          "reason": "Initial 10% plus 4 percentage points per year for 15 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 24926,
+          "reason": "Within the 1,20,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -4,
+          "impactInr": -997,
+          "subtotalInr": 23929,
+          "reason": "2 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 23929,
+          "reason": "Ordinary wear. No adjustment."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 23929,
+          "reason": "Some records are available. No adjustment."
+        }
+      ],
+      "sellingInr": 23929,
+      "dealerAdjustmentInr": -2393,
+      "buyingInr": 21536,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 22733,
+        "highInr": 25125
+      },
+      "projection": {
+        "status": "age",
+        "annualKm": 8000
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "suzuki-access-125-standard-drum",
+        "make": "Suzuki",
+        "model": "Access 125",
+        "variant": "Standard Drum",
+        "priceInr": 83086,
+        "basis": "product",
+        "sourceUrl": "https://www.suzukimotorcycle.co.in/product-details/all-new-access-125-bluetooth-enabled/price-in-delhi",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": []
+    }
+  },
+  {
+    "input": {
+      "make": "Suzuki",
+      "model": "Access 125",
+      "variantId": "suzuki-access-125-special-edition-disc",
+      "registrationYear": 2026,
+      "kmDriven": 37999,
+      "owners": 3,
+      "condition": "worn",
+      "serviceHistory": "unknown"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 0,
+      "expectedKm": 8000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -10,
+          "impactInr": -8993,
+          "subtotalInr": 80936,
+          "reason": "Registered this year. The initial used-bike deduction applies."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": -14.9995,
+          "impactInr": -12140,
+          "subtotalInr": 68796,
+          "reason": "29,999 km above the 8,000 km allowance. Deduct 1% per 2,000 km of excess use."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -5504,
+          "subtotalInr": 63292,
+          "reason": "3 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": -10,
+          "impactInr": -6329,
+          "subtotalInr": 56963,
+          "reason": "Visible wear may require repairs before resale."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": -3,
+          "impactInr": -1709,
+          "subtotalInr": 55254,
+          "reason": "Maintenance history cannot be verified."
+        }
+      ],
+      "sellingInr": 55254,
+      "dealerAdjustmentInr": -5525,
+      "buyingInr": 49729,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 52491,
+        "highInr": 58017
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 45999,
+        "buyingInr": 47518,
+        "differenceInr": -2211,
+        "ageImpactInr": -2210,
+        "ridingImpactInr": -1
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "suzuki-access-125-special-edition-disc",
+        "make": "Suzuki",
+        "model": "Access 125",
+        "variant": "Special Edition Disc",
+        "priceInr": 89929,
+        "basis": "product",
+        "sourceUrl": "https://www.suzukimotorcycle.co.in/product-details/all-new-access-125-bluetooth-enabled/price-in-delhi",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": []
+    }
+  },
+  {
+    "input": {
+      "make": "Suzuki",
+      "model": "Burgman Street",
+      "variantId": "suzuki-burgman-street-ex",
+      "registrationYear": 2025,
+      "kmDriven": 38000,
+      "owners": 4,
+      "condition": "good",
+      "serviceHistory": "documented"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 1,
+      "expectedKm": 8000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -14,
+          "impactInr": -16058,
+          "subtotalInr": 98645,
+          "reason": "Initial 10% plus 4 percentage points per year for 1 year."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": -15,
+          "impactInr": -14797,
+          "subtotalInr": 83848,
+          "reason": "Maximum wear deduction reached at 38,000 km. Higher readings receive the same deduction."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -6708,
+          "subtotalInr": 77140,
+          "reason": "4 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 5,
+          "impactInr": 3857,
+          "subtotalInr": 80997,
+          "reason": "Only minor marks. Less preparation is expected."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 2,
+          "impactInr": 1620,
+          "subtotalInr": 82617,
+          "reason": "Consistent records help verify maintenance."
+        }
+      ],
+      "sellingInr": 82617,
+      "dealerAdjustmentInr": -8262,
+      "buyingInr": 74355,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 78486,
+        "highInr": 86748
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 46000,
+        "buyingInr": 70897,
+        "differenceInr": -3458,
+        "ageImpactInr": -122,
+        "ridingImpactInr": -3336
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "suzuki-burgman-street-ex",
+        "make": "Suzuki",
+        "model": "Burgman Street",
+        "variant": "EX",
+        "priceInr": 114703,
+        "basis": "product",
+        "sourceUrl": "https://www.suzukimotorcycle.co.in/product-details/burgman-street-ex/price-in-delhi",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": [
+        "The mileage deduction has reached its limit. Confirm the odometer reading and have the bike inspected."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Suzuki",
+      "model": "Gixxer",
+      "variantId": "suzuki-gixxer-obd-2b",
+      "registrationYear": 2024,
+      "kmDriven": 300000,
+      "owners": 5,
+      "condition": "average",
+      "serviceHistory": "partial"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 2,
+      "expectedKm": 16000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -18,
+          "impactInr": -24700,
+          "subtotalInr": 112521,
+          "reason": "Initial 10% plus 4 percentage points per year for 2 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": -15,
+          "impactInr": -16878,
+          "subtotalInr": 95643,
+          "reason": "Maximum wear deduction reached at 46,000 km. Higher readings receive the same deduction."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -7651,
+          "subtotalInr": 87992,
+          "reason": "5 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 87992,
+          "reason": "Ordinary wear. No adjustment."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 87992,
+          "reason": "Some records are available. No adjustment."
+        }
+      ],
+      "sellingInr": 87992,
+      "dealerAdjustmentInr": -8799,
+      "buyingInr": 79193,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 83592,
+        "highInr": 92392
+      },
+      "projection": {
+        "status": "distance",
+        "annualKm": 8000
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "suzuki-gixxer-obd-2b",
+        "make": "Suzuki",
+        "model": "Gixxer",
+        "variant": "OBD-2B",
+        "priceInr": 137221,
+        "basis": "product",
+        "sourceUrl": "https://www.suzukimotorcycle.co.in/product-details/gixxer-sf/price-in-delhi",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": [
+        "The mileage deduction has reached its limit. Confirm the odometer reading and have the bike inspected."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Suzuki",
+      "model": "Gixxer SF",
+      "variantId": "suzuki-gixxer-sf-special-edition-obd-2b",
+      "registrationYear": 2023,
+      "kmDriven": 0,
+      "owners": 6,
+      "condition": "worn",
+      "serviceHistory": "unknown"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 3,
+      "expectedKm": 24000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -22,
+          "impactInr": -31062,
+          "subtotalInr": 110128,
+          "reason": "Initial 10% plus 4 percentage points per year for 3 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 110128,
+          "reason": "Within the 24,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -8810,
+          "subtotalInr": 101318,
+          "reason": "6 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": -10,
+          "impactInr": -10132,
+          "subtotalInr": 91186,
+          "reason": "Visible wear may require repairs before resale."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": -3,
+          "impactInr": -2736,
+          "subtotalInr": 88450,
+          "reason": "Maintenance history cannot be verified."
+        }
+      ],
+      "sellingInr": 88450,
+      "dealerAdjustmentInr": -8845,
+      "buyingInr": 79605,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 84027,
+        "highInr": 92873
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 8000,
+        "buyingInr": 75524,
+        "differenceInr": -4081,
+        "ageImpactInr": -4081,
+        "ridingImpactInr": 0
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "suzuki-gixxer-sf-special-edition-obd-2b",
+        "make": "Suzuki",
+        "model": "Gixxer SF",
+        "variant": "Special Edition OBD-2B",
+        "priceInr": 141190,
+        "basis": "product",
+        "sourceUrl": "https://www.suzukimotorcycle.co.in/product-details/gixxer-sf/price-in-delhi",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": [
+        "Please confirm the odometer reading."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Yamaha",
+      "model": "Fascino 125",
+      "variantId": "yamaha-fascino-125-fi-hybrid",
+      "registrationYear": 2022,
+      "kmDriven": 8000,
+      "owners": 7,
+      "condition": "good",
+      "serviceHistory": "documented"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 4,
+      "expectedKm": 32000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -26,
+          "impactInr": -20995,
+          "subtotalInr": 59755,
+          "reason": "Initial 10% plus 4 percentage points per year for 4 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 59755,
+          "reason": "Within the 32,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -4780,
+          "subtotalInr": 54975,
+          "reason": "7 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 5,
+          "impactInr": 2749,
+          "subtotalInr": 57724,
+          "reason": "Only minor marks. Less preparation is expected."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 2,
+          "impactInr": 1154,
+          "subtotalInr": 58878,
+          "reason": "Consistent records help verify maintenance."
+        }
+      ],
+      "sellingInr": 58878,
+      "dealerAdjustmentInr": -5888,
+      "buyingInr": 52990,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 55934,
+        "highInr": 61822
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 16000,
+        "buyingInr": 50125,
+        "differenceInr": -2865,
+        "ageImpactInr": -2865,
+        "ridingImpactInr": 0
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "yamaha-fascino-125-fi-hybrid",
+        "make": "Yamaha",
+        "model": "Fascino 125",
+        "variant": "Fi Hybrid",
+        "priceInr": 80750,
+        "basis": "launch",
+        "sourceUrl": "https://www.yamaha-motor-india.com/news-yamaha_hybrid_scooter_range_launched_with_smarter_tech_and_striking_new_colours.html",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": [
+        "Historical launch price. Current showroom prices may differ."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Yamaha",
+      "model": "Fascino 125",
+      "variantId": "yamaha-fascino-125-s-fi-hybrid",
+      "registrationYear": 2021,
+      "kmDriven": 9999,
+      "owners": 8,
+      "condition": "average",
+      "serviceHistory": "partial"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 5,
+      "expectedKm": 40000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -30,
+          "impactInr": -28755,
+          "subtotalInr": 67095,
+          "reason": "Initial 10% plus 4 percentage points per year for 5 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 67095,
+          "reason": "Within the 40,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -5368,
+          "subtotalInr": 61727,
+          "reason": "8 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 61727,
+          "reason": "Ordinary wear. No adjustment."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 61727,
+          "reason": "Some records are available. No adjustment."
+        }
+      ],
+      "sellingInr": 61727,
+      "dealerAdjustmentInr": -6173,
+      "buyingInr": 55554,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 58641,
+        "highInr": 64813
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 17999,
+        "buyingInr": 52380,
+        "differenceInr": -3174,
+        "ageImpactInr": -3174,
+        "ridingImpactInr": 0
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "yamaha-fascino-125-s-fi-hybrid",
+        "make": "Yamaha",
+        "model": "Fascino 125",
+        "variant": "S Fi Hybrid",
+        "priceInr": 95850,
+        "basis": "launch",
+        "sourceUrl": "https://www.yamaha-motor-india.com/news-yamaha_hybrid_scooter_range_launched_with_smarter_tech_and_striking_new_colours.html",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": [
+        "Historical launch price. Current showroom prices may differ."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Yamaha",
+      "model": "RayZR 125",
+      "variantId": "yamaha-rayzr-125-fi-hybrid",
+      "registrationYear": 2020,
+      "kmDriven": 10000,
+      "owners": 9,
+      "condition": "worn",
+      "serviceHistory": "unknown"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 6,
+      "expectedKm": 48000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -34,
+          "impactInr": -26976,
+          "subtotalInr": 52364,
+          "reason": "Initial 10% plus 4 percentage points per year for 6 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 52364,
+          "reason": "Within the 48,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -4189,
+          "subtotalInr": 48175,
+          "reason": "9 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": -10,
+          "impactInr": -4818,
+          "subtotalInr": 43357,
+          "reason": "Visible wear may require repairs before resale."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": -3,
+          "impactInr": -1301,
+          "subtotalInr": 42056,
+          "reason": "Maintenance history cannot be verified."
+        }
+      ],
+      "sellingInr": 42056,
+      "dealerAdjustmentInr": -4206,
+      "buyingInr": 37850,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 39953,
+        "highInr": 44159
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 18000,
+        "buyingInr": 35557,
+        "differenceInr": -2293,
+        "ageImpactInr": -2293,
+        "ridingImpactInr": 0
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "yamaha-rayzr-125-fi-hybrid",
+        "make": "Yamaha",
+        "model": "RayZR 125",
+        "variant": "Fi Hybrid",
+        "priceInr": 79340,
+        "basis": "launch",
+        "sourceUrl": "https://www.yamaha-motor-india.com/news-yamaha_hybrid_scooter_range_launched_with_smarter_tech_and_striking_new_colours.html",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": [
+        "Historical launch price. Current showroom prices may differ."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Yamaha",
+      "model": "RayZR 125",
+      "variantId": "yamaha-rayzr-125-street-rally-fi-hybrid",
+      "registrationYear": 2019,
+      "kmDriven": 37999,
+      "owners": 10,
+      "condition": "good",
+      "serviceHistory": "documented"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 7,
+      "expectedKm": 56000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -38,
+          "impactInr": -35329,
+          "subtotalInr": 57641,
+          "reason": "Initial 10% plus 4 percentage points per year for 7 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 57641,
+          "reason": "Within the 56,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -4611,
+          "subtotalInr": 53030,
+          "reason": "10 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 5,
+          "impactInr": 2652,
+          "subtotalInr": 55682,
+          "reason": "Only minor marks. Less preparation is expected."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 2,
+          "impactInr": 1114,
+          "subtotalInr": 56796,
+          "reason": "Consistent records help verify maintenance."
+        }
+      ],
+      "sellingInr": 56796,
+      "dealerAdjustmentInr": -5680,
+      "buyingInr": 51116,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 53956,
+        "highInr": 59636
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 45999,
+        "buyingInr": 47818,
+        "differenceInr": -3298,
+        "ageImpactInr": -3298,
+        "ridingImpactInr": 0
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "yamaha-rayzr-125-street-rally-fi-hybrid",
+        "make": "Yamaha",
+        "model": "RayZR 125",
+        "variant": "Street Rally Fi Hybrid",
+        "priceInr": 92970,
+        "basis": "launch",
+        "sourceUrl": "https://www.yamaha-motor-india.com/news-yamaha_hybrid_scooter_range_launched_with_smarter_tech_and_striking_new_colours.html",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": [
+        "Historical launch price. Current showroom prices may differ."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Yamaha",
+      "model": "FZ-X",
+      "variantId": "yamaha-fz-x-standard",
+      "registrationYear": 2018,
+      "kmDriven": 38000,
+      "owners": 1,
+      "condition": "average",
+      "serviceHistory": "partial"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 8,
+      "expectedKm": 64000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -42,
+          "impactInr": -54596,
+          "subtotalInr": 75394,
+          "reason": "Initial 10% plus 4 percentage points per year for 8 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 75394,
+          "reason": "Within the 64,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 75394,
+          "reason": "First owner. No transfer deduction."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 75394,
+          "reason": "Ordinary wear. No adjustment."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 75394,
+          "reason": "Some records are available. No adjustment."
+        }
+      ],
+      "sellingInr": 75394,
+      "dealerAdjustmentInr": -7539,
+      "buyingInr": 67855,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 71624,
+        "highInr": 79164
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 46000,
+        "buyingInr": 63175,
+        "differenceInr": -4680,
+        "ageImpactInr": -4680,
+        "ridingImpactInr": 0
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "yamaha-fz-x-standard",
+        "make": "Yamaha",
+        "model": "FZ-X",
+        "variant": "Standard",
+        "priceInr": 129990,
+        "basis": "launch",
+        "sourceUrl": "https://www.yamaha-motor-india.com/news-yamaha_launches_fz-x_hybrid_motorcycle_with_color_tft_meter_and_turn_by_turn_navigation.html",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": [
+        "Historical launch price. Current showroom prices may differ."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Yamaha",
+      "model": "FZ-X",
+      "variantId": "yamaha-fz-x-hybrid",
+      "registrationYear": 2017,
+      "kmDriven": 300000,
+      "owners": 2,
+      "condition": "worn",
+      "serviceHistory": "unknown"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 9,
+      "expectedKm": 72000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -46,
+          "impactInr": -68995,
+          "subtotalInr": 80995,
+          "reason": "Initial 10% plus 4 percentage points per year for 9 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": -15,
+          "impactInr": -12149,
+          "subtotalInr": 68846,
+          "reason": "Maximum wear deduction reached at 1,02,000 km. Higher readings receive the same deduction."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -4,
+          "impactInr": -2754,
+          "subtotalInr": 66092,
+          "reason": "2 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": -10,
+          "impactInr": -6609,
+          "subtotalInr": 59483,
+          "reason": "Visible wear may require repairs before resale."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": -3,
+          "impactInr": -1784,
+          "subtotalInr": 57699,
+          "reason": "Maintenance history cannot be verified."
+        }
+      ],
+      "sellingInr": 57699,
+      "dealerAdjustmentInr": -5770,
+      "buyingInr": 51929,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 54814,
+        "highInr": 60584
+      },
+      "projection": {
+        "status": "distance",
+        "annualKm": 8000
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "yamaha-fz-x-hybrid",
+        "make": "Yamaha",
+        "model": "FZ-X",
+        "variant": "Hybrid",
+        "priceInr": 149990,
+        "basis": "launch",
+        "sourceUrl": "https://www.yamaha-motor-india.com/news-yamaha_launches_fz-x_hybrid_motorcycle_with_color_tft_meter_and_turn_by_turn_navigation.html",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": [
+        "Historical launch price. Current showroom prices may differ.",
+        "The mileage deduction has reached its limit. Confirm the odometer reading and have the bike inspected."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Yamaha",
+      "model": "FZ-S",
+      "variantId": "yamaha-fz-s-fi-hybrid",
+      "registrationYear": 2016,
+      "kmDriven": 0,
+      "owners": 3,
+      "condition": "good",
+      "serviceHistory": "documented"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 10,
+      "expectedKm": 80000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -50,
+          "impactInr": -72400,
+          "subtotalInr": 72400,
+          "reason": "Initial 10% plus 4 percentage points per year for 10 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 72400,
+          "reason": "Within the 80,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -5792,
+          "subtotalInr": 66608,
+          "reason": "3 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 5,
+          "impactInr": 3330,
+          "subtotalInr": 69938,
+          "reason": "Only minor marks. Less preparation is expected."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 2,
+          "impactInr": 1399,
+          "subtotalInr": 71337,
+          "reason": "Consistent records help verify maintenance."
+        }
+      ],
+      "sellingInr": 71337,
+      "dealerAdjustmentInr": -7134,
+      "buyingInr": 64203,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 67770,
+        "highInr": 74904
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 8000,
+        "buyingInr": 59067,
+        "differenceInr": -5136,
+        "ageImpactInr": -5136,
+        "ridingImpactInr": 0
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "yamaha-fz-s-fi-hybrid",
+        "make": "Yamaha",
+        "model": "FZ-S",
+        "variant": "Fi Hybrid",
+        "priceInr": 144800,
+        "basis": "launch",
+        "sourceUrl": "https://www.yamaha-motor-india.com/news-yamaha_launches_Indias_first_hybrid_motorcycle_in_the_150cc_category_2025_fz-s_fi_hybrid.html",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": [
+        "Historical launch price. Current showroom prices may differ.",
+        "Please confirm the odometer reading."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Royal Enfield",
+      "model": "Hunter 350",
+      "variantId": "royal-enfield-hunter-350-base",
+      "registrationYear": 2015,
+      "kmDriven": 8000,
+      "owners": 4,
+      "condition": "average",
+      "serviceHistory": "partial"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 11,
+      "expectedKm": 88000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -54,
+          "impactInr": -74326,
+          "subtotalInr": 63314,
+          "reason": "Initial 10% plus 4 percentage points per year for 11 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 63314,
+          "reason": "Within the 88,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -5065,
+          "subtotalInr": 58249,
+          "reason": "4 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 58249,
+          "reason": "Ordinary wear. No adjustment."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 58249,
+          "reason": "Some records are available. No adjustment."
+        }
+      ],
+      "sellingInr": 58249,
+      "dealerAdjustmentInr": -5825,
+      "buyingInr": 52424,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 55337,
+        "highInr": 61161
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 16000,
+        "buyingInr": 47866,
+        "differenceInr": -4558,
+        "ageImpactInr": -4558,
+        "ridingImpactInr": 0
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "royal-enfield-hunter-350-base",
+        "make": "Royal Enfield",
+        "model": "Hunter 350",
+        "variant": "Base",
+        "priceInr": 137640,
+        "basis": "product",
+        "sourceUrl": "https://www.royalenfield.com/in/en/motorcycles/hunter-350/prices-in-delhi/",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null,
+        "note": "Delhi starting price only. The manufacturer’s colour table is labelled Chennai, so no colour-specific price is used."
+      },
+      "warnings": [
+        "Delhi starting price only. The manufacturer’s colour table is labelled Chennai, so no colour-specific price is used."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Royal Enfield",
+      "model": "Classic 350",
+      "variantId": "royal-enfield-classic-350-base",
+      "registrationYear": 2014,
+      "kmDriven": 9999,
+      "owners": 5,
+      "condition": "worn",
+      "serviceHistory": "unknown"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 12,
+      "expectedKm": 96000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -58,
+          "impactInr": -109582,
+          "subtotalInr": 79352,
+          "reason": "Initial 10% plus 4 percentage points per year for 12 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 79352,
+          "reason": "Within the 96,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -6348,
+          "subtotalInr": 73004,
+          "reason": "5 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": -10,
+          "impactInr": -7300,
+          "subtotalInr": 65704,
+          "reason": "Visible wear may require repairs before resale."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": -3,
+          "impactInr": -1971,
+          "subtotalInr": 63733,
+          "reason": "Maintenance history cannot be verified."
+        }
+      ],
+      "sellingInr": 63733,
+      "dealerAdjustmentInr": -6373,
+      "buyingInr": 57360,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 60546,
+        "highInr": 66920
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 17999,
+        "buyingInr": 51897,
+        "differenceInr": -5463,
+        "ageImpactInr": -5463,
+        "ridingImpactInr": 0
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "royal-enfield-classic-350-base",
+        "make": "Royal Enfield",
+        "model": "Classic 350",
+        "variant": "Base",
+        "priceInr": 188934,
+        "basis": "product",
+        "sourceUrl": "https://www.royalenfield.com/in/en/motorcycles/classic-350/prices-in-delhi/",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null,
+        "note": "Delhi starting price only. The manufacturer’s colour table is labelled Chennai, so no colour-specific price is used."
+      },
+      "warnings": [
+        "Delhi starting price only. The manufacturer’s colour table is labelled Chennai, so no colour-specific price is used."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Royal Enfield",
+      "model": "Bullet 350",
+      "variantId": "royal-enfield-bullet-350-battalion-black",
+      "registrationYear": 2013,
+      "kmDriven": 10000,
+      "owners": 6,
+      "condition": "good",
+      "serviceHistory": "documented"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 13,
+      "expectedKm": 104000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -62,
+          "impactInr": -108333,
+          "subtotalInr": 66397,
+          "reason": "Initial 10% plus 4 percentage points per year for 13 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 66397,
+          "reason": "Within the 1,04,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -5312,
+          "subtotalInr": 61085,
+          "reason": "6 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 5,
+          "impactInr": 3054,
+          "subtotalInr": 64139,
+          "reason": "Only minor marks. Less preparation is expected."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 2,
+          "impactInr": 1283,
+          "subtotalInr": 65422,
+          "reason": "Consistent records help verify maintenance."
+        }
+      ],
+      "sellingInr": 65422,
+      "dealerAdjustmentInr": -6542,
+      "buyingInr": 58880,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 62151,
+        "highInr": 68693
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 18000,
+        "buyingInr": 52682,
+        "differenceInr": -6198,
+        "ageImpactInr": -6198,
+        "ridingImpactInr": 0
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "royal-enfield-bullet-350-battalion-black",
+        "make": "Royal Enfield",
+        "model": "Bullet 350",
+        "variant": "Battalion Black",
+        "priceInr": 174730,
+        "basis": "launch",
+        "sourceUrl": "https://www.royalenfield.com/content/dam/royal-enfield/india/our-world/news-and-media/news/product-launches/bullet-350-battalion-black-edition/press-release-battlion-black.pdf#page=1",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": [
+        "Historical launch price. Current showroom prices may differ."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Honda",
+      "model": "Activa",
+      "variantId": "activa-base",
+      "registrationYear": 2026,
+      "kmDriven": 0,
+      "owners": 1,
+      "condition": "average",
+      "serviceHistory": "partial"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 0,
+      "expectedKm": 8000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -10,
+          "impactInr": -8095,
+          "subtotalInr": 72855,
+          "reason": "Registered this year. The initial used-bike deduction applies."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 72855,
+          "reason": "Within the 8,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 72855,
+          "reason": "First owner. No transfer deduction."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 72855,
+          "reason": "Ordinary wear. No adjustment."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 72855,
+          "reason": "Some records are available. No adjustment."
+        }
+      ],
+      "sellingInr": 72855,
+      "dealerAdjustmentInr": -7286,
+      "buyingInr": 65569,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 69212,
+        "highInr": 76498
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 8000,
+        "buyingInr": 62655,
+        "differenceInr": -2914,
+        "ageImpactInr": -2914,
+        "ridingImpactInr": 0
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "activa-base",
+        "make": "Honda",
+        "model": "Activa",
+        "variant": "Base",
+        "priceInr": 80950,
+        "basis": "launch",
+        "sourceUrl": "https://www.honda2wheelersindia.com/news/honda-motorcycle-and-scooter-india-launches-new-2025-activa-scooter-bole-toh-activa",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": [
+        "Historical launch price. Current showroom prices may differ.",
+        "Please confirm the odometer reading."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Honda",
+      "model": "SP125",
+      "variantId": "sp125-drum",
+      "registrationYear": 2022,
+      "kmDriven": 42000,
+      "owners": 2,
+      "condition": "average",
+      "serviceHistory": "partial"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 4,
+      "expectedKm": 32000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -26,
+          "impactInr": -23860,
+          "subtotalInr": 67911,
+          "reason": "Initial 10% plus 4 percentage points per year for 4 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": -5,
+          "impactInr": -3396,
+          "subtotalInr": 64515,
+          "reason": "10,000 km above the 32,000 km allowance. Deduct 1% per 2,000 km of excess use."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -4,
+          "impactInr": -2581,
+          "subtotalInr": 61934,
+          "reason": "2 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 61934,
+          "reason": "Ordinary wear. No adjustment."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 61934,
+          "reason": "Some records are available. No adjustment."
+        }
+      ],
+      "sellingInr": 61934,
+      "dealerAdjustmentInr": -6193,
+      "buyingInr": 55741,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 58837,
+        "highInr": 65031
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 50000,
+        "buyingInr": 52728,
+        "differenceInr": -3013,
+        "ageImpactInr": -792,
+        "ridingImpactInr": -2221
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "sp125-drum",
+        "make": "Honda",
+        "model": "SP125",
+        "variant": "Drum",
+        "priceInr": 91771,
+        "basis": "launch",
+        "sourceUrl": "https://www.honda2wheelersindia.com/news/honda-motorcycle-and-scooter-india-launches-new-2025-sp125-be-bold-be-advanced",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": [
+        "Historical launch price. Current showroom prices may differ."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Bajaj",
+      "model": "CT 110X",
+      "variantId": "ct-110x-base",
+      "registrationYear": 2021,
+      "kmDriven": 40000,
+      "owners": 1,
+      "condition": "good",
+      "serviceHistory": "documented"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 5,
+      "expectedKm": 40000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -30,
+          "impactInr": -22479,
+          "subtotalInr": 52451,
+          "reason": "Initial 10% plus 4 percentage points per year for 5 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 52451,
+          "reason": "Within the 40,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 52451,
+          "reason": "First owner. No transfer deduction."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 5,
+          "impactInr": 2623,
+          "subtotalInr": 55074,
+          "reason": "Only minor marks. Less preparation is expected."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 2,
+          "impactInr": 1101,
+          "subtotalInr": 56175,
+          "reason": "Consistent records help verify maintenance."
+        }
+      ],
+      "sellingInr": 56175,
+      "dealerAdjustmentInr": -5618,
+      "buyingInr": 50557,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 53366,
+        "highInr": 58984
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 48000,
+        "buyingInr": 47669,
+        "differenceInr": -2888,
+        "ageImpactInr": -2888,
+        "ridingImpactInr": 0
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "ct-110x-base",
+        "make": "Bajaj",
+        "model": "CT 110X",
+        "variant": "Base",
+        "priceInr": 74930,
+        "basis": "product",
+        "sourceUrl": "https://www.bajajauto.com/bikes/ct/ct-110x",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": []
+    }
+  },
+  {
+    "input": {
+      "make": "Bajaj",
+      "model": "Platina 110",
+      "variantId": "platina-110-drum",
+      "registrationYear": 2011,
+      "kmDriven": 300000,
+      "owners": 10,
+      "condition": "worn",
+      "serviceHistory": "unknown"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 15,
+      "expectedKm": 120000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -70,
+          "impactInr": -50700,
+          "subtotalInr": 21728,
+          "reason": "Initial 10% plus 4 percentage points per year for 15 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": -15,
+          "impactInr": -3259,
+          "subtotalInr": 18469,
+          "reason": "Maximum wear deduction reached at 1,50,000 km. Higher readings receive the same deduction."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": -8,
+          "impactInr": -1478,
+          "subtotalInr": 16991,
+          "reason": "10 owners. More transfers make the bike’s history harder to verify."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": -10,
+          "impactInr": -1699,
+          "subtotalInr": 15292,
+          "reason": "Visible wear may require repairs before resale."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": -3,
+          "impactInr": -459,
+          "subtotalInr": 14833,
+          "reason": "Maintenance history cannot be verified."
+        }
+      ],
+      "sellingInr": 14833,
+      "dealerAdjustmentInr": -1483,
+      "buyingInr": 13350,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 14091,
+        "highInr": 15575
+      },
+      "projection": {
+        "status": "age",
+        "annualKm": 8000
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "platina-110-drum",
+        "make": "Bajaj",
+        "model": "Platina 110",
+        "variant": "Drum",
+        "priceInr": 72428,
+        "basis": "product",
+        "sourceUrl": "https://legacy.bajajauto.com/bikes/platina/platina-110",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null,
+        "note": "Legacy page headline used. The same page also lists ₹69,714. Confirm with a Delhi dealer."
+      },
+      "warnings": [
+        "Legacy page headline used. The same page also lists ₹69,714. Confirm with a Delhi dealer.",
+        "The mileage deduction has reached its limit. Confirm the odometer reading and have the bike inspected."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Bajaj",
+      "model": "Pulsar 150",
+      "variantId": "pulsar-150-sd",
+      "registrationYear": 2024,
+      "kmDriven": 17000,
+      "owners": 1,
+      "condition": "average",
+      "serviceHistory": "partial"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 2,
+      "expectedKm": 16000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -18,
+          "impactInr": -19579,
+          "subtotalInr": 89193,
+          "reason": "Initial 10% plus 4 percentage points per year for 2 years."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": -0.5,
+          "impactInr": -446,
+          "subtotalInr": 88747,
+          "reason": "1,000 km above the 16,000 km allowance. Deduct 1% per 2,000 km of excess use."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 88747,
+          "reason": "First owner. No transfer deduction."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 88747,
+          "reason": "Ordinary wear. No adjustment."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 88747,
+          "reason": "Some records are available. No adjustment."
+        }
+      ],
+      "sellingInr": 88747,
+      "dealerAdjustmentInr": -8875,
+      "buyingInr": 79872,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 84310,
+        "highInr": 93184
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 25000,
+        "buyingInr": 75976,
+        "differenceInr": -3896,
+        "ageImpactInr": -3514,
+        "ridingImpactInr": -382
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "pulsar-150-sd",
+        "make": "Bajaj",
+        "model": "Pulsar 150",
+        "variant": "SD",
+        "priceInr": 108772,
+        "basis": "launch",
+        "sourceUrl": "https://www.bajajauto.com/news-media/press-releases/bajaj-pulsar-150-updated-with-led-lights-new-colors-and-graphics",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": [
+        "Historical launch price. Current showroom prices may differ."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Honda",
+      "model": "Activa",
+      "variantId": "activa-base",
+      "registrationYear": 2026,
+      "kmDriven": 8000,
+      "owners": 1,
+      "condition": "good",
+      "serviceHistory": "documented"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 0,
+      "expectedKm": 8000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -10,
+          "impactInr": -8095,
+          "subtotalInr": 72855,
+          "reason": "Registered this year. The initial used-bike deduction applies."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 72855,
+          "reason": "Within the 8,000 km allowance."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 72855,
+          "reason": "First owner. No transfer deduction."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 5,
+          "impactInr": 3643,
+          "subtotalInr": 76498,
+          "reason": "Only minor marks. Less preparation is expected."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 2,
+          "impactInr": 1530,
+          "subtotalInr": 78028,
+          "reason": "Consistent records help verify maintenance."
+        }
+      ],
+      "sellingInr": 78028,
+      "dealerAdjustmentInr": -7803,
+      "buyingInr": 70225,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": true,
+      "range": {
+        "lowInr": 74127,
+        "highInr": 80950
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 16000,
+        "buyingInr": 64419,
+        "differenceInr": -5806,
+        "ageImpactInr": -3121,
+        "ridingImpactInr": -2685
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "activa-base",
+        "make": "Honda",
+        "model": "Activa",
+        "variant": "Base",
+        "priceInr": 80950,
+        "basis": "launch",
+        "sourceUrl": "https://www.honda2wheelersindia.com/news/honda-motorcycle-and-scooter-india-launches-new-2025-activa-scooter-bole-toh-activa",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": [
+        "Historical launch price. Current showroom prices may differ."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Honda",
+      "model": "Activa",
+      "variantId": "activa-base",
+      "registrationYear": 2026,
+      "kmDriven": 9999,
+      "owners": 1,
+      "condition": "good",
+      "serviceHistory": "documented"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 0,
+      "expectedKm": 8000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -10,
+          "impactInr": -8095,
+          "subtotalInr": 72855,
+          "reason": "Registered this year. The initial used-bike deduction applies."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": -0.9995,
+          "impactInr": -728,
+          "subtotalInr": 72127,
+          "reason": "1,999 km above the 8,000 km allowance. Deduct 1% per 2,000 km of excess use."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 72127,
+          "reason": "First owner. No transfer deduction."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 5,
+          "impactInr": 3606,
+          "subtotalInr": 75733,
+          "reason": "Only minor marks. Less preparation is expected."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 2,
+          "impactInr": 1515,
+          "subtotalInr": 77248,
+          "reason": "Consistent records help verify maintenance."
+        }
+      ],
+      "sellingInr": 77248,
+      "dealerAdjustmentInr": -7725,
+      "buyingInr": 69523,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": true,
+      "range": {
+        "lowInr": 73386,
+        "highInr": 80950
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 17999,
+        "buyingInr": 63749,
+        "differenceInr": -5774,
+        "ageImpactInr": -3090,
+        "ridingImpactInr": -2684
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "activa-base",
+        "make": "Honda",
+        "model": "Activa",
+        "variant": "Base",
+        "priceInr": 80950,
+        "basis": "launch",
+        "sourceUrl": "https://www.honda2wheelersindia.com/news/honda-motorcycle-and-scooter-india-launches-new-2025-activa-scooter-bole-toh-activa",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": [
+        "Historical launch price. Current showroom prices may differ."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Honda",
+      "model": "Activa",
+      "variantId": "activa-base",
+      "registrationYear": 2026,
+      "kmDriven": 10000,
+      "owners": 1,
+      "condition": "good",
+      "serviceHistory": "documented"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 0,
+      "expectedKm": 8000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -10,
+          "impactInr": -8095,
+          "subtotalInr": 72855,
+          "reason": "Registered this year. The initial used-bike deduction applies."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": -1,
+          "impactInr": -729,
+          "subtotalInr": 72126,
+          "reason": "2,000 km above the 8,000 km allowance. Deduct 1% per 2,000 km of excess use."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 72126,
+          "reason": "First owner. No transfer deduction."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 5,
+          "impactInr": 3606,
+          "subtotalInr": 75732,
+          "reason": "Only minor marks. Less preparation is expected."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 2,
+          "impactInr": 1515,
+          "subtotalInr": 77247,
+          "reason": "Consistent records help verify maintenance."
+        }
+      ],
+      "sellingInr": 77247,
+      "dealerAdjustmentInr": -7725,
+      "buyingInr": 69522,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": true,
+      "range": {
+        "lowInr": 73385,
+        "highInr": 80950
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 18000,
+        "buyingInr": 63749,
+        "differenceInr": -5773,
+        "ageImpactInr": -3089,
+        "ridingImpactInr": -2684
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "activa-base",
+        "make": "Honda",
+        "model": "Activa",
+        "variant": "Base",
+        "priceInr": 80950,
+        "basis": "launch",
+        "sourceUrl": "https://www.honda2wheelersindia.com/news/honda-motorcycle-and-scooter-india-launches-new-2025-activa-scooter-bole-toh-activa",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": [
+        "Historical launch price. Current showroom prices may differ."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Honda",
+      "model": "Activa",
+      "variantId": "activa-base",
+      "registrationYear": 2026,
+      "kmDriven": 37999,
+      "owners": 1,
+      "condition": "good",
+      "serviceHistory": "documented"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 0,
+      "expectedKm": 8000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -10,
+          "impactInr": -8095,
+          "subtotalInr": 72855,
+          "reason": "Registered this year. The initial used-bike deduction applies."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": -14.9995,
+          "impactInr": -10928,
+          "subtotalInr": 61927,
+          "reason": "29,999 km above the 8,000 km allowance. Deduct 1% per 2,000 km of excess use."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 61927,
+          "reason": "First owner. No transfer deduction."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 5,
+          "impactInr": 3096,
+          "subtotalInr": 65023,
+          "reason": "Only minor marks. Less preparation is expected."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 2,
+          "impactInr": 1300,
+          "subtotalInr": 66323,
+          "reason": "Consistent records help verify maintenance."
+        }
+      ],
+      "sellingInr": 66323,
+      "dealerAdjustmentInr": -6632,
+      "buyingInr": 59691,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 63007,
+        "highInr": 69639
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 45999,
+        "buyingInr": 57038,
+        "differenceInr": -2653,
+        "ageImpactInr": -2652,
+        "ridingImpactInr": -1
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "activa-base",
+        "make": "Honda",
+        "model": "Activa",
+        "variant": "Base",
+        "priceInr": 80950,
+        "basis": "launch",
+        "sourceUrl": "https://www.honda2wheelersindia.com/news/honda-motorcycle-and-scooter-india-launches-new-2025-activa-scooter-bole-toh-activa",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": [
+        "Historical launch price. Current showroom prices may differ."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Honda",
+      "model": "Activa",
+      "variantId": "activa-base",
+      "registrationYear": 2026,
+      "kmDriven": 38000,
+      "owners": 1,
+      "condition": "good",
+      "serviceHistory": "documented"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 0,
+      "expectedKm": 8000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -10,
+          "impactInr": -8095,
+          "subtotalInr": 72855,
+          "reason": "Registered this year. The initial used-bike deduction applies."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": -15,
+          "impactInr": -10928,
+          "subtotalInr": 61927,
+          "reason": "Maximum wear deduction reached at 38,000 km. Higher readings receive the same deduction."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 61927,
+          "reason": "First owner. No transfer deduction."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 5,
+          "impactInr": 3096,
+          "subtotalInr": 65023,
+          "reason": "Only minor marks. Less preparation is expected."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 2,
+          "impactInr": 1300,
+          "subtotalInr": 66323,
+          "reason": "Consistent records help verify maintenance."
+        }
+      ],
+      "sellingInr": 66323,
+      "dealerAdjustmentInr": -6632,
+      "buyingInr": 59691,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 63007,
+        "highInr": 69639
+      },
+      "projection": {
+        "status": "available",
+        "annualKm": 8000,
+        "futureKm": 46000,
+        "buyingInr": 57038,
+        "differenceInr": -2653,
+        "ageImpactInr": -2653,
+        "ridingImpactInr": 0
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "activa-base",
+        "make": "Honda",
+        "model": "Activa",
+        "variant": "Base",
+        "priceInr": 80950,
+        "basis": "launch",
+        "sourceUrl": "https://www.honda2wheelersindia.com/news/honda-motorcycle-and-scooter-india-launches-new-2025-activa-scooter-bole-toh-activa",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": [
+        "Historical launch price. Current showroom prices may differ.",
+        "The mileage deduction has reached its limit. Confirm the odometer reading and have the bike inspected."
+      ]
+    }
+  },
+  {
+    "input": {
+      "make": "Honda",
+      "model": "Activa",
+      "variantId": "activa-base",
+      "registrationYear": 2026,
+      "kmDriven": 300000,
+      "owners": 1,
+      "condition": "good",
+      "serviceHistory": "documented"
+    },
+    "result": {
+      "valuationYear": 2026,
+      "age": 0,
+      "expectedKm": 8000,
+      "steps": [
+        {
+          "factor": "age",
+          "ratePercent": -10,
+          "impactInr": -8095,
+          "subtotalInr": 72855,
+          "reason": "Registered this year. The initial used-bike deduction applies."
+        },
+        {
+          "factor": "distance",
+          "ratePercent": -15,
+          "impactInr": -10928,
+          "subtotalInr": 61927,
+          "reason": "Maximum wear deduction reached at 38,000 km. Higher readings receive the same deduction."
+        },
+        {
+          "factor": "owners",
+          "ratePercent": 0,
+          "impactInr": 0,
+          "subtotalInr": 61927,
+          "reason": "First owner. No transfer deduction."
+        },
+        {
+          "factor": "condition",
+          "ratePercent": 5,
+          "impactInr": 3096,
+          "subtotalInr": 65023,
+          "reason": "Only minor marks. Less preparation is expected."
+        },
+        {
+          "factor": "serviceHistory",
+          "ratePercent": 2,
+          "impactInr": 1300,
+          "subtotalInr": 66323,
+          "reason": "Consistent records help verify maintenance."
+        }
+      ],
+      "sellingInr": 66323,
+      "dealerAdjustmentInr": -6632,
+      "buyingInr": 59691,
+      "dealerDiscountPercent": 10,
+      "rangeCapped": false,
+      "range": {
+        "lowInr": 63007,
+        "highInr": 69639
+      },
+      "projection": {
+        "status": "distance",
+        "annualKm": 8000
+      },
+      "currency": "INR",
+      "reference": {
+        "variantId": "activa-base",
+        "make": "Honda",
+        "model": "Activa",
+        "variant": "Base",
+        "priceInr": 80950,
+        "basis": "launch",
+        "sourceUrl": "https://www.honda2wheelersindia.com/news/honda-motorcycle-and-scooter-india-launches-new-2025-activa-scooter-bole-toh-activa",
+        "checkedOn": "2026-12-28",
+        "proxyFor": null,
+        "proxyReason": null
+      },
+      "warnings": [
+        "Historical launch price. Current showroom prices may differ.",
+        "The mileage deduction has reached its limit. Confirm the odometer reading and have the bike inspected."
+      ]
+    }
+  }
+]
