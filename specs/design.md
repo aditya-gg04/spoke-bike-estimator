@@ -78,3 +78,9 @@ Use a deterministic question list derived from catalogue options and bounds. Eac
 ## Catalogue selection
 
 Guided make, model and variant choices follow R39. Use the catalogue order for ties and prefer exact matches over prefix and substring matches. Filter display labels locally and submit only the selected catalogue value. Keep optional model search for short lists. Use an expandable summary until review and reset it when the active question changes. The quick form retains native dropdowns.
+
+## Projection contract
+
+POST /api/estimate also accepts optional annualKm, a nonnegative integer up to maxKm. Omission uses the configured default. Invalid values receive the usual 422 INVALID_INPUT field error. Add projection to the existing success response. Return status "age" when next year exceeds maxAge, "distance" when the future odometer exceeds maxKm, otherwise "available" with futureKm, buyingInr, differenceInr, ageImpactInr and ridingImpactInr. Include annualKm for each status. Limit states contain no future prices.
+
+Show the comparison on the results screen. Hide stale projections on edits and submit the original details with annualKm to update only the projection. Keep the original quote intact on failure. Require a fresh estimate if the server year or reference amount changed. Preserve manual pinning as an independent action.

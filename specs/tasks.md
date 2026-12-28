@@ -39,3 +39,8 @@ Ordered by dependency. Tasks 1–17 complete. See the README for live URL, verif
 
 17. **Expand the catalogue** · [R42](requirements.md#guided-estimator-extension)
     Done when the new variants have linked prices, mismatched sources fail validation and the guided flow produces quotes across all seven makes.
+
+18. **Projection arithmetic** · [R43–R45](requirements.md#sell-now-or-wait)
+    Done when existing examples pass unchanged and tests verify boundary handling, zero use, defaults, extra mileage and signed changes.
+19. **Server and results** · [R43–R45](requirements.md#sell-now-or-wait)
+    Done when the API validates annualKm, the results disclose assumptions, edits refresh the projection only and unsupported projections show no future offer.

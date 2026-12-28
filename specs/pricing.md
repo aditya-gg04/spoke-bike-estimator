@@ -91,3 +91,9 @@ These manufacturer links and Delhi ex-showroom INR amounts were checked on 2026-
 | [Royal Enfield Hunter 350](https://www.royalenfield.com/in/en/motorcycles/hunter-350/prices-in-delhi/) | Base ₹137640 | product |
 | [Royal Enfield Classic 350](https://www.royalenfield.com/in/en/motorcycles/classic-350/prices-in-delhi/) | Base ₹188934 | product |
 | [Royal Enfield Bullet 350](https://www.royalenfield.com/content/dam/royal-enfield/india/our-world/news-and-media/news/product-launches/bullet-350-battalion-black-edition/press-release-battlion-black.pdf#page=1) | Battalion Black ₹174730 | launch |
+
+## Sell now or wait
+
+The requested horizon is one year. Default added distance comes from kmPerYear (assumed 8,000 km). It is independent of the model's standard wear allowance. Zero additional use is valid. Keep registration year, owners, condition, service history and new-bike reference price fixed.
+
+Use today's existing quote. Call the same engine for next year first with the current odometer, then with the added kilometres. Attribute the change from today to the first future buying offer to age, including the updated mileage allowance. Attribute the remaining change to extra riding. The two signed differences add exactly to future offer minus today after engine rounding. Never reimplement depreciation or dealer margins. Skip both future evaluations outside the supported age or distance bounds.

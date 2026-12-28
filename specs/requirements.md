@@ -69,3 +69,9 @@
 41. **R41** Present entry and results in a single centered column. Group both dealer prices above the calculation, keep edits and comparison available, and avoid uneven side-by-side panels.
 
 42. **R42** Expand R29 beyond the initial sample with Hero, TVS, Yamaha, Suzuki and Royal Enfield. Require manufacturer Delhi ex-showroom sources, label launch prices and test automatic search at both make and model level.
+
+## Sell now or wait
+
+43. **R43** Compare today's dealer buying offer with a one-year projection. Use the same engine and the configured annual kilometres as an editable default. Show both offers, the signed change and why it changed.
+44. **R44** Label the projection as assuming unchanged condition, owners, service history and new-bike prices. Do not project beyond age 15 or the existing odometer limit. Keep today's estimate available.
+45. **R45** Preserve all existing estimate amounts, steps, warnings and pinned comparisons. Test unchanged quotes, projected limits, editable distance and exact reconciliation.
