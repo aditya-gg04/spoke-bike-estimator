@@ -583,3 +583,63 @@ aside h3 {
 .checked {
   white-space: nowrap;
 }
+.projection {
+  background: #f5f9f0;
+  border-bottom: 1px solid #dde2d9;
+  padding: clamp(16px, 3vw, 34px);
+}
+.projection h2 {
+  font-size: 26px;
+  margin: 0;
+}
+.projection form,
+.projection dl {
+  display: flex;
+  align-items: end;
+  gap: 14px;
+}
+.projection form label {
+  margin-top: 6px;
+  flex: 1;
+}
+.projection button {
+  width: auto;
+  margin: 0;
+}
+.projection button:disabled {
+  background: #dce5d6;
+}
+.projection dl {
+  justify-content: space-between;
+  background: white;
+  padding: 16px;
+  border-radius: 14px;
+}
+.projection dt,
+.projection .line {
+  font-size: 14px;
+}
+.projection dd {
+  font-weight: bold;
+  font-size: clamp(19px, 3vw, 26px);
+  margin: 0;
+}
+.projection .line b {
+  white-space: nowrap;
+}
+@media (max-width: 620px) {
+  .projection form,
+  .projection dl {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .projection dl > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .projection button {
+    width: 100%;
+  }
+}

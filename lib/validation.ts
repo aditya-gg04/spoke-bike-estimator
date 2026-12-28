@@ -18,6 +18,7 @@ const keys = [
   "owners",
   "condition",
   "serviceHistory",
+  "annualKm",
 ];
 export function validate(body: unknown, year: number) {
   const fields: Record<string, string> = {};
@@ -47,6 +48,7 @@ export function validate(body: unknown, year: number) {
     body.registrationYear < year - rules.maxAge
   )
     fields.registrationYear = `Beyond ${rules.maxAge} years our schedule ends. Please get an individual inspection.`;
+  if (Object.hasOwn(body, "annualKm")) integer("annualKm", 0, rules.maxKm);
   integer("owners", 1, rules.maxOwners);
   integer("kmDriven", 0, rules.maxKm);
   for (const key of ["condition", "serviceHistory"] as const) {
@@ -63,5 +65,9 @@ export function validate(body: unknown, year: number) {
       message: "Check the highlighted fields.",
       fields,
     } as const;
-  return { ok: true, reference, input: body as Submission } as const;
+  return {
+    ok: true,
+    reference,
+    input: body as Submission & { annualKm?: number },
+  } as const;
 }

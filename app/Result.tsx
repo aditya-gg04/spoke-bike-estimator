@@ -1,6 +1,6 @@
-import type { estimate } from "../lib/pricing";
+import type { estimateWithProjection } from "../lib/projection";
 import type { Reference } from "../lib/data";
-export type Quote = ReturnType<typeof estimate> & {
+export type Quote = ReturnType<typeof estimateWithProjection> & {
   reference: Reference;
   warnings: string[];
 };

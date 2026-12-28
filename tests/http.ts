@@ -89,6 +89,25 @@ test("HTTP contract", async () => {
     assert.equal(result.reference.priceInr, priceInr);
     assert.ok(result.buyingInr > 0 && result.buyingInr < result.sellingInr);
   }
+  const { projection, ...today } = quote;
+  assert.equal(projection.buyingInr, 62655);
+  const edited = await (
+    await send("estimate", 200, { ...bike, annualKm: 20000 })
+  ).json();
+  const { projection: later, ...same } = edited;
+  assert.deepEqual(same, today);
+  assert.ok(later.buyingInr < projection.buyingInr);
+  const oldest = await (
+    await send("estimate", 200, {
+      ...bike,
+      registrationYear: bike.registrationYear - 15,
+    })
+  ).json();
+  assert.equal(oldest.projection.status, "age");
+  assert.ok(!("buyingInr" in oldest.projection));
+  for (const annualKm of [null, "8000", -1, 0.5, 300001]) {
+    await send("estimate", 422, { ...bike, annualKm }, "INVALID_INPUT");
+  }
   const logout = await send("session", 204, null, "", {}, "DELETE");
   assert.match(logout.headers.get("set-cookie")!, /Max-Age=0/i);
   cookie += "x";

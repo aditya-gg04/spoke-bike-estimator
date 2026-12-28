@@ -3,7 +3,7 @@ import { cookieName, valid } from "../../../lib/session";
 import { validate } from "../../../lib/validation";
 import { failure, handle, readJson, unsupported } from "../../../lib/errors";
 import { rules, type Reference } from "../../../lib/data";
-import { estimate } from "../../../lib/pricing";
+import { estimateWithProjection } from "../../../lib/projection";
 
 export function POST(request: NextRequest) {
   return handle(request, async () => {
@@ -17,7 +17,13 @@ export function POST(request: NextRequest) {
       return failure(422, "INVALID_INPUT", result.message, result.fields);
     const reference: Reference = result.reference;
     const { input } = result;
-    const quote = estimate(input, reference.priceInr, year, rules);
+    const quote = estimateWithProjection(
+      input,
+      reference.priceInr,
+      year,
+      rules,
+      input.annualKm,
+    );
     const warnings: string[] = [];
     if (reference.basis === "launch")
       warnings.push(

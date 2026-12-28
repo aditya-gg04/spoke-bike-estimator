@@ -21,6 +21,12 @@ Search for **Honda**, select it, then choose **Search models** and type `sp-125`
 
 The guide asks you to confirm a single match. Short lists use buttons. Search appears automatically from six choices. For more than fifteen choices, the first six matches appear with an option to browse all. These are display choices, not popularity rankings.
 
+### Sell now or wait?
+
+After getting an estimate, enter how many **additional kilometres** you expect to ride over the next year and select **Update projection**. The starting value is the model’s assumed 8,000 km per year. Enter zero if you plan to store the bike.
+
+Spoke compares dealer offers, assuming the same condition, owners, service history and new-bike price. It first calculates next year’s offer with no extra riding, then shows how your added distance changes it. Today's quote stays the same. The [projection](specs/pricing.md#sell-now-or-wait) stops if the future age exceeds 15 years or the odometer exceeds the model’s assumed 300,000 km limit.
+
 ### What would better condition change?
 
 Use **Edit details** to revise a quote, or select **Pin & compare another estimate** to keep it for comparison. Click **Edit** beside Condition, choose **Good**, then **Compare estimates**. Keep everything else the same.

@@ -14,6 +14,7 @@ import {
 } from "../lib/questions";
 import Result, { type Quote } from "./Result";
 import SearchableSelect from "./SearchableSelect";
+import Projection from "./Projection";
 import Bike from "./Bike";
 
 import Comparison, { type Snapshot } from "./Comparison";
@@ -261,6 +262,12 @@ export default function Estimator(settings: Settings) {
                   onRemove={() => setPin(undefined)}
                 />
               )}
+              <Projection
+                quote={quote}
+                draft={draft}
+                maxKm={settings.maxKm}
+                maxAge={settings.maxAge}
+              />
             </Result>
           </aside>
         ) : (
