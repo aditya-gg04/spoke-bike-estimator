@@ -8,8 +8,6 @@ Find out what a Delhi dealer might **pay you** for a bike or scooter and **sell 
 |---|---|
 | `reviewer` | `ride-delhi` |
 
-> The demo link points to the previous release until this branch is deployed. The instructions below cover the PostgreSQL branch.
-
 ## Try a quote
 
 1. Sign in and choose **Guided chat** for one question at a time or **Quick form** for all fields. You can switch without losing answers.
@@ -41,11 +39,18 @@ This example starts with [Honda’s Delhi launch price](https://www.honda2wheele
 
 Age accounts for normal use. Excess distance adds a wear deduction, while condition reflects preparation costs and service records indicate how well maintenance can be verified. The negotiation range extends 5% either way, with the upper end capped at the new-bike reference. [Read the rules, reasons and five examples](specs/pricing.md).
 
+## Assumptions and Trade-offs
+
+- **Pricing rules** — Using the same rules for every brand makes each adjustment easy to explain. The rules haven’t been tested against actual sales and may miss differences in resale value between brands.
+- **Reference prices** — Delhi ex-showroom prices give every estimate a consistent starting point. Prices are updated manually, so they may differ from today’s local prices.
+- **Saved estimates** — PostgreSQL preserves the original calculation even when prices change. If the database is down, new estimates have to wait.
+- **Demo login** — Reviewers can try Spoke without creating an account. Each sign-in starts a separate history, so you can’t reopen estimates from a previous login.
+
 ## Limits
 
 - The [catalogue](data/catalogue.json) covers 29 models and 46 variants across seven makes. Check the source beside your result. Some prices are historical launch prices. The check date records when a source was reviewed. It does not guarantee a current quote.
 - Use a listed variant only. Spoke cannot verify its availability in the registration year. The chosen age limit is 15 years. Older, non-running or seriously damaged bikes need inspection.
-- The same rules apply across brands. They have not been calibrated against completed sales. Beyond the mileage cap, higher readings have no further effect. A projection compares offers only and excludes running costs and the benefit of keeping the bike.
+- Beyond the mileage cap, higher readings have no further effect. A projection compares offers only and excludes running costs and the benefit of keeping the bike.
 
 ## Run locally
 
@@ -91,4 +96,4 @@ The server loads the bike and pricing version together and supplies the UTC year
 
 The shared demo login is for sample data only. History is private to the signed session. Expired records remain stored until an administrator runs cleanup. See [operations and rollback](docs/postgres.md).
 
-[Requirements](specs/requirements.md) · [API, architecture and deployment](specs/design.md) · [Implementation checklist](specs/tasks.md)
+[Requirements](specs/requirements.md) · [Design and API](specs/design.md) · [Implementation checklist](specs/tasks.md)
