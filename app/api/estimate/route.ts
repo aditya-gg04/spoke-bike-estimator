@@ -36,12 +36,14 @@ export function POST(request: NextRequest) {
         "Replacement for " + reference.proxyFor + ". " + reference.proxyReason,
       );
     if (reference.note) warnings.push(reference.note);
+    if (!input.kmDriven) warnings.push("Please confirm the odometer reading.");
     if (
-      !input.kmDriven ||
       input.kmDriven >=
-        quote.expectedKm + rules.maxDistanceDiscount * rules.kmPerPoint
+      quote.expectedKm + rules.maxDistanceDiscount * rules.kmPerPoint
     )
-      warnings.push("Please confirm the odometer reading.");
+      warnings.push(
+        "The mileage deduction has reached its limit. Confirm the odometer reading and have the bike inspected.",
+      );
     return NextResponse.json({
       ...quote,
       currency: "INR",

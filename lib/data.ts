@@ -103,6 +103,16 @@ export function checkData(rows: Reference[], config: Rules) {
   if (
     !positive.every((n) => Number.isSafeInteger(n) && n > 0) ||
     !rates.every((n) => Number.isInteger(n) && Math.abs(n) < 100) ||
+    condition.average !== 0 ||
+    condition.good < 0 ||
+    condition.worn > 0 ||
+    serviceHistory.partial !== 0 ||
+    serviceHistory.documented < 0 ||
+    serviceHistory.unknown > 0 ||
+    (100 - firstDiscount) *
+      (100 + condition.good) *
+      (100 + serviceHistory.documented) >
+      100 ** 3 ||
     firstDiscount + annualDiscount * maxAge >= 100 ||
     Math.max(maxDistanceDiscount, dealerDiscount, rangePercent) >= 100 ||
     !ownerRates.length ||

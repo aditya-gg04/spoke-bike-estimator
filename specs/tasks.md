@@ -1,6 +1,6 @@
 # Implementation checklist
 
-Ordered by dependency. Tasks 1–19 complete. See the README for live URL, verification scope and catalogue caveats. Requirement links point to the relevant section of the [numbered brief](requirements.md). Acceptance checks describe future evidence.
+Ordered by dependency. Tasks 1–20 complete. See the README for the demo and catalogue caveats, and the design notes for browser checks. Requirement links point to the relevant section of the [numbered brief](requirements.md). Acceptance checks describe future evidence.
 
 1. **Obtain approval** · [R28](requirements.md#additional-acceptance-criteria-from-the-requester)  
    Done when the user approves the specs. Do not begin implementation before then.

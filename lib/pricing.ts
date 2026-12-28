@@ -35,6 +35,7 @@ export function estimate(
   const expectedKm = rules.kmPerYear * Math.max(1, age);
   const excess = Math.max(0, input.kmDriven - expectedKm);
   const limit = rules.maxDistanceDiscount * rules.kmPerPoint;
+  const km = (value: number) => value.toLocaleString("en-IN") + " km";
   const steps: Step[] = [];
   let subtotalInr = priceInr;
   function apply(
@@ -56,28 +57,44 @@ export function estimate(
   apply(
     "age",
     -rules.firstDiscount - age * rules.annualDiscount,
-    `Initial ${rules.firstDiscount}% plus ${age} years × ${rules.annualDiscount}%`,
+    age === 0
+      ? "Registered this year. The initial used-bike deduction applies."
+      : `Initial ${rules.firstDiscount}% plus ${rules.annualDiscount} percentage points per year for ${age} ${age === 1 ? "year" : "years"}.`,
   );
   apply(
     "distance",
     -Math.min(limit, excess),
-    `${excess} km over the ${expectedKm} km allowance · 1% per ${rules.kmPerPoint} km, capped at ${rules.maxDistanceDiscount}%`,
+    excess === 0
+      ? `Within the ${km(expectedKm)} allowance.`
+      : excess >= limit
+        ? `Maximum wear deduction reached at ${km(expectedKm + limit)}. Higher readings receive the same deduction.`
+        : `${km(excess)} above the ${km(expectedKm)} allowance. Deduct 1% per ${km(rules.kmPerPoint)} of excess use.`,
     rules.kmPerPoint,
   );
   apply(
     "owners",
     rules.ownerRates[Math.min(input.owners, rules.ownerRates.length) - 1],
-    `${input.owners} registered · transfers can complicate provenance`,
+    input.owners === 1
+      ? "First owner. No transfer deduction."
+      : `${input.owners} owners. More transfers make the bike’s history harder to verify.`,
   );
   apply(
     "condition",
     rules.condition[input.condition],
-    `${input.condition} · reflects preparation costs`,
+    {
+      good: "Only minor marks. Less preparation is expected.",
+      average: "Ordinary wear. No adjustment.",
+      worn: "Visible wear may require repairs before resale.",
+    }[input.condition],
   );
   apply(
     "serviceHistory",
     rules.serviceHistory[input.serviceHistory],
-    `${input.serviceHistory} · records reduce uncertainty`,
+    {
+      documented: "Consistent records help verify maintenance.",
+      partial: "Some records are available. No adjustment.",
+      unknown: "Maintenance history cannot be verified.",
+    }[input.serviceHistory],
   );
   const sellingInr = subtotalInr;
   const dealerAdjustmentInr = adjustment(sellingInr, -rules.dealerDiscount);
@@ -90,6 +107,11 @@ export function estimate(
     sellingInr,
     dealerAdjustmentInr,
     buyingInr: sellingInr + dealerAdjustmentInr,
-    range: { lowInr: sellingInr - width, highInr: sellingInr + width },
+    dealerDiscountPercent: rules.dealerDiscount,
+    rangeCapped: sellingInr + width > priceInr,
+    range: {
+      lowInr: sellingInr - width,
+      highInr: Math.min(priceInr, sellingInr + width),
+    },
   };
 }

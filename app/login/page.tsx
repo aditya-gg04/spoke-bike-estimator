@@ -68,7 +68,17 @@ export default function Login() {
         <button disabled={!ready || pending}>
           {!ready ? "Loading…" : pending ? "Signing in…" : "Sign in →"}
         </button>
-        <p className="hint">Use the demo credentials in the README.</p>
+        <p className="hint">
+          Find the demo login in the{" "}
+          <a
+            href="https://github.com/aditya-gg04/spoke-bike-estimator#readme"
+            target="_blank"
+            rel="noreferrer"
+          >
+            README ↗
+          </a>
+          .
+        </p>
       </form>
     </main>
   );

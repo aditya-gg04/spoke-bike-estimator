@@ -10,17 +10,14 @@ import {
   update,
   type Field,
   type Settings,
-  type Question,
 } from "../lib/questions";
 import Result, { type Quote } from "./Result";
-import SearchableSelect from "./SearchableSelect";
+import GuidedChat from "./GuidedChat";
+import QuickForm from "./QuickForm";
 import Projection from "./Projection";
 import Bike from "./Bike";
 
 import Comparison, { type Snapshot } from "./Comparison";
-const inspection =
-  "A non-running or seriously damaged bike needs an in-person inspection. We can’t reliably estimate it here.";
-
 export default function Estimator(settings: Settings) {
   const ready = useReady();
   const [guided, setGuided] = useState(true);
@@ -37,7 +34,7 @@ export default function Estimator(settings: Settings) {
   const list = questions(settings, draft);
   const missing = list.find((q) => !answered(q, draft[q.key]));
   const active = list.find((q) => q.key === editing) ?? missing;
-  const history = list.filter((q) => q !== active && answered(q, draft[q.key]));
+
   const answers = Object.fromEntries(
     list.map((q) => [q.label, answerText(q, draft[q.key])]),
   );
@@ -137,91 +134,6 @@ export default function Estimator(settings: Settings) {
       setPending(false);
     }
   }
-  function control(q: Question) {
-    const value = draft[q.key];
-    return (
-      <div key={q.key}>
-        {guided && "choices" in q ? (
-          <SearchableSelect
-            label={q.label}
-            choices={q.choices}
-            value={value}
-            onSelect={(choice) => {
-              change(q.key, choice);
-              if (choice !== "excluded") setEditing(undefined);
-              focusQuestion();
-            }}
-          />
-        ) : (
-          <label>
-            {q.label}
-            {"choices" in q ? (
-              <select
-                name={q.key}
-                required
-                disabled={!q.choices.length}
-                value={value}
-                onChange={(e) => change(q.key, e.target.value)}
-              >
-                <option value="">Select {q.label.toLowerCase()}</option>
-                {q.choices.map((c) => (
-                  <option key={c.value} value={c.value}>
-                    {c.label}
-                  </option>
-                ))}
-              </select>
-            ) : guided && q.key === "registrationYear" ? (
-              <select
-                name={q.key}
-                required
-                value={value}
-                onChange={(e) => change(q.key, e.target.value)}
-              >
-                <option value="">Select year</option>
-                {Array.from({ length: q.max - q.min + 1 }, (_, i) => (
-                  <option key={i}>{q.max - i}</option>
-                ))}
-              </select>
-            ) : (
-              <input
-                required
-                type="text"
-                inputMode="numeric"
-                pattern="[0-9]+"
-                name={q.key}
-                value={value}
-                onChange={(e) => change(q.key, e.target.value)}
-              />
-            )}
-          </label>
-        )}
-        {guided && q.key === "owners" && (
-          <div className="chips owners">
-            {[1, 2, 3]
-              .filter((n) => n <= settings.maxOwners)
-              .map((n) => (
-                <button
-                  type="button"
-                  key={n}
-                  aria-pressed={value === String(n)}
-                  onClick={() => change("owners", String(n))}
-                >
-                  {n}
-                </button>
-              ))}
-          </div>
-        )}
-        {q.hint && <p>{q.hint}</p>}
-        {q.key === "condition" && excluded && <p role="alert">{inspection}</p>}
-        {errors[q.key] && <p role="alert">{errors[q.key]}</p>}
-        {"min" in q && value && !answered(q, value) && (
-          <p role="alert">
-            Use whole numbers from {q.min} to {q.max}.
-          </p>
-        )}
-      </div>
-    );
-  }
   return (
     <>
       <header>
@@ -234,7 +146,14 @@ export default function Estimator(settings: Settings) {
         {quote && message && <p role="alert">{message}</p>}
         {quote ? (
           <aside ref={result} tabIndex={-1} aria-label="Your estimate">
-            <Result quote={quote}>
+            <Result quote={quote} draft={draft}>
+              <Projection
+                quote={quote}
+                draft={draft}
+                maxKm={settings.maxKm}
+                maxAge={settings.maxAge}
+              />
+
               <div className="actions">
                 <button className="link" onClick={returnToForm}>
                   ← Edit details
@@ -262,12 +181,6 @@ export default function Estimator(settings: Settings) {
                   onRemove={() => setPin(undefined)}
                 />
               )}
-              <Projection
-                quote={quote}
-                draft={draft}
-                maxKm={settings.maxKm}
-                maxAge={settings.maxAge}
-              />
             </Result>
           </aside>
         ) : (
@@ -312,62 +225,21 @@ export default function Estimator(settings: Settings) {
                   ))}
                 </div>
                 {guided ? (
-                  <>
-                    <div className="line">
-                      <small>SPOKE GUIDE</small>
-                      <span>
-                        {history.length} / {list.length} answered
-                      </span>
-                    </div>
-                    <progress
-                      aria-label="Answers completed"
-                      max={list.length}
-                      value={history.length}
-                    />
-                    {history.length > 0 && (
-                      <details
-                        className="history"
-                        key={"history-" + (active?.key ?? "review")}
-                        open={!active}
-                      >
-                        <summary>
-                          Review or edit answers{" "}
-                          <span>
-                            {[draft.make, draft.model]
-                              .filter(Boolean)
-                              .join(" · ")}
-                          </span>
-                        </summary>
-                        {history.map((q) => (
-                          <button
-                            type="button"
-                            key={q.key}
-                            aria-label={"Edit " + q.label}
-                            onClick={() => edit(q.key)}
-                          >
-                            <span>{q.label}</span>
-                            <b>{answerText(q, draft[q.key])}</b>
-                            <span>Edit</span>
-                          </button>
-                        ))}
-                      </details>
-                    )}
-                    <div
-                      className="prompt"
-                      id="question"
-                      key={active?.key ?? "review"}
-                      tabIndex={-1}
-                      aria-live="polite"
-                    >
-                      <div className="bubble">
-                        {active?.prompt ??
-                          "That’s everything. Check your answers above, then get your estimate."}
-                      </div>
-                      {active && control(active)}
-                    </div>
-                  </>
+                  <GuidedChat
+                    list={list}
+                    draft={draft}
+                    active={active}
+                    edit={edit}
+                    change={change}
+                    errors={errors}
+                  />
                 ) : (
-                  list.map(control)
+                  <QuickForm
+                    list={list}
+                    draft={draft}
+                    change={change}
+                    errors={errors}
+                  />
                 )}
                 <div role="alert">
                   {message}{" "}

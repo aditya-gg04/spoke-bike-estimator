@@ -53,8 +53,25 @@ export default function Projection({ quote, draft, maxKm, maxAge }: Props) {
     }
   }
   return (
-    <section className="projection" aria-labelledby="projection-title">
-      <h2 id="projection-title">Sell now or wait?</h2>
+    <details className="projection">
+      <summary>
+        <strong>Sell now or wait?</strong>
+        {current && projection.status === "available" && (
+          <span>
+            {projection.differenceInr === 0
+              ? "The projected dealer offer stays the same."
+              : `In one year, the dealer offer could be ${money(Math.abs(projection.differenceInr))} ${projection.differenceInr < 0 ? "lower" : "higher"}.`}
+          </span>
+        )}
+        {projection.status === "age" ? (
+          <span>No projection beyond age {maxAge}.</span>
+        ) : (
+          <span className="projectionHint">
+            View assumptions and edit yearly kilometres
+          </span>
+        )}
+      </summary>
+
       {projection.status === "age" ? (
         <p>
           Next year this bike would be {quote.age + 1} years old. Projections
@@ -64,7 +81,9 @@ export default function Projection({ quote, draft, maxKm, maxAge }: Props) {
         <>
           <p>
             One-year projection assuming unchanged condition, owners, service
-            history and new-bike prices. Actual offers may vary.
+            history and new-bike prices. This compares dealer offers only. It
+            excludes running costs and the value of using your bike for another
+            year.
           </p>
           <form onSubmit={refresh}>
             <label>
@@ -126,11 +145,11 @@ export default function Projection({ quote, draft, maxKm, maxAge }: Props) {
                   {km(projection.futureKm)}.
                 </p>
                 <div className="line">
-                  <span>Another year at today’s mileage</span>
+                  <span>One more year without riding</span>
                   <b>{signed(projection.ageImpactInr)}</b>
                 </div>
                 <div className="line">
-                  <span>Riding another {km(projection.annualKm)}</span>
+                  <span>Extra riding ({km(projection.annualKm)})</span>
                   <b>{signed(projection.ridingImpactInr)}</b>
                 </div>
                 <p>
@@ -143,6 +162,6 @@ export default function Projection({ quote, draft, maxKm, maxAge }: Props) {
           </div>
         </>
       )}
-    </section>
+    </details>
   );
 }

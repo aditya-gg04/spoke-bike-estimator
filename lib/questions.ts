@@ -68,7 +68,7 @@ export function questions(
     {
       key: "registrationYear",
       label: "Registration year",
-      prompt: "When was it first registered?",
+      prompt: `When was your ${d.model} first registered?`,
       min: year - maxAge,
       max: year,
       hint: `Enter ${year - maxAge}–${year}. Older bikes need an individual inspection.`,
@@ -76,7 +76,7 @@ export function questions(
     {
       key: "kmDriven",
       label: "Distance (km)",
-      prompt: "How many kilometres are on the odometer?",
+      prompt: `How many kilometres has your ${d.registrationYear} ${d.model} covered?`,
       min: 0,
       max: maxKm,
       hint: `Enter a whole number from 0 to ${maxKm.toLocaleString("en-IN")}.`,

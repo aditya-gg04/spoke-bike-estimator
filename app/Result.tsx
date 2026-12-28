@@ -1,3 +1,4 @@
+import type { Draft } from "../lib/questions";
 import type { estimateWithProjection } from "../lib/projection";
 import type { Reference } from "../lib/data";
 export type Quote = ReturnType<typeof estimateWithProjection> & {
@@ -20,9 +21,11 @@ const labels = {
 };
 export default function Result({
   quote: q,
+  draft,
   children,
 }: {
   quote: Quote;
+  draft: Draft;
   children: React.ReactNode;
 }) {
   const r = q.reference;
@@ -33,6 +36,13 @@ export default function Result({
         <h1>
           {r.make} {r.model} · {r.variant}
         </h1>
+        <p className="vehicle">
+          {draft.registrationYear} ·{" "}
+          {Number(draft.kmDriven).toLocaleString("en-IN")} km ·{" "}
+          {Number(draft.owners)}{" "}
+          {Number(draft.owners) === 1 ? "owner" : "owners"} · {draft.condition}{" "}
+          condition · {draft.serviceHistory} service history
+        </p>
         <div className="totals">
           <div>
             <span>Dealer buys from you</span>
@@ -47,15 +57,20 @@ export default function Result({
           Resale range · {money(q.range.lowInr)} – {money(q.range.highInr)}
         </p>
       </section>
-      {children}
       <section className="breakdown">
-        <h2>Price breakdown</h2>
         <p>
-          Delhi ex-showroom · {r.basis} ·{" "}
-          <span className="checked">checked {r.checkedOn}</span>{" "}
+          <b>{money(r.priceInr)}</b> · Delhi ex-showroom ·{" "}
+          {r.basis === "launch"
+            ? "Historical launch price"
+            : r.basis === "assumed"
+              ? "Assumed reference"
+              : r.variant === "Base"
+                ? "Manufacturer starting price"
+                : "Manufacturer listing"}{" "}
+          · <span className="checked">checked {r.checkedOn}</span>{" "}
           {r.sourceUrl && (
             <a href={r.sourceUrl} target="_blank" rel="noreferrer">
-              Source ↗
+              Official source ↗
             </a>
           )}
         </p>
@@ -64,6 +79,13 @@ export default function Result({
             {w}
           </p>
         ))}
+        {q.rangeCapped && (
+          <p className="warning">
+            The top of the resale range is limited to the new-bike reference
+            price.
+          </p>
+        )}
+        <h2>Price breakdown</h2>
         <table>
           <thead>
             <tr>
@@ -94,7 +116,9 @@ export default function Result({
               <td>{money(q.sellingInr)}</td>
             </tr>
             <tr>
-              <th scope="row">Overhead, risk &amp; margin</th>
+              <th scope="row">
+                Dealer costs and margin ({q.dealerDiscountPercent}%)
+              </th>
               <td>{signed(q.dealerAdjustmentInr)}</td>
               <td>{money(q.buyingInr)}</td>
             </tr>
@@ -110,6 +134,7 @@ export default function Result({
           The range is a negotiation guide. Actual dealer offers may differ.
         </p>
       </section>
+      {children}
     </article>
   );
 }

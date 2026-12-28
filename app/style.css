@@ -643,3 +643,30 @@ aside h3 {
     width: 100%;
   }
 }
+.breakdown h2 {
+  margin-top: 20px;
+}
+.prices .vehicle {
+  font-size: 14px;
+  color: #cce1d8;
+}
+.projection summary {
+  cursor: pointer;
+  font-size: 18px;
+}
+.projection summary span {
+  display: block;
+  font-size: 16px;
+  margin-top: 6px;
+}
+.projection summary .projectionHint {
+  font-size: 14px;
+  color: #376254;
+  text-decoration: underline;
+}
+.report .actions {
+  border-top: 1px solid #dde2d9;
+}
+.report .comparison {
+  margin-bottom: 16px;
+}

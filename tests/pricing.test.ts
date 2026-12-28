@@ -156,3 +156,95 @@ test("distance and owner thresholds", () => {
     [0, -4, -8, -8, -8],
   );
 });
+
+const base: Details = {
+  registrationYear: 2026,
+  kmDriven: 8000,
+  owners: 1,
+  condition: "average",
+  serviceHistory: "partial",
+};
+test("upper ceiling changes neither offer nor the low endpoint", () => {
+  const q = estimate(
+    { ...base, condition: "good", serviceHistory: "documented" },
+    80950,
+    2026,
+    rules,
+  );
+  assert.deepEqual(
+    [q.buyingInr, q.sellingInr, q.range.lowInr, q.range.highInr, q.rangeCapped],
+    [70225, 78028, 74127, 80950, true],
+  );
+  assert.equal(estimate(base, 80950, 2026, rules).rangeCapped, false);
+});
+test("condition, service history and ownership stay ordered for every reference", () => {
+  for (const { priceInr } of catalogue) {
+    const quote = (patch: Partial<Details>) =>
+      estimate({ ...base, ...patch }, priceInr, 2026, rules);
+    for (const group of [
+      (["worn", "average", "good"] as const).map((condition) =>
+        quote({ condition }),
+      ),
+      (["unknown", "partial", "documented"] as const).map((serviceHistory) =>
+        quote({ serviceHistory }),
+      ),
+      [10, 3, 2, 1].map((owners) => quote({ owners })),
+    ]) {
+      for (let i = 1; i < group.length; i++) {
+        assert.ok(group[i].buyingInr >= group[i - 1].buyingInr);
+        assert.ok(group[i].sellingInr >= group[i - 1].sellingInr);
+      }
+    }
+  }
+});
+test("age cannot increase offers at fixed mileage around allowance and cap boundaries", () => {
+  const readings = new Set([0, rules.maxKm]);
+  for (let age = 1; age <= rules.maxAge; age++) {
+    const allowance = age * rules.kmPerYear;
+    for (const point of [
+      allowance,
+      allowance + rules.maxDistanceDiscount * rules.kmPerPoint,
+    ]) {
+      for (const delta of [-1, 0, 1]) readings.add(point + delta);
+    }
+  }
+  for (const { priceInr } of catalogue)
+    for (const kmDriven of readings) {
+      let previous = Infinity;
+      for (let age = 0; age <= rules.maxAge; age++) {
+        const q = estimate(
+          { ...base, kmDriven, registrationYear: 2026 - age },
+          priceInr,
+          2026,
+          rules,
+        );
+        assert.ok(q.buyingInr <= previous && q.buyingInr > 0);
+        assert.ok(
+          q.range.lowInr <= q.sellingInr &&
+            q.sellingInr <= q.range.highInr &&
+            q.range.highInr <= priceInr,
+        );
+        previous = q.buyingInr;
+      }
+    }
+});
+test("age can offset excess wear and readings past the cap have equal impact", () => {
+  const offer = (age: number, kmDriven: number) =>
+    estimate(
+      { ...base, registrationYear: 2026 - age, kmDriven },
+      80950,
+      2026,
+      rules,
+    ).buyingInr;
+  assert.equal(offer(1, 38000) - offer(2, 38000), 88);
+  assert.equal(offer(5, 70000), offer(5, 300000));
+});
+test("configuration rejects contradictory incentives", () => {
+  for (const bad of [
+    { condition: { ...rules.condition, worn: 50 } },
+    { condition: { ...rules.condition, good: 25 } },
+    { serviceHistory: { ...rules.serviceHistory, unknown: 1 } },
+    { serviceHistory: { ...rules.serviceHistory, documented: -1 } },
+  ])
+    assert.throws(() => checkData(catalogue, { ...rules, ...bad }));
+});
