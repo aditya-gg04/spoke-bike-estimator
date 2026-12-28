@@ -23,7 +23,7 @@ export const empty: Draft = {
   condition: "",
   serviceHistory: "",
 };
-type Choice = { value: string; label: string };
+export type Choice = { value: string; label: string };
 export type Question = {
   key: Field;
   label: string;

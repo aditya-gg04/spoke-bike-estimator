@@ -74,3 +74,7 @@ Local snapshots are reproducible but can age. Recheck manually on updates. Calen
 ## Guided estimator
 
 Use a deterministic question list derived from catalogue options and bounds. Each choice advances to the next missing answer. Numeric replies require confirmation. Allow editing from the transcript, switching to a full form and starting over. Never submit an incomplete draft. Major damage stops the guided flow for inspection. Submit the same JSON in both modes. A comparison holds one prior response and its answers in component state. Show the signed difference between the two server totals and identify changed answers. No AI service, transcript storage or new endpoints.
+
+## Catalogue selection
+
+Guided make, model and variant choices follow R39. Use the catalogue order for ties and prefer exact matches over prefix and substring matches. Filter display labels locally and submit only the selected catalogue value. Keep optional model search for short lists. Use an expandable summary until review and reset it when the active question changes. The quick form retains native dropdowns.

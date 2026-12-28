@@ -13,6 +13,7 @@ import {
   type Question,
 } from "../lib/questions";
 import Result, { type Quote } from "./Result";
+import SearchableSelect from "./SearchableSelect";
 import Bike from "./Bike";
 
 import Comparison, { type Snapshot } from "./Comparison";
@@ -132,22 +133,16 @@ export default function Estimator(settings: Settings) {
     return (
       <div key={q.key}>
         {guided && "choices" in q ? (
-          <div className="chips">
-            {q.choices.map((c) => (
-              <button
-                type="button"
-                key={c.value}
-                aria-pressed={value === c.value}
-                onClick={() => {
-                  change(q.key, c.value);
-                  if (c.value !== "excluded") setEditing(undefined);
-                  focusQuestion();
-                }}
-              >
-                {c.label}
-              </button>
-            ))}
-          </div>
+          <SearchableSelect
+            label={q.label}
+            choices={q.choices}
+            value={value}
+            onSelect={(choice) => {
+              change(q.key, choice);
+              if (choice !== "excluded") setEditing(undefined);
+              focusQuestion();
+            }}
+          />
         ) : (
           <label>
             {q.label}
@@ -166,6 +161,18 @@ export default function Estimator(settings: Settings) {
                   </option>
                 ))}
               </select>
+            ) : guided && q.key === "registrationYear" ? (
+              <select
+                name={q.key}
+                required
+                value={value}
+                onChange={(e) => change(q.key, e.target.value)}
+              >
+                <option value="">Select year</option>
+                {Array.from({ length: q.max - q.min + 1 }, (_, i) => (
+                  <option key={i}>{q.max - i}</option>
+                ))}
+              </select>
             ) : (
               <input
                 required
@@ -178,6 +185,22 @@ export default function Estimator(settings: Settings) {
               />
             )}
           </label>
+        )}
+        {guided && q.key === "owners" && (
+          <div className="chips owners">
+            {[1, 2, 3]
+              .filter((n) => n <= settings.maxOwners)
+              .map((n) => (
+                <button
+                  type="button"
+                  key={n}
+                  aria-pressed={value === String(n)}
+                  onClick={() => change("owners", String(n))}
+                >
+                  {n}
+                </button>
+              ))}
+          </div>
         )}
         {q.hint && <p>{q.hint}</p>}
         {q.key === "condition" && excluded && <p role="alert">{inspection}</p>}
@@ -234,7 +257,19 @@ export default function Estimator(settings: Settings) {
                     value={history.length}
                   />
                   {history.length > 0 && (
-                    <div className="history">
+                    <details
+                      className="history"
+                      key={"history-" + (active?.key ?? "review")}
+                      open={!active}
+                    >
+                      <summary>
+                        Review or edit answers{" "}
+                        <span>
+                          {[draft.make, draft.model]
+                            .filter(Boolean)
+                            .join(" · ")}
+                        </span>
+                      </summary>
                       {history.map((q) => (
                         <button
                           type="button"
@@ -247,7 +282,7 @@ export default function Estimator(settings: Settings) {
                           <span>Edit</span>
                         </button>
                       ))}
-                    </div>
+                    </details>
                   )}
                   <div
                     className="prompt"

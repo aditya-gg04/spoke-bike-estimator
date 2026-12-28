@@ -387,3 +387,68 @@ aside .comparison {
     padding-inline: 3px;
   }
 }
+.history summary {
+  cursor: pointer;
+  padding: 12px;
+  border-radius: 10px;
+  background: #eef3eb;
+  font-size: 14px;
+  font-weight: 600;
+}
+.history summary span {
+  display: block;
+  margin: 4px 0 0 15px;
+  color: #47665a;
+}
+.history,
+.bubble,
+.confirm,
+.chips button,
+.picker,
+.comparison,
+aside h3 {
+  overflow-wrap: anywhere;
+}
+.chips button {
+  min-width: min(100%, 9rem);
+}
+.confirm {
+  margin-top: 0;
+}
+.picker [role="listbox"] {
+  max-height: min(13rem, 36dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #bdcbbf;
+  border-radius: 10px;
+  margin-top: 6px;
+}
+.picker [role="listbox"]:empty {
+  border: 0;
+}
+.picker [role="option"] {
+  padding: 12px;
+  cursor: pointer;
+  border-bottom: 1px solid #eef3eb;
+}
+.picker [role="option"]:hover {
+  background: #eef3eb;
+}
+.picker [aria-selected="true"] {
+  background: #dff6bf;
+  box-shadow: inset 4px 0 #287050;
+}
+.picker .link {
+  padding: 8px;
+}
+@media (max-width: 500px) {
+  .chips button {
+    min-width: 100%;
+  }
+}
+.owners {
+  margin-top: 8px;
+}
+.owners button {
+  min-width: 0;
+}

@@ -62,3 +62,6 @@
 36. **R36** Offer a guided conversation and a quick form sharing the same answers. Ask one question at a time, allow corrections, preserve zero km and clear invalid dependent answers.
 37. **R37** Let a reviewer pin a quote and compare both dealer prices and changed inputs with another server estimate. Keep the pin in page memory only.
 38. **R38** Preserve the pricing formula, sign-in, validation and recovery behaviour. Explain how to try the comparison in the README.
+
+39. **R39** Adapt guided choices to catalogue size. Confirm a single option, show buttons for 2–5 and search automatically from 6 onward. For 16 or more, limit visible suggestions and let users browse all. These thresholds are UI assumptions. Ignore spaces, punctuation and case. Support keyboard navigation and never accept unlisted input.
+40. **R40** Collapse earlier answers during entry, keep edits accessible and show the complete review before submission.

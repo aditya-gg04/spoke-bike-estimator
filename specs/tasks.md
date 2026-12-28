@@ -1,6 +1,6 @@
 # Implementation checklist
 
-Ordered by dependency. Tasks 1–15 complete. See the README for live URL, verification scope and catalogue caveats. Requirement links point to the relevant section of the [numbered brief](requirements.md). Acceptance checks describe future evidence.
+Ordered by dependency. Tasks 1–16 complete. See the README for live URL, verification scope and catalogue caveats. Requirement links point to the relevant section of the [numbered brief](requirements.md). Acceptance checks describe future evidence.
 
 1. **Obtain approval** · [R28](requirements.md#additional-acceptance-criteria-from-the-requester)  
    Done when the user approves the specs. Do not begin implementation before then.
@@ -33,3 +33,6 @@ Ordered by dependency. Tasks 1–15 complete. See the README for live URL, verif
     Done when edits, zero km, excluded condition, switching modes and dependent selection resets pass checks.
 15. **Compare estimates** · [R37–R38](requirements.md#guided-estimator-extension)
     Done when changing an answer shows both price differences, reset clears the comparison and the README walkthrough reproduces it.
+
+16. **Catalogue growth** · [R39–R40](requirements.md#guided-estimator-extension)
+    Done when threshold, search, no-match, keyboard, mobile layout and editing checks pass on the real catalogue and a larger test set.

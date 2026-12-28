@@ -10,10 +10,16 @@ Find out what a dealer in Delhi might **pay you** for a used motorcycle or scoot
 
 ## Try your first estimate
 
-1. Sign in and choose **Guided chat**. Tap an option or type a number and press **Continue**. Prefer to see everything at once? Switch to **Quick form**. Your answers stay with you.
+1. Sign in and choose **Guided chat**. Tap an option, select a registration year or enter a number. Press **Continue** when prompted. Prefer to see everything at once? Switch to **Quick form**. Your answers stay with you.
 2. Try **Honda → Activa → Base**. Enter the current registration year, **8000** km and **1** owner.
 3. Choose **Average** condition and **Partial** service records. Select **Get estimate**.
 4. Look for **Dealer buys**. This is the estimated offer to the owner. **Dealer sells** is the estimated resale price.
+
+### Finding a model
+
+Choose **Honda → Search models** and type `sp-125` to find **SP125**. You can also use the arrow keys and Enter. Escape closes the list. If you can’t find your model, check the make under **Review or edit answers**. Don’t substitute another model.
+
+The guide asks you to confirm a single match. Short lists use buttons. Search appears automatically from six choices. For more than fifteen choices, the first six matches appear with an option to browse all. These are display choices, not popularity rankings.
 
 ### What would better condition change?
 
