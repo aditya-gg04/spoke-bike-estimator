@@ -1,0 +1,58 @@
+# Used Bike Price Estimator
+
+## Assignment traceability
+
+[Source PDF](file:///home/aditya/Downloads/Software%20Engineering%20Internship%20Assessment.pdf). Each numbered item follows the source in order. Wrapped lines are joined and headings group the clauses they introduce. IDs are references, not quantities.
+
+### Assignment and goal
+
+1. **R01** Build a simple used-bike price estimator web app.
+2. **R02** Accept bike details and return an estimated price with a clear breakdown.
+3. **R03** Show how used two-wheeler factors become an explainable model in a usable UI.
+
+### System support
+
+4. **R04** Provide a pricing engine producing buying and selling prices.
+5. **R05** Make, model, variant, registration year, kilometres driven, owner count and any additional pricing fields must affect the calculation.
+6. **R06** Derive bike age and account for it, total distance and ownership in the model.
+7. **R07** Additional factors are optional. Justify each inclusion.
+
+### Expectations
+
+8. **R08** Explain what drives used-bike prices.
+9. **R09** Keep code readable and the frontend usable.
+10. **R10** Show how the model reaches its result.
+11. **R11** Validate inputs and handle edge cases.
+12. **R12** Document assumptions and trade-offs.
+13. **R13** Define a clear API contract.
+14. **R14** Prioritize reasoning and execution quality over feature count.
+
+### Deliverables for the eventual submission
+
+15. **R15** Supply the source code.
+16. **R16** Provide the deployment URL and test credentials.
+17. **R17** Explain setup and execution.
+18. **R18** Summarize the starter factors, additions and pricing logic.
+19. **R19** Include assumptions and trade-offs with the submission.
+
+## Additional acceptance criteria from the requester
+
+20. **R20** Use Next.js, strict TypeScript, JSON files, no database and Vercel.
+21. **R21** Keep pricing pure and independent of the UI and API. Put all factor settings in one config file.
+22. **R22** Validate on the server. Use consistent errors and appropriate HTTP statuses.
+23. **R23** Show signed INR effects and reconciling totals for each price, plus a range.
+24. **R24** Test the five worked examples, boundaries and invalid inputs.
+25. **R25** Support mobile use, loading and recoverable errors.
+26. **R26** Put R16–R19 and limitations in the README.
+27. **R27** Prefer simple code and minimal dependencies. Link sources or label assumptions. Report only checks actually run.
+28. **R28** Stop at these specifications until approved.
+
+## Decisions and validation
+
+29. **R29** Per user decision, support about 8–10 commuter bikes and scooters with 1–3 variants each. Use Delhi manufacturer ex-showroom snapshots. Store amount, URL, check date and provenance per variant. Explicitly flag assumptions and discontinued-model proxies. No runtime price fetching.
+30. **R30** Use dealer buy and resale perspectives, condition and service history. Require shared demo login for the estimator and estimate API.
+31. **R31** Per user decision accept ages 0–15 inclusive. The server supplies the UTC calendar year. Explain that older bikes need individual inspection because the depreciation schedule ends there. This is a modelling limit, not a legal rule.
+32. **R32** Assumed demo limits are 0–300,000 whole km and 1–10 owners including the present owner. These broad limits catch likely entry errors. Never silently clamp. Accept zero km, even for an old bike, with a reminder to confirm the odometer. Confirm unusually high use via a nonblocking warning when the mileage penalty reaches its cap.
+33. **R33** Require exactly the fields in [design](design.md). Reject nulls, missing keys, extra keys, non-integers, numeric strings, unknown categories and mismatched MMV. Reject future years. Clear dependent selections when a parent changes. Never substitute an unknown variant.
+34. **R34** Distinguish missing service input from an explicit unknown history. Exclude non-running or major-damage bikes with an inspection message. Keep field values on recoverable failures and clear stale results on edit.
+35. **R35** Treat MMV as a replacement equivalent. Clearly disclose that year determines age only and historical trim availability is not validated. For a known discontinued trim require a reviewed current equivalent with an explanation or decline the estimate.

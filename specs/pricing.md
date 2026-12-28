@@ -1,0 +1,65 @@
+# How the dealer estimate is calculated
+
+## Reference catalogue
+
+Sourced Delhi ex-showroom INR amounts, checked 2026-12-28 (session date). Each link applies to all amounts on its row in variant order. Base means the manufacturer's advertised starting price only. Launch releases are historical snapshots, not verified current quotes. No price below is assumed. Product pages may change. The selection illustrates commuter use, without a sales ranking.
+
+| Make and model | Variant | INR | Manufacturer |
+|---|---|---:|---|
+| Honda Activa | Base | 80,950 | [2025 launch](https://www.honda2wheelersindia.com/news/honda-motorcycle-and-scooter-india-launches-new-2025-activa-scooter-bole-toh-activa) |
+| Honda Activa 125 | Base | 94,422 | [2025 launch](https://www.honda2wheelersindia.com/news/honda-motorcycle-and-scooter-india-launches-new-2025-activa-125-scooter-bole-toh-activa) |
+| Honda SP125 | Drum | 91,771 | [2025 launch](https://www.honda2wheelersindia.com/news/honda-motorcycle-and-scooter-india-launches-new-2025-sp125-be-bold-be-advanced) |
+| Honda Shine 125 | Base | 84,493 | [2025 launch](https://www.honda2wheelersindia.com/news/honda-motorcycle-scooter-india-launches-new-2025-shine-125-naye-india-ki-amazing-shine) |
+| Honda Unicorn | Disc | 1,19,481 | [2025 launch](https://www.honda2wheelersindia.com/news/honda-motorcycle-and-scooter-india-launches-new-2025-unicorn-be-a-wing-rider) |
+| Bajaj CT 110X | Base | 74,930 | [Product page](https://www.bajajauto.com/bikes/ct/ct-110x) |
+| Bajaj Platina 110 | Drum | 72,428 | [Product page](https://legacy.bajajauto.com/bikes/platina/platina-110) |
+| Bajaj Pulsar 150 | SD / SD UG / TD UG | 1,08,772 / 1,11,669 / 1,15,481 | [Launch](https://www.bajajauto.com/news-media/press-releases/bajaj-pulsar-150-updated-with-led-lights-new-colors-and-graphics) |
+
+Before release recheck each amount against the current manufacturer listing. Keep the snapshot date distinct from the publication date. If a current amount cannot be verified, disclose the historical basis to the reviewer and user. Do not relabel a launch amount as current. For discontinued trims verify the nearest current model by engine class and equipment, store its source and explain the difference. Never infer discontinuation from age alone.
+
+## Rules
+
+All numerical rules below are **assumed** demo parameters, not fitted market data. Age limits come from [R31](requirements.md). Use only the selected reference B, validated inputs, explicit valuation year and injected config. No clock, files or network inside the engine.
+
+Age A = valuation year − registration year. Start at B. Apply each row to the **previous subtotal**. Round the magnitude of each adjustment to whole rupees, halves upward, then apply its sign and carry the displayed subtotal forward. Include zero rows. The order fixes the rounding and makes discounts on older bikes smaller in rupees.
+
+| Step | Assumed adjustment | Reason |
+|---|---|---|
+| MMV | Start at the selected price | Equipment and model differences enter once through replacement cost. Exclude registration fees, tax additions and insurance. |
+| Age | −(10 + 4 × A)% | Initial resale discount even in the registration year, followed by simple annual depreciation. At age 15 the bike retains 30% before other factors. |
+| Distance | Expected E = 8,000 × max(1, A) km. Deduct min(15, max(0, km − E) / 2,000)% without truncating fractional points. | Only excess use reduces value. The first year gets a full allowance because months are unknown. Cap wear and avoid rewarding suspect low readings. |
+| Owners | 1 → 0%, 2 → −4%, 3 or more → −8% | More transfers can complicate provenance. Cap the effect because count alone says little about maintenance. |
+| Condition | good → +5%, average → 0%, worn → −10% | Visible wear changes preparation costs. Good means minor marks only, average means ordinary scuffs, worn means visible cosmetic or consumable wear on a running bike. Major damage is outside scope. |
+| Service history | documented → +2%, partial → 0%, unknown → −3% | Consistent records reduce uncertainty. Partial means some gaps. Unknown includes no records. Keep this smaller than wear to limit overlap. |
+
+The last subtotal S is the **dealer selling price**. Dealer buying price = S − round(10% × S). Show this deduction separately as an allowance for overhead, holding risk and margin. It is not guaranteed profit. Resale range = S ± round(5% × S), a negotiation illustration without statistical confidence. Buying price branches from S, never from the range. The largest positive multipliers still leave a same-year bike below B. No floor is needed within the supported ages.
+
+## Five worked examples
+
+Inputs and valuation year 2026 are assumed fixtures. All arithmetic outputs derive from the sourced B and assumed rules. Amounts are INR. Each cell shows signed impact → new subtotal. A dash in a range separates inclusive endpoints.
+
+| Case | MMV | Year | km / E | Owners | Condition | Records |
+|---|---|---:|---:|---:|---|---|
+| A | Activa Base | 2026 | 0 / 8,000 | 1 | average | partial |
+| B | SP125 Drum | 2022 | 42,000 / 32,000 | 2 | average | partial |
+| C | CT 110X Base | 2021 | 40,000 / 40,000 | 1 | good | documented |
+| D | Platina 110 Drum | 2011 | 300,000 / 120,000 | 10 | worn | unknown |
+| E | Pulsar 150 SD | 2024 | 17,000 / 16,000 | 1 | average | partial |
+
+| Case | B | Age | Distance | Owners | Condition | Records → S |
+|---|---:|---:|---:|---:|---:|---:|
+| A | 80,950 | −8,095 → 72,855 | 0 → 72,855 | 0 → 72,855 | 0 → 72,855 | 0 → 72,855 |
+| B | 91,771 | −23,860 → 67,911 | −3,396 → 64,515 | −2,581 → 61,934 | 0 → 61,934 | 0 → 61,934 |
+| C | 74,930 | −22,479 → 52,451 | 0 → 52,451 | 0 → 52,451 | +2,623 → 55,074 | +1,101 → 56,175 |
+| D | 72,428 | −50,700 → 21,728 | −3,259 → 18,469 | −1,478 → 16,991 | −1,699 → 15,292 | −459 → 14,833 |
+| E | 1,08,772 | −19,579 → 89,193 | −446 → 88,747 | 0 → 88,747 | 0 → 88,747 | 0 → 88,747 |
+
+| Case | Dealer sells | Allowance → dealer buys | Half-width | Resale range |
+|---|---:|---:|---:|---:|
+| A | 72,855 | −7,286 → 65,569 | 3,643 | 69,212–76,498 |
+| B | 61,934 | −6,193 → 55,741 | 3,097 | 58,837–65,031 |
+| C | 56,175 | −5,618 → 50,557 | 2,809 | 53,366–58,984 |
+| D | 14,833 | −1,483 → 13,350 | 742 | 14,091–15,575 |
+| E | 88,747 | −8,875 → 79,872 | 4,437 | 84,310–93,184 |
+
+A exercises half-up rounding. B's excess 10,000 km costs 5% of the age-adjusted amount. C shows both positive adjustments at exactly expected use. D hits both caps. E demonstrates a fractional 0.5% mileage deduction. Cases are synthetic and make no claim about historical trim availability.

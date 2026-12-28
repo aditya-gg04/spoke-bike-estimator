@@ -1,0 +1,110 @@
+import catalogue from "../data/catalogue.json" with { type: "json" };
+import rules from "../data/pricing.json" with { type: "json" };
+
+export type Rules = typeof rules;
+export type Reference = Omit<
+  (typeof catalogue)[number],
+  "sourceUrl" | "proxyFor" | "proxyReason"
+> & {
+  sourceUrl: string | null;
+  proxyFor: string | null;
+  proxyReason: string | null;
+};
+
+export function checkData(rows: Reference[], config: Rules) {
+  const ids = new Set<string>(),
+    selections = new Set<string>();
+  if (!rows.length) throw Error("Empty catalogue");
+  for (const row of rows) {
+    const {
+      variantId,
+      make,
+      model,
+      variant,
+      priceInr,
+      sourceUrl,
+      basis,
+      checkedOn,
+      proxyFor,
+      proxyReason,
+    } = row;
+    const selection = JSON.stringify([make, model, variant, proxyFor]);
+    if (ids.has(variantId) || selections.has(selection))
+      throw Error("Duplicate selection");
+    ids.add(variantId);
+    selections.add(selection);
+    const source = sourceUrl ? new URL(sourceUrl) : null;
+    const domains: Record<string, string> = {
+      Honda: "honda2wheelersindia.com",
+      Bajaj: "bajajauto.com",
+    };
+    if (
+      ![make, model, variant, variantId].every(
+        (v) => typeof v === "string" && v.trim(),
+      ) ||
+      !Number.isSafeInteger(priceInr) ||
+      priceInr <= 0 ||
+      !["product", "launch", "assumed"].includes(basis) ||
+      (!(basis === "assumed" && sourceUrl === null) &&
+        (!source ||
+          source.protocol !== "https:" ||
+          !("." + source.hostname).endsWith("." + domains[make]))) ||
+      new Date(checkedOn).toISOString().slice(0, 10) !== checkedOn ||
+      !(
+        (proxyFor === null && proxyReason === null) ||
+        (proxyFor?.trim() && proxyReason?.trim())
+      )
+    )
+      throw Error("Invalid reference: " + variantId);
+  }
+  const {
+    maxAge,
+    maxOwners,
+    maxKm,
+    firstDiscount,
+    annualDiscount,
+    kmPerYear,
+    kmPerPoint,
+    maxDistanceDiscount,
+    ownerRates,
+    condition,
+    serviceHistory,
+    dealerDiscount,
+    rangePercent,
+  } = config;
+  const positive = [
+    maxAge,
+    maxOwners,
+    maxKm,
+    firstDiscount,
+    annualDiscount,
+    kmPerYear,
+    kmPerPoint,
+    maxDistanceDiscount,
+    dealerDiscount,
+    rangePercent,
+  ];
+  const rates = [
+    ...ownerRates,
+    condition.good,
+    condition.average,
+    condition.worn,
+    serviceHistory.documented,
+    serviceHistory.partial,
+    serviceHistory.unknown,
+  ];
+  if (
+    !positive.every((n) => Number.isSafeInteger(n) && n > 0) ||
+    !rates.every((n) => Number.isInteger(n) && Math.abs(n) < 100) ||
+    firstDiscount + annualDiscount * maxAge >= 100 ||
+    Math.max(maxDistanceDiscount, dealerDiscount, rangePercent) >= 100 ||
+    !ownerRates.length ||
+    ownerRates.length > maxOwners ||
+    ownerRates[0] !== 0 ||
+    ownerRates.some((v, i) => i && v > ownerRates[i - 1]) ||
+    config.rounding !== "half-up"
+  )
+    throw Error("Invalid pricing rules");
+}
+checkData(catalogue, rules);
+export { catalogue, rules };

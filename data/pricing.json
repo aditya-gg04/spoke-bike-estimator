@@ -1,0 +1,16 @@
+{
+  "maxAge": 15,
+  "maxKm": 300000,
+  "maxOwners": 10,
+  "firstDiscount": 10,
+  "annualDiscount": 4,
+  "kmPerYear": 8000,
+  "kmPerPoint": 2000,
+  "maxDistanceDiscount": 15,
+  "ownerRates": [0, -4, -8],
+  "condition": { "good": 5, "average": 0, "worn": -10 },
+  "serviceHistory": { "documented": 2, "partial": 0, "unknown": -3 },
+  "dealerDiscount": 10,
+  "rangePercent": 5,
+  "rounding": "half-up"
+}

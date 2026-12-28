@@ -1,0 +1,28 @@
+{
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "name": "spoke",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test --test-isolation=none tests/*.test.ts",
+    "lint": "eslint app lib tests",
+    "typecheck": "tsc --noEmit",
+    "test:http": "node --env-file=.env.local tests/http.ts",
+    "prebuild": "node lib/data.ts"
+  },
+  "private": true,
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "typescript": "^6.0.3"
+  }
+}

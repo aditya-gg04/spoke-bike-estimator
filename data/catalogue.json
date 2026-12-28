@@ -1,0 +1,123 @@
+[
+  {
+    "variantId": "activa-base",
+    "make": "Honda",
+    "model": "Activa",
+    "variant": "Base",
+    "priceInr": 80950,
+    "basis": "launch",
+    "sourceUrl": "https://www.honda2wheelersindia.com/news/honda-motorcycle-and-scooter-india-launches-new-2025-activa-scooter-bole-toh-activa",
+    "checkedOn": "2026-12-28",
+    "proxyFor": null,
+    "proxyReason": null
+  },
+  {
+    "variantId": "activa-125-dlx",
+    "make": "Honda",
+    "model": "Activa 125",
+    "variant": "DLX",
+    "priceInr": 94422,
+    "basis": "launch",
+    "sourceUrl": "https://www.honda2wheelersindia.com/news/honda-motorcycle-and-scooter-india-launches-new-2025-activa-125-scooter-bole-toh-activa",
+    "checkedOn": "2026-12-28",
+    "proxyFor": null,
+    "proxyReason": null
+  },
+  {
+    "variantId": "sp125-drum",
+    "make": "Honda",
+    "model": "SP125",
+    "variant": "Drum",
+    "priceInr": 91771,
+    "basis": "launch",
+    "sourceUrl": "https://www.honda2wheelersindia.com/news/honda-motorcycle-and-scooter-india-launches-new-2025-sp125-be-bold-be-advanced",
+    "checkedOn": "2026-12-28",
+    "proxyFor": null,
+    "proxyReason": null
+  },
+  {
+    "variantId": "shine-125-drum",
+    "make": "Honda",
+    "model": "Shine 125",
+    "variant": "Drum",
+    "priceInr": 84493,
+    "basis": "launch",
+    "sourceUrl": "https://www.honda2wheelersindia.com/news/honda-motorcycle-scooter-india-launches-new-2025-shine-125-naye-india-ki-amazing-shine",
+    "checkedOn": "2026-12-28",
+    "proxyFor": null,
+    "proxyReason": null
+  },
+  {
+    "variantId": "unicorn-disc",
+    "make": "Honda",
+    "model": "Unicorn",
+    "variant": "Disc",
+    "priceInr": 119481,
+    "basis": "launch",
+    "sourceUrl": "https://www.honda2wheelersindia.com/news/honda-motorcycle-and-scooter-india-launches-new-2025-unicorn-be-a-wing-rider",
+    "checkedOn": "2026-12-28",
+    "proxyFor": null,
+    "proxyReason": null
+  },
+  {
+    "variantId": "ct-110x-base",
+    "make": "Bajaj",
+    "model": "CT 110X",
+    "variant": "Base",
+    "priceInr": 74930,
+    "basis": "product",
+    "sourceUrl": "https://www.bajajauto.com/bikes/ct/ct-110x",
+    "checkedOn": "2026-12-28",
+    "proxyFor": null,
+    "proxyReason": null
+  },
+  {
+    "variantId": "platina-110-drum",
+    "make": "Bajaj",
+    "model": "Platina 110",
+    "variant": "Drum",
+    "priceInr": 72428,
+    "basis": "product",
+    "sourceUrl": "https://legacy.bajajauto.com/bikes/platina/platina-110",
+    "checkedOn": "2026-12-28",
+    "proxyFor": null,
+    "proxyReason": null,
+    "note": "Legacy page headline used. The same page also lists ₹69,714. Confirm with a Delhi dealer."
+  },
+  {
+    "variantId": "pulsar-150-sd",
+    "make": "Bajaj",
+    "model": "Pulsar 150",
+    "variant": "SD",
+    "priceInr": 108772,
+    "basis": "launch",
+    "sourceUrl": "https://www.bajajauto.com/news-media/press-releases/bajaj-pulsar-150-updated-with-led-lights-new-colors-and-graphics",
+    "checkedOn": "2026-12-28",
+    "proxyFor": null,
+    "proxyReason": null
+  },
+  {
+    "variantId": "pulsar-150-sd-ug",
+    "make": "Bajaj",
+    "model": "Pulsar 150",
+    "variant": "SD UG",
+    "priceInr": 111669,
+    "basis": "launch",
+    "sourceUrl": "https://www.bajajauto.com/news-media/press-releases/bajaj-pulsar-150-updated-with-led-lights-new-colors-and-graphics",
+    "checkedOn": "2026-12-28",
+    "proxyFor": null,
+    "proxyReason": null
+  },
+  {
+    "variantId": "pulsar-150-td-ug",
+    "make": "Bajaj",
+    "model": "Pulsar 150",
+    "variant": "TD UG",
+    "priceInr": 115481,
+    "basis": "launch",
+    "sourceUrl": "https://www.bajajauto.com/news-media/press-releases/bajaj-pulsar-150-updated-with-led-lights-new-colors-and-graphics",
+    "checkedOn": "2026-12-28",
+    "proxyFor": null,
+    "proxyReason": null
+  }
+]

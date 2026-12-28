@@ -1,0 +1,285 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f4f5ee;
+  color: #17352d;
+  font:
+    16px/1.45 Arial,
+    sans-serif;
+}
+main,
+header {
+  width: min(1060px, 92%);
+  margin: auto;
+}
+main {
+  padding: 44px 0 80px;
+}
+header,
+.line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+header {
+  padding: 19px 0;
+  border-bottom: 1px solid #ccd5c9;
+}
+.brand {
+  font-size: 27px;
+  letter-spacing: -1.5px;
+}
+h1,
+h2,
+h3,
+legend {
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  margin: 10px 0 24px;
+}
+h1 {
+  font-size: clamp(34px, 5vw, 58px);
+}
+h2 {
+  font-size: 36px;
+}
+h3,
+legend {
+  font-size: 24px;
+  font-weight: 700;
+}
+small {
+  font-weight: bold;
+  letter-spacing: 0.14em;
+  font-size: 12px;
+  color: #47665a;
+}
+.grid,
+.login,
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+.paper,
+.hero,
+.login {
+  border-radius: 22px;
+}
+.paper,
+.login {
+  background: white;
+  border: 1px solid #dde2d9;
+}
+.paper,
+.hero,
+.login form {
+  padding: clamp(20px, 3vw, 38px);
+}
+.hero {
+  background: #123e33;
+  color: #fff;
+}
+.hero h2 {
+  font-size: 48px;
+  color: #c5f574;
+  margin-bottom: 6px;
+}
+.hero h3 {
+  font-size: 32px;
+  margin-bottom: 0;
+}
+.hero p {
+  color: #dfebe2;
+  font-size: 16px;
+}
+.hero small,
+.hero .brand {
+  color: #c5f574;
+}
+.hero svg {
+  display: block;
+  width: 95%;
+  margin: 22px auto;
+}
+.empty h2 {
+  font-size: 30px;
+}
+hr {
+  border: 0;
+  border-top: 1px solid #527169;
+  margin: 24px 0;
+}
+.login {
+  max-width: 900px;
+  padding: 0;
+  margin: 8vh auto;
+  align-items: center;
+  gap: 0;
+  overflow: hidden;
+}
+.login .hero {
+  border-radius: 0;
+}
+.login h1 {
+  margin-top: 30px;
+}
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+legend {
+  margin-bottom: 0;
+  padding: 0;
+}
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 18px;
+}
+.pair {
+  gap: 14px;
+}
+input,
+select,
+button {
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  border-radius: 10px;
+  padding: 13px 10px;
+}
+input,
+select {
+  display: block;
+  font-weight: 400;
+  color: inherit;
+  background: #fafbf8;
+  border: 1px solid #bdcbbf;
+  margin-top: 6px;
+  min-width: 0;
+}
+button {
+  background: #bdf16b;
+  color: #183c2c;
+  font-weight: 700;
+  cursor: pointer;
+  border: 0;
+  margin-top: 22px;
+}
+button:hover {
+  background: #aae950;
+}
+button:disabled,
+select:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.link {
+  background: transparent;
+  width: auto;
+  font-size: 14px;
+  margin: 0;
+}
+:focus-visible {
+  outline: 3px solid #2b9269;
+  outline-offset: 2px;
+}
+aside:focus {
+  outline: none;
+}
+p,
+.step {
+  font-size: 14px;
+  color: #52665e;
+  margin: 8px 0;
+}
+.hint {
+  text-align: center;
+  margin-top: 18px;
+}
+[role="alert"],
+.error {
+  color: #a12c19;
+  font-size: 14px;
+}
+[role="alert"]:not(:empty) {
+  margin-top: 16px;
+}
+a {
+  color: inherit;
+}
+aside .paper {
+  margin-top: 16px;
+}
+.warning {
+  background: #fff5d7;
+  color: #754613;
+  padding: 10px;
+  border-radius: 8px;
+}
+.step {
+  border-top: 1px solid #dae2d9;
+  padding: 12px 0;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.line b {
+  font-size: 16px;
+  color: #17352d;
+}
+.line {
+  margin: 8px 0;
+}
+@media (max-width: 760px) {
+  .grid,
+  .login {
+    grid-template-columns: 1fr;
+  }
+  main {
+    padding-top: 26px;
+  }
+  .login {
+    margin: 4vw auto;
+  }
+  .login h1 {
+    font-size: 32px;
+    margin: 8px 0;
+  }
+  .login svg {
+    position: absolute;
+    right: 12px;
+    top: 44px;
+    width: 39%;
+    margin: 0;
+  }
+  .login .hero {
+    position: relative;
+  }
+  .login .hero p {
+    font-size: 14px;
+  }
+  .pair {
+    gap: 8px;
+  }
+  label {
+    font-size: 13px;
+  }
+  input,
+  select {
+    padding: 12px 6px;
+  }
+  .hero h2 {
+    font-size: 32px;
+  }
+  aside {
+    scroll-margin-top: 14px;
+  }
+}

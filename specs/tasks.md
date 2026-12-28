@@ -1,0 +1,30 @@
+# Implementation checklist
+
+Ordered by dependency. Tasks 1–13 complete. See the README for live URL, verification scope and catalogue caveats. Requirement links point to the relevant section of the [numbered brief](requirements.md). Acceptance checks describe future evidence.
+
+1. **Obtain approval** · [R28](requirements.md#additional-acceptance-criteria-from-the-requester)  
+   Done when the user approves the specs. Do not begin implementation before then.
+2. **Create the project skeleton** · [R01–R03](requirements.md#assignment-and-goal), [R09, R14](requirements.md#expectations), [R20, R27](requirements.md#additional-acceptance-criteria-from-the-requester)  
+   Done when the strict Next.js project builds locally, type checking passes and the README lists only necessary dependencies.
+3. **Verify and record catalogue entries** · [R05](requirements.md#system-support), [R29, R35](requirements.md#decisions-and-validation)  
+   Done when each [catalogue row](pricing.md#reference-catalogue) has been rechecked, stored per variant with metadata and any stale or assumed value disclosed. Check discontinued equivalents individually. Reject unknown trims. Confirm no runtime price requests.
+4. **Define and validate config** · [R06–R07](requirements.md#system-support), [R21](requirements.md#additional-acceptance-criteria-from-the-requester), [R31–R34](requirements.md#decisions-and-validation)  
+   Done when all tunable rules live in pricing.json and tests reject duplicate catalogue IDs, missing sources for sourced amounts, malformed bounds and inconsistent proxy metadata.
+5. **Capture expected results** · [R08, R10](requirements.md#expectations), [R23–R24](requirements.md#additional-acceptance-criteria-from-the-requester)  
+   Done when all [worked examples](pricing.md#five-worked-examples) have independent expected steps, both prices and range endpoints. Freeze the year and reference amounts so catalogue refreshes cannot silently change these fixtures.
+6. **Implement the pure calculation** · [R04–R07](requirements.md#system-support), [R21, R23–R24](requirements.md#additional-acceptance-criteria-from-the-requester)  
+   Done when fixtures pass, repeated inputs give identical results without mutation, and every signed sum reconciles. Test both sides of expected km and the cap, ownership tiers, all category values and rounding ties. Verify extra distance never raises price at fixed age. Check positive buy below sale and sale inside range.
+7. **Implement server validation** · [R11](requirements.md#expectations), [R31–R35](requirements.md#decisions-and-validation)  
+   Done when tests cover each inclusive endpoint and immediately outside it, UTC year rollover, null, arrays, omitted and extra fields, decimal and string numbers, mismatched MMV, unsupported condition, unknown history and odometer warnings.
+8. **Build demo access** · [R16](requirements.md#deliverables-for-the-eventual-submission), [R30](requirements.md#decisions-and-validation)  
+   Done when correct credentials open the page, anonymous visitors redirect and tests reject bad credentials, expired or altered cookies and missing secrets. Verify logout and cookie flags.
+9. **Expose the estimate endpoint** · [R13](requirements.md#expectations), [R22](requirements.md#additional-acceptance-criteria-from-the-requester), [R30](requirements.md#decisions-and-validation)  
+   Done when direct HTTP tests exercise every applicable [status and envelope](design.md#failures), including unauthenticated estimates, forged price fields and unexpected server errors. Compare a successful response with a fixture.
+10. **Build the form** · [R01–R03](requirements.md#assignment-and-goal), [R09](requirements.md#expectations), [R25](requirements.md#additional-acceptance-criteria-from-the-requester), [R33–R34](requirements.md#decisions-and-validation)  
+    Done when keyboard and mobile checks confirm selector resets, loading feedback, duplicate prevention, inline errors, network retry, session expiry handling and stale-result clearing.
+11. **Render and audit the breakdown** · [R02–R03](requirements.md#assignment-and-goal), [R10](requirements.md#expectations), [R23, R25](requirements.md#additional-acceptance-criteria-from-the-requester)  
+    Done when a narrow phone viewport shows source, warnings, both dealer prices, range, zero and signed impacts and running totals without horizontal scrolling. Compare the rendered values with the fixtures.
+12. **Document and verify locally** · [R08–R14](requirements.md#expectations), [R15, R17–R19](requirements.md#deliverables-for-the-eventual-submission), [R26–R27](requirements.md#additional-acceptance-criteria-from-the-requester)  
+    Done when a clean checkout follows the README through setup, environment configuration, run, tests, lint, type check and production build. Record actual outcomes. Include pricing rationale, a worked calculation, sources, assumptions, trade-offs and limitations.
+13. **Deploy and verify the submission** · [R15–R19](requirements.md#deliverables-for-the-eventual-submission), [R20, R26–R27](requirements.md#additional-acceptance-criteria-from-the-requester)  
+    Done when Vercel has the server settings, the README contains the real URL and demo credentials, and a fresh browser session verifies login, estimate, invalid input, logout and protected API denial on the live deployment. Ensure the submitted source contains no signing secret.
