@@ -66,12 +66,19 @@ export default function Estimator(settings: Settings) {
     setEditing(key);
     focusQuestion();
   }
+  function returnToForm() {
+    clear();
+    requestAnimationFrame(() => {
+      panel.current?.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    });
+  }
   function reset() {
     clear();
     setDraft(empty);
     setEditing(undefined);
     setPin(undefined);
-    panel.current?.scrollIntoView({ block: "start" });
+    window.scrollTo(0, 0);
   }
   async function logout() {
     try {
@@ -120,7 +127,7 @@ export default function Estimator(settings: Settings) {
         setQuote(value);
         requestAnimationFrame(() => {
           result.current?.focus({ preventScroll: true });
-          result.current?.scrollIntoView({ block: "start" });
+          window.scrollTo(0, 0);
         });
       }
     } catch {
@@ -222,164 +229,176 @@ export default function Estimator(settings: Settings) {
           Sign out ↗
         </button>
       </header>
-      <main>
-        <small>DELHI · TWO-WHEELERS</small>
-        <h1>Used bike estimator</h1>
-        <div className="grid">
-          <form className="paper" onSubmit={submit} ref={panel}>
-            <fieldset disabled={!ready || pending}>
-              <legend className="sr">Bike details</legend>
-              <div className="modes">
-                {[true, false].map((mode) => (
-                  <button
-                    key={String(mode)}
-                    type="button"
-                    aria-pressed={guided === mode}
-                    onClick={() => {
-                      setGuided(mode);
-                      setEditing(undefined);
-                    }}
-                  >
-                    {mode ? "Guided chat" : "Quick form"}
-                  </button>
-                ))}
-              </div>
-              {guided ? (
-                <>
-                  <div className="line">
-                    <small>SPOKE GUIDE</small>
-                    <span>
-                      {history.length} / {list.length} answered
-                    </span>
-                  </div>
-                  <progress
-                    aria-label="Answers completed"
-                    max={list.length}
-                    value={history.length}
-                  />
-                  {history.length > 0 && (
-                    <details
-                      className="history"
-                      key={"history-" + (active?.key ?? "review")}
-                      open={!active}
-                    >
-                      <summary>
-                        Review or edit answers{" "}
-                        <span>
-                          {[draft.make, draft.model]
-                            .filter(Boolean)
-                            .join(" · ")}
-                        </span>
-                      </summary>
-                      {history.map((q) => (
-                        <button
-                          type="button"
-                          key={q.key}
-                          aria-label={"Edit " + q.label}
-                          onClick={() => edit(q.key)}
-                        >
-                          <span>{q.label}</span>
-                          <b>{answerText(q, draft[q.key])}</b>
-                          <span>Edit</span>
-                        </button>
-                      ))}
-                    </details>
-                  )}
-                  <div
-                    className="prompt"
-                    id="question"
-                    key={active?.key ?? "review"}
-                    tabIndex={-1}
-                    aria-live="polite"
-                  >
-                    <div className="bubble">
-                      {active?.prompt ??
-                        (quote
-                          ? "Your estimate is ready. Edit any answer to try another scenario."
-                          : "That’s everything. Check your answers above, then get your estimate.")}
-                    </div>
-                    {active && control(active)}
-                  </div>
-                </>
-              ) : (
-                list.map(control)
-              )}
-              <div role="alert">
-                {message}{" "}
-                {expired && (
-                  <a href="/login" target="_blank" rel="noreferrer">
-                    Sign in in a new tab, then retry
-                  </a>
-                )}
-              </div>
-              {guided && active ? (
-                "min" in active && (
-                  <button
-                    type="submit"
-                    disabled={!answered(active, draft[active.key])}
-                  >
-                    Continue →
-                  </button>
-                )
-              ) : (
-                <button type="submit" disabled={!!missing}>
-                  {!ready
-                    ? "Loading…"
-                    : pending
-                      ? "Calculating…"
-                      : pin
-                        ? "Compare estimates →"
-                        : "Get estimate →"}
+      <main className="valuation">
+        {quote && message && <p role="alert">{message}</p>}
+        {quote ? (
+          <aside ref={result} tabIndex={-1} aria-label="Your estimate">
+            <Result quote={quote}>
+              <div className="actions">
+                <button className="link" onClick={returnToForm}>
+                  ← Edit details
                 </button>
-              )}
-              {(draft.make || pin) && (
-                <button className="link" type="button" onClick={reset}>
-                  Start over
-                </button>
-              )}
-            </fieldset>
-          </form>
-          <aside ref={result} tabIndex={-1} aria-live="polite">
-            {pin && (
-              <Comparison
-                pin={pin}
-                quote={quote}
-                answers={answers}
-                pending={pending}
-                onRemove={() => setPin(undefined)}
-              />
-            )}
-            {quote ? (
-              <>
                 {!pin && (
                   <button
-                    className="pin"
                     onClick={() => {
                       setPin({ quote, answers });
-                      setQuote(undefined);
-                      panel.current?.scrollIntoView({ block: "start" });
+                      returnToForm();
                     }}
                   >
                     Pin & compare another estimate
                   </button>
                 )}
-                <Result quote={quote} />
-              </>
-            ) : (
-              !pin && (
-                <section className="hero empty">
-                  <small>YOUR ESTIMATE</small>
-                  <Bike />
-                  <h2>{pending ? "Calculating…" : "Ready when you are"}</h2>
-                  <p>
-                    See what a dealer might pay, the resale range and how each
-                    detail changes the price.
-                  </p>
-                </section>
-              )
-            )}
+                <button className="link" onClick={reset}>
+                  Start over
+                </button>
+              </div>
+              {pin && (
+                <Comparison
+                  pin={pin}
+                  quote={quote}
+                  answers={answers}
+                  pending={pending}
+                  onRemove={() => setPin(undefined)}
+                />
+              )}
+            </Result>
           </aside>
-        </div>
+        ) : (
+          <>
+            <section className="hero intro">
+              <div>
+                <small>DELHI · TWO-WHEELERS</small>
+                <h1>Used bike estimator</h1>
+                <p>Find your dealer offer and resale range.</p>
+              </div>
+              <Bike />
+            </section>
+            <form
+              className="paper entry"
+              onSubmit={submit}
+              ref={panel}
+              tabIndex={-1}
+            >
+              {pin && (
+                <Comparison
+                  pin={pin}
+                  answers={answers}
+                  pending={pending}
+                  onRemove={() => setPin(undefined)}
+                />
+              )}
+              <fieldset disabled={!ready || pending}>
+                <legend className="sr">Bike details</legend>
+                <div className="modes">
+                  {[true, false].map((mode) => (
+                    <button
+                      key={String(mode)}
+                      type="button"
+                      aria-pressed={guided === mode}
+                      onClick={() => {
+                        setGuided(mode);
+                        setEditing(undefined);
+                      }}
+                    >
+                      {mode ? "Guided chat" : "Quick form"}
+                    </button>
+                  ))}
+                </div>
+                {guided ? (
+                  <>
+                    <div className="line">
+                      <small>SPOKE GUIDE</small>
+                      <span>
+                        {history.length} / {list.length} answered
+                      </span>
+                    </div>
+                    <progress
+                      aria-label="Answers completed"
+                      max={list.length}
+                      value={history.length}
+                    />
+                    {history.length > 0 && (
+                      <details
+                        className="history"
+                        key={"history-" + (active?.key ?? "review")}
+                        open={!active}
+                      >
+                        <summary>
+                          Review or edit answers{" "}
+                          <span>
+                            {[draft.make, draft.model]
+                              .filter(Boolean)
+                              .join(" · ")}
+                          </span>
+                        </summary>
+                        {history.map((q) => (
+                          <button
+                            type="button"
+                            key={q.key}
+                            aria-label={"Edit " + q.label}
+                            onClick={() => edit(q.key)}
+                          >
+                            <span>{q.label}</span>
+                            <b>{answerText(q, draft[q.key])}</b>
+                            <span>Edit</span>
+                          </button>
+                        ))}
+                      </details>
+                    )}
+                    <div
+                      className="prompt"
+                      id="question"
+                      key={active?.key ?? "review"}
+                      tabIndex={-1}
+                      aria-live="polite"
+                    >
+                      <div className="bubble">
+                        {active?.prompt ??
+                          "That’s everything. Check your answers above, then get your estimate."}
+                      </div>
+                      {active && control(active)}
+                    </div>
+                  </>
+                ) : (
+                  list.map(control)
+                )}
+                <div role="alert">
+                  {message}{" "}
+                  {expired && (
+                    <a href="/login" target="_blank" rel="noreferrer">
+                      Sign in in a new tab, then retry
+                    </a>
+                  )}
+                </div>
+                {guided && active ? (
+                  "min" in active && (
+                    <button
+                      type="submit"
+                      disabled={!answered(active, draft[active.key])}
+                    >
+                      Continue →
+                    </button>
+                  )
+                ) : (
+                  <button type="submit" disabled={!!missing}>
+                    {!ready
+                      ? "Loading…"
+                      : pending
+                        ? "Calculating…"
+                        : pin
+                          ? "Compare estimates →"
+                          : "Get estimate →"}
+                  </button>
+                )}
+                {(draft.make || pin) && (
+                  <button className="link" type="button" onClick={reset}>
+                    Start over
+                  </button>
+                )}
+              </fieldset>
+            </form>
+          </>
+        )}
       </main>
     </>
   );

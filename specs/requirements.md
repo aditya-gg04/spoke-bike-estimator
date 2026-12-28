@@ -65,3 +65,5 @@
 
 39. **R39** Adapt guided choices to catalogue size. Confirm a single option, show buttons for 2–5 and search automatically from 6 onward. For 16 or more, limit visible suggestions and let users browse all. These thresholds are UI assumptions. Ignore spaces, punctuation and case. Support keyboard navigation and never accept unlisted input.
 40. **R40** Collapse earlier answers during entry, keep edits accessible and show the complete review before submission.
+
+41. **R41** Present entry and results in a single centered column. Group both dealer prices above the calculation, keep edits and comparison available, and avoid uneven side-by-side panels.
