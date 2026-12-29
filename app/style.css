@@ -344,15 +344,6 @@ aside {
 .history span:last-child {
   text-decoration: underline;
 }
-.entry .comparison {
-  margin: 0 0 16px;
-}
-.comparison .line {
-  flex-wrap: wrap;
-}
-.comparison strong {
-  color: #1d6b42;
-}
 .modes + div.line {
   font-size: 14px;
 }
@@ -383,7 +374,6 @@ aside {
 .confirm,
 .chips button,
 .picker,
-.comparison,
 aside h3 {
   overflow-wrap: anywhere;
 }
@@ -539,10 +529,6 @@ aside h3 {
 .breakdown .total td {
   padding-inline: 10px;
 }
-.report .comparison {
-  margin: 18px 4% 0;
-  background: #f6f9f3;
-}
 @media (max-width: 640px) {
   .intro svg {
     display: none;
@@ -667,9 +653,6 @@ aside h3 {
 .report .actions {
   border-top: 1px solid #dde2d9;
 }
-.report .comparison {
-  margin-bottom: 16px;
-}
 .savedLink {
   margin-left: auto;
 }
@@ -719,4 +702,291 @@ aside h3 {
   header .link {
     padding-inline: 4px;
   }
+}
+
+/* Pin and compare */
+.pinBar {
+  background: #f2f7ec;
+  border: 1px solid #d7e6cc;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+.pinBar small {
+  text-transform: uppercase;
+}
+.pinBar .line {
+  margin-top: 5px;
+  font-size: 18px;
+}
+.pinBar button {
+  width: auto;
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+.compare {
+  font-variant-numeric: tabular-nums;
+}
+.compareHeading {
+  margin-bottom: 16px;
+}
+.compareHeading h1 {
+  font-size: clamp(25px, 4vw, 36px);
+}
+.comparePanel {
+  background: white;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid #d5dfd6;
+}
+.comparePair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: #123e33;
+  color: white;
+}
+.comparePair section {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 7;
+  justify-items: center;
+  text-align: center;
+  padding: 26px 12px 18px;
+  overflow-wrap: anywhere;
+}
+.comparePair section + section {
+  border-left: 1px solid #ffffff38;
+}
+.comparePair h2 {
+  margin: 10px 0 3px;
+  font-size: clamp(20px, 3vw, 28px);
+}
+.comparePair p {
+  color: #cbded4;
+  margin: 0 0 21px;
+}
+.comparePair span:not(.sideMark) {
+  font-size: 14px;
+}
+.sideMark {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: bold;
+  background: #e4f6d5;
+  color: #123e33;
+}
+.comparePair strong {
+  font-size: clamp(26px, 5vw, 46px);
+  letter-spacing: -0.04em;
+  color: #c5f574;
+  line-height: 1.22;
+  margin: 2px 0 6px;
+}
+.comparePair section > div {
+  font-size: 14px;
+  color: #dfebe2;
+}
+.compareActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 16px;
+  gap: 4px;
+}
+.compareActions button {
+  font-size: 13px;
+  width: auto;
+  margin: 0;
+  padding: 9px 12px;
+  color: white;
+  background: #ffffff14;
+}
+.compareActions button:hover,
+.compareActions button:focus-visible {
+  background: #ffffff30;
+}
+.compareDelta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: #e6f6cf;
+  padding: 16px 6px;
+  text-align: center;
+}
+.compareDelta span {
+  font-size: 14px;
+}
+.compareDelta strong {
+  margin-left: 6px;
+}
+.compareBody {
+  padding: 24px 4%;
+}
+.compareBody h3 {
+  margin: 0;
+  font-size: 20px;
+}
+.compareBody label,
+.historyChoice label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  margin: 0;
+}
+.compareBody input,
+.historyChoice input {
+  accent-color: #1d634f;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+.compareBody dl {
+  margin: 14px 0;
+}
+.compareRow {
+  display: grid;
+  grid-template-columns: 1fr 130px 1fr;
+  text-align: center;
+  align-items: center;
+  font-size: 15px;
+  padding: 11px 14px;
+  gap: 6px;
+  border-bottom: 1px solid #edf1ec;
+}
+.compareRow dt {
+  color: #52665e;
+  font-size: 14px;
+}
+.compareRow dd {
+  text-align: center;
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.compareRow.changed {
+  background: #f5f9ef;
+}
+.compareRow dt span {
+  margin-left: 5px;
+  font-size: 9px;
+  color: #337153;
+  vertical-align: middle;
+}
+.compareBody details {
+  border-top: 1px solid #d9e3da;
+  padding: 16px 0;
+}
+.compareBody summary {
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 18px;
+}
+.compareBody details > div {
+  margin-top: 15px;
+}
+.historyCompare {
+  position: sticky;
+  top: 0;
+  margin: 6px 0 14px;
+  opacity: 1;
+}
+.historyCompare:disabled {
+  background: #e0e8dc;
+  color: #435a50;
+}
+.historyChoice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.historyChoice label {
+  flex-direction: column;
+  width: 40px;
+  flex: none;
+  padding: 12px 6px;
+}
+@media (max-width: 620px) {
+  .compareHeading h1 {
+    font-size: 23px;
+  }
+  .compareHeading button {
+    padding: 10px 0;
+  }
+  .comparePair section {
+    padding: 16px 4px 12px;
+  }
+  .comparePair h2 {
+    font-size: 18px;
+  }
+  .comparePair p {
+    font-size: 13px;
+    margin-bottom: 14px;
+  }
+  .comparePair section > div {
+    font-size: 13px;
+  }
+  .compareActions {
+    gap: 2px;
+  }
+  .compareActions button {
+    font-size: 12px;
+    padding: 10px 4px;
+  }
+  .compareDelta {
+    flex-direction: column;
+    gap: 3px;
+    padding: 12px 4px;
+  }
+  .compareBody {
+    padding: 18px 3%;
+  }
+  .compareBody h3 {
+    font-size: 17px;
+  }
+  .compareBody label {
+    font-size: 13px;
+  }
+  .compareRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 10px 2px;
+    gap: 2px;
+  }
+  .compareRow dt {
+    grid-column: span 2;
+    text-align: center;
+    font-size: 12px;
+  }
+  .compareRow dd {
+    text-align: center;
+    font-size: 14px;
+  }
+  .compareRow dd + dd {
+    border-left: 1px solid #d6e0d3;
+  }
+}
+
+@media (min-width: 621px) {
+  .compareRow dt {
+    grid-area: 1/2;
+  }
+  .compareRow dd:first-of-type {
+    grid-area: 1/1;
+  }
+  .compareRow dd:last-of-type {
+    grid-area: 1/3;
+  }
+}
+.compareBody .compareTotal {
+  border-block: 1px solid #c5d6c2;
+  font-weight: bold;
+  background: #eaf4e4;
+}
+.compareBody .compareTotal dt {
+  color: #17352d;
 }

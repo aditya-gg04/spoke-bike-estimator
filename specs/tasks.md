@@ -94,3 +94,10 @@ Tasks 1–20 describe the pre-migration release. Tasks 21–28 were implemented 
     Done when either estimate can be edited, replaced or removed, and comparing saved results makes no new writes.
 32. **Review screens** · [R59](requirements.md#side-by-side-comparison)
     Check mobile and desktop layouts and keyboard controls. Show screenshots for approval before merging or deploying.
+
+### Comparison review checks
+
+- In Quick form, pin the README example. Compare it to a 2026 Honda Activa Base with 8,000 km, one owner, average condition and partial records. With the baseline rules and 2026 valuation year, B's offer is ₹9,828 higher. Select the saved results in reverse order and verify that B's offer is ₹9,828 lower, with no new saves.
+- In Guided chat, pin the Activa and change only the condition to good. The offer rises by ₹3,279. Toggle Differences only with Space and expand the calculation with Enter.
+- Edit A to reach the age limit, replace B with matching details and check the tie. Remove either side and check that the other result remains.
+- [Desktop comparison](../docs/comparison/desktop.png) · [Mobile comparison](../docs/comparison/mobile.png) · [Differences only](../docs/comparison/guided375.png) · [History](../docs/comparison/history.png)

@@ -3,7 +3,6 @@ import { useRef, useState, type FormEvent } from "react";
 import { useReady } from "./useReady";
 import {
   answered,
-  answerText,
   empty,
   payload,
   questions,
@@ -11,14 +10,15 @@ import {
   type Field,
   type Settings,
 } from "../lib/questions";
-import Result, { type Quote } from "./Result";
+import Result from "./Result";
 import GuidedChat from "./GuidedChat";
 import QuickForm from "./QuickForm";
 import Projection from "./Projection";
 import History from "./History";
 import Bike from "./Bike";
 
-import Comparison, { type Snapshot } from "./Comparison";
+import type { Saved } from "../lib/db/history";
+import Comparison, { type Side, Pinned, toDraft } from "./Comparison";
 export default function Estimator(settings: Settings) {
   const retryKey = useRef<string | null>(null);
   const ready = useReady();
@@ -29,21 +29,29 @@ export default function Estimator(settings: Settings) {
   const [expired, setExpired] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [message, setMessage] = useState("");
-  const [quote, setQuote] = useState<Quote>();
-  const [pin, setPin] = useState<Snapshot>();
+  const [current, setCurrent] = useState<Saved>();
+  const quote = current && {
+    ...current.result,
+    pricingVersion: current.pricingVersion,
+  };
+  const [activeSide, setActiveSide] = useState<Side>("B");
+  const [pin, setPin] = useState<Saved>();
+  const pair: [Saved, Saved] | undefined =
+    pin && current
+      ? activeSide === "B"
+        ? [pin, current]
+        : [current, pin]
+      : undefined;
   const result = useRef<HTMLElement>(null);
   const panel = useRef<HTMLFormElement>(null);
   const list = questions(settings, draft);
   const missing = list.find((q) => !answered(q, draft[q.key]));
   const active = list.find((q) => q.key === editing) ?? missing;
 
-  const answers = Object.fromEntries(
-    list.map((q) => [q.label, answerText(q, draft[q.key])]),
-  );
   const excluded = draft.condition === "excluded";
 
   function clear() {
-    setQuote(undefined);
+    setCurrent(undefined);
     setMessage("");
     setErrors({});
     setExpired(false);
@@ -73,6 +81,16 @@ export default function Estimator(settings: Settings) {
       panel.current?.focus({ preventScroll: true });
       window.scrollTo(0, 0);
     });
+  }
+  function compareFromHistory(a: Saved, b: Saved) {
+    clear();
+    retryKey.current = null;
+    setEditing(undefined);
+    setPin(a);
+    setActiveSide("B");
+    setDraft(toDraft(b));
+    setCurrent(b);
+    window.scrollTo(0, 0);
   }
   function reset() {
     clear();
@@ -135,7 +153,7 @@ export default function Estimator(settings: Settings) {
         }
       } else {
         retryKey.current = null;
-        setQuote({ ...value.result, pricingVersion: value.pricingVersion });
+        setCurrent(value);
         requestAnimationFrame(() => {
           result.current?.focus({ preventScroll: true });
           window.scrollTo(0, 0);
@@ -153,7 +171,7 @@ export default function Estimator(settings: Settings) {
     <>
       <header>
         <strong className="brand">◈ spoke</strong>
-        <History disabled={!ready || pending} />
+        <History onCompare={compareFromHistory} disabled={!ready || pending} />
         <button disabled={!ready || pending} className="link" onClick={logout}>
           Sign out ↗
         </button>
@@ -162,42 +180,56 @@ export default function Estimator(settings: Settings) {
         {quote && message && <p role="alert">{message}</p>}
         {quote ? (
           <aside ref={result} tabIndex={-1} aria-label="Your estimate">
-            <Result quote={quote} draft={draft}>
-              <Projection
-                quote={quote}
-                draft={draft}
-                maxKm={settings.maxKm}
-                maxAge={settings.maxAge}
+            {pair ? (
+              <Comparison
+                pair={pair}
+                onReset={reset}
+                onEdit={(side, replace) => {
+                  setPin(pair[side === "A" ? 1 : 0]);
+                  setActiveSide(side);
+                  setDraft(
+                    replace ? empty : toDraft(pair[side === "A" ? 0 : 1]),
+                  );
+                  setEditing(undefined);
+                  returnToForm();
+                }}
+                onKeep={(saved) => {
+                  setCurrent(saved);
+                  setDraft(toDraft(saved));
+                  setPin(undefined);
+                  window.scrollTo(0, 0);
+                }}
               />
-
-              <div className="actions">
-                <button className="link" onClick={returnToForm}>
-                  ← Edit details
-                </button>
-                {!pin && (
-                  <button
-                    onClick={() => {
-                      setPin({ quote, answers });
-                      returnToForm();
-                    }}
-                  >
-                    Pin & compare another estimate
-                  </button>
-                )}
-                <button className="link" onClick={reset}>
-                  Start over
-                </button>
-              </div>
-              {pin && (
-                <Comparison
-                  pin={pin}
+            ) : (
+              <Result quote={quote} draft={draft}>
+                <Projection
                   quote={quote}
-                  answers={answers}
-                  pending={pending}
-                  onRemove={() => setPin(undefined)}
+                  draft={draft}
+                  maxKm={settings.maxKm}
+                  maxAge={settings.maxAge}
                 />
-              )}
-            </Result>
+
+                <div className="actions">
+                  <button className="link" onClick={returnToForm}>
+                    ← Edit details
+                  </button>
+                  {!pin && (
+                    <button
+                      onClick={() => {
+                        setPin(current);
+                        setActiveSide("B");
+                        returnToForm();
+                      }}
+                    >
+                      Pin & compare another estimate
+                    </button>
+                  )}
+                  <button className="link" onClick={reset}>
+                    Start over
+                  </button>
+                </div>
+              </Result>
+            )}
           </aside>
         ) : (
           <>
@@ -216,11 +248,17 @@ export default function Estimator(settings: Settings) {
               tabIndex={-1}
             >
               {pin && (
-                <Comparison
-                  pin={pin}
-                  answers={answers}
-                  pending={pending}
-                  onRemove={() => setPin(undefined)}
+                <Pinned
+                  saved={pin}
+                  side={activeSide === "B" ? "A" : "B"}
+                  disabled={pending}
+                  remove={() => setPin(undefined)}
+                  replace={() => {
+                    setDraft(empty);
+                    setEditing(undefined);
+                    retryKey.current = null;
+                    clear();
+                  }}
                 />
               )}
               <fieldset disabled={!ready || pending}>

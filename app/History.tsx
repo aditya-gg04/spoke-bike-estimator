@@ -2,12 +2,19 @@ import { useRef, useState } from "react";
 import type { Saved, Summary } from "../lib/db/history";
 import Result, { money } from "./Result";
 
-export default function History({ disabled }: { disabled: boolean }) {
+export default function History({
+  disabled,
+  onCompare,
+}: {
+  disabled: boolean;
+  onCompare: (a: Saved, b: Saved) => void;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const controller = useRef<AbortController | null>(null);
   const [items, setItems] = useState<Summary[]>([]);
   const [cursor, setCursor] = useState<string | null>(null);
   const [selected, setSelected] = useState<Saved>();
+  const [choices, setChoices] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState("");
   const [expired, setExpired] = useState(false);
@@ -18,6 +25,23 @@ export default function History({ disabled }: { disabled: boolean }) {
     setBusy(true);
     setFailure("");
     try {
+      if (path === "compare") {
+        const [a, b] = await Promise.all(
+          choices.map(async (id) => {
+            const response = await fetch("/api/estimates/" + id, {
+              signal: request.signal,
+            });
+            if (response.status === 401) setExpired(true);
+            if (!response.ok) throw Error();
+            return (await response.json()) as Saved;
+          }),
+        );
+        if (!request.signal.aborted) {
+          dialog.current?.close();
+          onCompare(a, b);
+        }
+        return;
+      }
       const response = await fetch("/api/estimates" + path, {
         signal: request.signal,
       });
@@ -44,6 +68,7 @@ export default function History({ disabled }: { disabled: boolean }) {
     }
   }
   function open() {
+    setChoices([]);
     setItems([]);
     setSelected(undefined);
     setCursor(null);
@@ -125,22 +150,71 @@ export default function History({ disabled }: { disabled: boolean }) {
             {!busy && !failure && !items.length && (
               <p>No estimates saved yet.</p>
             )}
-            {items.map((item) => (
+            {items.length > 1 && (
               <button
-                className="savedRow"
-                key={item.id}
-                disabled={busy}
-                onClick={() => load("/" + item.id)}
+                className="historyCompare"
+                disabled={busy || choices.length !== 2}
+                onClick={() => load("compare")}
               >
-                <strong>
-                  {item.make} {item.model} · {item.variant}
-                </strong>
-                <span>{new Date(item.createdAt).toLocaleString("en-IN")}</span>
-                <span>
-                  Offer {money(item.buyingInr)} · Resale{" "}
-                  {money(item.sellingInr)}
-                </span>
+                {choices.length === 2
+                  ? "Compare selected estimates →"
+                  : `Select two to compare (${choices.length}/2)`}
               </button>
+            )}
+            {items.map((item) => (
+              <div className="historyChoice" key={item.id}>
+                {items.length > 1 && (
+                  <label>
+                    <input
+                      type="checkbox"
+                      aria-label={
+                        "Compare " +
+                        item.make +
+                        " " +
+                        item.model +
+                        " " +
+                        item.variant +
+                        " " +
+                        new Date(item.createdAt).toLocaleString("en-IN")
+                      }
+                      checked={choices.includes(item.id)}
+                      disabled={
+                        busy ||
+                        (!choices.includes(item.id) && choices.length === 2)
+                      }
+                      onChange={(e) => {
+                        setFailure("");
+                        setChoices(
+                          e.target.checked
+                            ? [...choices, item.id]
+                            : choices.filter((id) => id !== item.id),
+                        );
+                      }}
+                    />
+                    {choices.includes(item.id)
+                      ? choices[0] === item.id
+                        ? "A"
+                        : "B"
+                      : ""}
+                  </label>
+                )}
+                <button
+                  className="savedRow"
+                  disabled={busy}
+                  onClick={() => load("/" + item.id)}
+                >
+                  <strong>
+                    {item.make} {item.model} · {item.variant}
+                  </strong>
+                  <span>
+                    {new Date(item.createdAt).toLocaleString("en-IN")}
+                  </span>
+                  <span>
+                    Offer {money(item.buyingInr)} · Resale{" "}
+                    {money(item.sellingInr)}
+                  </span>
+                </button>
+              </div>
             ))}
             {busy ? (
               <p role="status">Loading estimates…</p>
