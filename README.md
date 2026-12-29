@@ -19,9 +19,26 @@ With a 2026 valuation year, this example gives a **₹55,741 dealer offer** and 
 [<img src="docs/sp125.png" alt="SP125 estimate showing the historical price, each adjustment and the projected change" width="420">](docs/sp125.png)
 
 - Open **Sell now or wait?** below the calculation. Enter the extra kilometres you expect to ride and select **Update projection**. Only the future estimate changes. The projection holds condition, owners, service history and new-bike price fixed.
-- Select **Pin & compare another estimate**. Change the condition to **Good** and select **Compare estimates**. The difference is measured against the pinned offer. Reloading or starting over clears the pin.
 
-- Select **History** to reopen the original calculation, including its price source and pricing version. Each explicit estimate or comparison saves once. Projection edits stay on screen only. Refreshing keeps history, while signing in again starts an empty history.
+## Pin and compare
+
+1. On the results page, select **Pin & compare another estimate**. Your first estimate stays in column **A**.
+2. Change one answer, such as the condition, or select **Choose another bike** to start fresh.
+3. Select **Compare estimates**. Column **B** shows the new estimate. The green strip tells you how much higher or lower B’s offer is.
+
+[![Desktop comparison of a Honda SP125 and Activa showing dealer offers and resale prices](docs/comparison/overview.png)](docs/comparison/desktop.png)
+
+Turn on **Differences only** to hide matching details. Expand **Price breakdown** or **One-year projection** to see how the estimates differ. You can edit, replace or remove either bike.
+
+### Compare saved estimates
+
+Open **History**, select two estimates in the order you want them displayed, then choose **Compare selected estimates**. This uses the original prices and doesn’t save duplicate estimates.
+
+[<img src="docs/comparison/history.png" alt="Two saved estimates selected as A and B in History" width="560">](docs/comparison/history.png)
+
+Refreshing clears the pin but keeps your saved estimates. Signing in again starts an empty history.
+
+[See the mobile layout](docs/comparison/mobile.png) · [See differences only](docs/comparison/guided375.png)
 
 ## Where the price comes from
 
