@@ -132,8 +132,10 @@ export default function Result({
           </tbody>
         </table>
         <p>
-          Pricing version {q.pricingVersion} · {q.valuationYear}. The range is a
-          negotiation guide. Actual dealer offers may differ.
+          <strong>Estimated using {q.valuationYear} pricing guidelines.</strong>
+          <br />
+          This estimate is indicative. Actual dealer offers may vary based on
+          inspection and local market conditions.
         </p>
       </section>
       {children}

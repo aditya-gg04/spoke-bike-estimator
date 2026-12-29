@@ -249,7 +249,6 @@ export default function Comparison({ pair, onEdit, onKeep, onReset }: Props) {
             <summary>Price sources and notes</summary>
             <dl>
               {row("Valuation year", (s) => String(s.result.valuationYear))}
-              {row("Pricing version", (s) => s.pricingVersion)}
             </dl>
             {pair.map(
               ({ result: { reference: r, warnings, rangeCapped } }, i) => (
