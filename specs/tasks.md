@@ -85,3 +85,12 @@ Tasks 1–20 describe the pre-migration release. Tasks 21–28 were implemented 
 - Final runs passed 28 unit tests, 5 PostgreSQL integration tests, 2 HTTP suites, lint, strict TypeScript and the production build. PostgreSQL 19 ran locally. The HTTP and browser checks used the restricted role documented in [database setup](../docs/postgres.md).
 - Browser checks at 375 and 1098 CSS pixels covered guided and quick entry, comparisons, opening and closing history, and a dropped response after commit followed by retry. Stopping PostgreSQL produced 503 responses on save and history plus a catalogue reload prompt. Restarting allowed creation and replay.
 - Still pending for task 29: isolated Neon connection, pooled runtime and recovery checks. No hosted environment was migrated or deployed.
+
+## Side-by-side comparison
+
+30. **Compare pinned estimates** · [R56–R57](requirements.md#side-by-side-comparison)
+    Done when both prices align, differences have the correct sign and identical inputs, changed factors and unavailable projections are covered.
+31. **Manage both sides** · [R58](requirements.md#side-by-side-comparison)
+    Done when either estimate can be edited, replaced or removed, and comparing saved results makes no new writes.
+32. **Review screens** · [R59](requirements.md#side-by-side-comparison)
+    Check mobile and desktop layouts and keyboard controls. Show screenshots for approval before merging or deploying.

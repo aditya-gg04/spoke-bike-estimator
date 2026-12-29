@@ -93,3 +93,10 @@ Approved scope. Existing requirements continue except for the storage changes to
 53. **R53** Provide authenticated, indexed, newest-first paginated history and read-only details. Isolate demo sessions. Retain the original calculation across catalogue and rule changes.
 54. **R54** Handle database failures without fabricated results, leaked internals or lost drafts. Make retries safe even if the write outcome is unknown.
 55. **R55** Test migrations, parity, concurrency, history isolation, pagination, failures and recovery against disposable PostgreSQL. Document deployment and operational limits. Exclude Redis, queues and microservices.
+
+## Side-by-side comparison
+
+56. **R56** Keep the first estimate pinned while the user edits a copy or starts another bike. Show both results in equal columns, with signed offer and resale differences (B minus A).
+57. **R57** Align vehicle details, prices, assumptions, sources, adjustments and one-year projections. Highlight changed values and offer a differences-only view. Handle ties and unavailable projections explicitly.
+58. **R58** Let users edit, replace or remove either side. Allow two saved estimates from the same session to be compared without saving duplicates. Keep the original saved estimates unchanged.
+59. **R59** Keep both offers visible together on mobile. Support keyboard controls and expandable details. Keep comparison state in memory and leave pricing, API and database behaviour unchanged.

@@ -100,3 +100,11 @@ The app uses a pooled connection with permission to read these tables and insert
 ### When to revisit infrastructure
 
 Keep one app and one database for now. Consider Redis if repeated catalogue reads remain slow after query tuning, a queue if large imports need background retries, and separate services if parts of the app need to scale or deploy independently.
+
+## Pin and compare
+
+Pinning a result keeps it as A and opens a copy of its answers for B. Edit the copy or choose a different bike. When both are ready, show the comparison first. Editing one side keeps the other fixed. Removing a side opens the remaining estimate.
+
+History lets you select two saved estimates in order. The comparison uses the original results, including the saved projections. Previewing a different yearly distance on an individual result changes only that screen.
+
+Show B minus A for both prices. A positive amount means B costs more, without implying either bike is better. Keep the price summary visible when filtering identical rows. On small screens, put each row label above its two values. Show the reason when a projection is outside the supported limits.
